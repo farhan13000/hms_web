@@ -1,0 +1,23 @@
+{
+  "app": {
+    "name": "HMS",
+    "fullName": "Hospital Management System",
+    "tagline": "Staff app: registration, OPD, billing, pharmacy, wards, lab and more.",
+    "comingSoon": "The platform is being built. Login arrives in step W02."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी"
+  },
+  "api": {
+    "label": "API status",
+    "checking": "Checking…",
+    "ok": "API connected, database OK",
+    "down": "API not reachable"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to home"
+  }
+}
