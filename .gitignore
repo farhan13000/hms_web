@@ -3,9 +3,8 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# orval output: regenerate with pnpm api:gen (keep the README)
-src/api/generated/*
-!src/api/generated/README.md
+# orval output: regenerate with pnpm api:gen (orval wipes the folder; see src/api/README.md)
+src/api/generated/
 
 # Playwright
 playwright-report/

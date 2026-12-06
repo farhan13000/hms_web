@@ -11,11 +11,12 @@ export default defineConfig({
       schemas: 'src/api/generated/model',
       client: 'react-query',
       httpClient: 'axios',
-      clean: ['src/api/generated/endpoints', 'src/api/generated/model'],
+      clean: true, // orval empties the whole src/api/generated folder anyway; keep nothing else in it
       override: {
         // every generated hook goes through our axios instance (src/api/http.ts)
         mutator: { path: 'src/api/http.ts', name: 'customInstance' },
-        query: { useQuery: true, useMutation: true },
+        // orval's defaults: GET → useQuery hooks, POST / PUT / PATCH / DELETE → useMutation hooks.
+        // (`useMutation: true` here would also turn every GET into a mutation.)
       },
     },
   },
