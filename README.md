@@ -19,8 +19,16 @@ pnpm install
 pnpm exec playwright install chromium   # once, for pnpm e2e (~150 MB)
 ```
 
-No `.env` is needed: the app calls `/api/v1/...` on its own origin and Vite forwards `/api` to
-`http://localhost:4000` (see `vite.config.ts`), so the API's refresh cookie is first-party in dev.
+The app calls `/api/v1/...` on its own origin and Vite forwards `/api` to `http://localhost:4000` (see
+`vite.config.ts`), so the API's refresh cookie is first-party in dev. Optional: copy `.env.example` to `.env` to set
+the hospital name in the top bar (`VITE_HOSPITAL_NAME`).
+
+The typed API client (`src/api/generated/`) is not committed. With hms-api running, generate it once after cloning
+and again whenever the API changes; typecheck, tests and build need it:
+
+```sh
+pnpm api:gen
+```
 
 ## Run
 
@@ -28,28 +36,44 @@ No `.env` is needed: the app calls `/api/v1/...` on its own origin and Vite forw
 pnpm dev          # http://localhost:5173 (start hms-api too, or use `pnpm dev` in the workspace root for both)
 ```
 
-The placeholder page shows the app name, an English / हिन्दी toggle and the API status
-("API connected, database OK" when hms-api and its database answer).
+Sign in with the dev admin (`ADMIN_USERNAME` / `ADMIN_PASSWORD` in hms-api's `.env`, created by
+`pnpm -C ../hms-api db:seed`). New users get a temporary password and must change it at first sign-in.
+After 15 minutes without activity the screen locks and asks for the password again.
+
+To see the silent token refresh, start hms-api with `ACCESS_TOKEN_TTL_SECONDS=60` (dev only): API calls keep working
+after the minute is up.
 
 ## Scripts
 
-| Script           | What it does                                                                      |
-| ---------------- | --------------------------------------------------------------------------------- |
-| `pnpm dev`       | Vite dev server on 5173 with the `/api` proxy                                     |
-| `pnpm build`     | type-check, then production build to `dist/`                                      |
-| `pnpm preview`   | serve the build on 4173                                                           |
-| `pnpm lint`      | ESLint, no warnings allowed                                                       |
-| `pnpm typecheck` | TypeScript, strict                                                                |
-| `pnpm test`      | Vitest + React Testing Library (jsdom)                                            |
-| `pnpm e2e`       | Playwright smoke test against the production build                                |
-| `pnpm api:gen`   | orval: typed TanStack Query hooks from the API's openapi.json (works from A02 on) |
-| `pnpm format`    | Prettier                                                                          |
+| Script           | What it does                                                                    |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `pnpm dev`       | Vite dev server on 5173 with the `/api` proxy                                   |
+| `pnpm build`     | type-check, then production build to `dist/`                                    |
+| `pnpm preview`   | serve the build on 4173                                                         |
+| `pnpm lint`      | ESLint, no warnings allowed                                                     |
+| `pnpm typecheck` | TypeScript, strict                                                              |
+| `pnpm test`      | Vitest + React Testing Library (jsdom)                                          |
+| `pnpm e2e`       | Playwright against the production build (see below)                             |
+| `pnpm api:gen`   | orval: typed TanStack Query hooks from the API's openapi.json (hms-api running) |
+| `pnpm format`    | Prettier                                                                        |
+
+## End-to-end tests (Playwright)
+
+`pnpm e2e` builds, starts `vite preview` on 4173 (it forwards `/api` to hms-api like the dev server) and runs `e2e/`.
+
+- `smoke.spec.ts` needs nothing else.
+- `auth.spec.ts` needs hms-api running and the dev admin in `E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`; it keeps a
+  user `e2e.reception` (RECEPTIONIST) on the **dev** branch and resets its password on every run. Skipped otherwise.
+- `token-refresh.spec.ts` also needs `E2E_SHORT_TOKEN=1` and hms-api started with `ACCESS_TOKEN_TTL_SECONDS=60`
+  (takes about 75 s).
 
 ## Where things go
 
-- `src/app/` router, providers, query client · `src/features/<module>/` pages, components, hooks
+- `src/app/` router, providers, query client, `layout/` (AppShell, sidebar menu config in `menu.ts`)
+- `src/auth/` auth store (token in memory only), guards, `<Can>`, `usePermission`, idle lock · `src/features/<module>/` pages, components, hooks
 - `src/components/ui/` shadcn/ui (add more with `pnpm dlx shadcn@latest add <name>`) · `src/components/hms/` HMS components
-- `src/api/http.ts` the axios instance · `src/api/generated/` orval output (never edit by hand, not committed)
+- `src/api/http.ts` the axios instance (access token, one shared refresh on 401) · `src/api/generated/` orval output
+  (never edit by hand, not committed, wiped on every `api:gen`) · `src/lib/format.ts` money (paise) and IST dates
 - `src/i18n/en.json`, `hi.json`: every visible text; a test checks both files have the same keys
 - Domain colours as Tailwind classes: `access`, `clinical`, `pharmacy`, `billing`, `admin`, `reports`
   (e.g. `bg-access`, `text-billing`); the primary colour is access teal.
