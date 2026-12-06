@@ -1,0 +1,156 @@
+import {
+  Activity,
+  BedDouble,
+  Boxes,
+  ChartColumn,
+  FileHeart,
+  Fingerprint,
+  FlaskConical,
+  HeartPulse,
+  LayoutDashboard,
+  Pill,
+  ReceiptIndianRupee,
+  ScanLine,
+  Scissors,
+  ShieldCheck,
+  Siren,
+  Stethoscope,
+  Truck,
+  UserCog,
+  UserPlus,
+  Users,
+  Wallet,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
+
+/** HMS domain colours (CLAUDE.md), defined as Tailwind colours in index.css. */
+export type Domain = 'access' | 'clinical' | 'pharmacy' | 'billing' | 'admin' | 'reports';
+
+export type MenuItem = {
+  key: string;
+  /** i18n key */
+  labelKey: string;
+  icon: LucideIcon;
+  path: string;
+  /** Shown only with this permission; no permission = everyone signed in. */
+  permission?: string;
+  domain: Domain;
+  /** true while the module's screens are not built yet (a "coming soon" page). */
+  comingSoon?: boolean;
+};
+
+export type MenuGroup = { key: string; labelKey: string; items: MenuItem[] };
+
+const item = (
+  key: string,
+  path: string,
+  icon: LucideIcon,
+  domain: Domain,
+  permission?: string,
+  comingSoon = true,
+): MenuItem => ({ key, labelKey: `menu.${key}`, path, icon, domain, permission, comingSoon });
+
+/** The sidebar. New module screens replace their "coming soon" entry (set comingSoon false, add the route). */
+export const MENU: MenuGroup[] = [
+  {
+    key: 'main',
+    labelKey: 'menu.groups.main',
+    items: [item('dashboard', '/', LayoutDashboard, 'access', undefined, false)],
+  },
+  {
+    key: 'frontDesk',
+    labelKey: 'menu.groups.frontDesk',
+    items: [
+      item('registration', '/registration', UserPlus, 'access', 'patient.view'),
+      item('opd', '/opd', Stethoscope, 'access', 'opd.view'),
+      item('emergency', '/emergency', Siren, 'clinical', 'er.view'),
+    ],
+  },
+  {
+    key: 'clinical',
+    labelKey: 'menu.groups.clinical',
+    items: [
+      item('ipd', '/ipd', BedDouble, 'clinical', 'ipd.view'),
+      item('emr', '/emr', FileHeart, 'clinical', 'emr.view'),
+      item('nursing', '/nursing', HeartPulse, 'clinical', 'nursing.view'),
+      item('ot', '/ot', Scissors, 'clinical', 'ot.view'),
+      item('icu', '/icu', Activity, 'clinical', 'icu.view'),
+    ],
+  },
+  {
+    key: 'diagnostics',
+    labelKey: 'menu.groups.diagnostics',
+    items: [
+      item('lab', '/lab', FlaskConical, 'clinical', 'lab.view'),
+      item('radiology', '/radiology', ScanLine, 'clinical', 'radiology.view'),
+    ],
+  },
+  {
+    key: 'pharmacy',
+    labelKey: 'menu.groups.pharmacy',
+    items: [
+      item('pharmacy', '/pharmacy', Pill, 'pharmacy', 'pharmacy.view'),
+      item('stock', '/stock', Boxes, 'pharmacy', 'stock.view'),
+    ],
+  },
+  {
+    key: 'finance',
+    labelKey: 'menu.groups.finance',
+    items: [
+      item('billing', '/billing', ReceiptIndianRupee, 'billing', 'billing.view'),
+      item('insurance', '/insurance', ShieldCheck, 'billing', 'insurance.view'),
+    ],
+  },
+  {
+    key: 'backOffice',
+    labelKey: 'menu.groups.backOffice',
+    items: [
+      item('procurement', '/procurement', Truck, 'admin', 'procurement.view'),
+      item('assets', '/assets', Wrench, 'admin', 'assets.view'),
+      item('hr', '/hr', Users, 'admin', 'hr.view'),
+      item('payroll', '/payroll', Wallet, 'admin', 'payroll.view'),
+    ],
+  },
+  {
+    key: 'reports',
+    labelKey: 'menu.groups.reports',
+    items: [
+      item('reports', '/reports', ChartColumn, 'reports', 'reports.view'),
+      item('abdm', '/abdm', Fingerprint, 'reports', 'abdm.view'),
+    ],
+  },
+  {
+    key: 'admin',
+    labelKey: 'menu.groups.admin',
+    items: [item('users', '/admin/users', UserCog, 'admin', 'admin.users.view', false)],
+  },
+];
+
+/** The groups and items this user may see (empty groups dropped). */
+export function visibleMenu(permissions: readonly string[]): MenuGroup[] {
+  return MENU.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => !i.permission || permissions.includes(i.permission)),
+  })).filter((g) => g.items.length > 0);
+}
+
+export const COMING_SOON_ITEMS: MenuItem[] = MENU.flatMap((g) => g.items).filter((i) => i.comingSoon);
+
+export const domainText: Record<Domain, string> = {
+  access: 'text-access',
+  clinical: 'text-clinical',
+  pharmacy: 'text-pharmacy',
+  billing: 'text-billing',
+  admin: 'text-admin',
+  reports: 'text-reports',
+};
+
+export const domainBorder: Record<Domain, string> = {
+  access: 'border-access',
+  clinical: 'border-clinical',
+  pharmacy: 'border-pharmacy',
+  billing: 'border-billing',
+  admin: 'border-admin',
+  reports: 'border-reports',
+};

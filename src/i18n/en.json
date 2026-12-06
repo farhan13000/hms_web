@@ -1,9 +1,7 @@
 {
   "app": {
     "name": "HMS",
-    "fullName": "Hospital Management System",
-    "tagline": "Staff app: registration, OPD, billing, pharmacy, wards, lab and more.",
-    "comingSoon": "The platform is being built. Login arrives in step W02."
+    "fullName": "Hospital Management System"
   },
   "language": {
     "label": "Language",
@@ -16,8 +14,235 @@
     "ok": "API connected, database OK",
     "down": "API not reachable"
   },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "search": "Search",
+    "copy": "Copy",
+    "copied": "Copied",
+    "done": "Done"
+  },
+  "errors": {
+    "network": "Cannot reach the server. Check the network and try again.",
+    "generic": "Something went wrong. Please try again.",
+    "loadFailed": "Could not load this",
+    "reference": "Reference: {{id}}"
+  },
+  "validation": {
+    "required": "Required"
+  },
+  "auth": {
+    "username": "Username",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "usernameRequired": "Enter your username",
+    "passwordRequired": "Enter your password",
+    "signingIn": "Signing in…",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Use the username and password given by the hospital administrator.",
+      "submit": "Sign in"
+    },
+    "errors": {
+      "invalid": "Wrong username or password.",
+      "locked": "This account is locked after too many wrong passwords. Try again in up to 15 minutes.",
+      "lockedUntil": "This account is locked after too many wrong passwords. Try again after {{time}}.",
+      "inactive": "This account is deactivated. Ask the administrator.",
+      "tooMany": "Too many sign-in attempts from this computer. Wait a minute and try again."
+    },
+    "change": {
+      "title": "Change password",
+      "subtitle": "Choose a new password for your account.",
+      "forced": "You signed in with a temporary password. Choose your own password to continue.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least 8 characters, with a letter and a digit. Not your username.",
+      "submit": "Change password",
+      "success": "Password changed.",
+      "signOut": "Sign out",
+      "mismatch": "The two new passwords are not the same.",
+      "currentWrong": "The current password is wrong.",
+      "unchanged": "Choose a password different from the current one.",
+      "containsUsername": "The password must not contain your username.",
+      "weak": "At least 8 characters, with a letter and a digit."
+    },
+    "lock": {
+      "title": "Screen locked",
+      "message": "Locked after 15 minutes without activity. Enter the password for {{name}} to continue.",
+      "unlock": "Unlock",
+      "otherUser": "Sign in as a different user"
+    }
+  },
+  "shell": {
+    "mainMenu": "Main menu",
+    "toggleMenu": "Show or hide the menu",
+    "search": "Search patient by name, UHID or mobile",
+    "searchSoon": "Patient search arrives with registration (step W03).",
+    "userMenu": "Account menu for {{name}}",
+    "changePassword": "Change password",
+    "logout": "Sign out",
+    "logoutAll": "Sign out on all devices",
+    "logoutAllDone": "Signed out on all devices."
+  },
+  "menu": {
+    "groups": {
+      "main": "Home",
+      "frontDesk": "Front desk",
+      "clinical": "Clinical",
+      "diagnostics": "Diagnostics",
+      "pharmacy": "Pharmacy & stores",
+      "finance": "Billing & insurance",
+      "backOffice": "Back office",
+      "reports": "Reports",
+      "admin": "Administration"
+    },
+    "dashboard": "Dashboard",
+    "registration": "Registration",
+    "opd": "OPD",
+    "emergency": "Emergency",
+    "ipd": "IPD / wards",
+    "emr": "Medical records",
+    "nursing": "Nursing",
+    "ot": "Operation theatre",
+    "icu": "ICU",
+    "lab": "Laboratory",
+    "radiology": "Radiology",
+    "pharmacy": "Pharmacy",
+    "stock": "Stores",
+    "billing": "Billing",
+    "insurance": "Insurance / TPA",
+    "procurement": "Purchase",
+    "assets": "Assets",
+    "hr": "HR",
+    "payroll": "Payroll",
+    "reports": "Reports",
+    "abdm": "ABDM",
+    "users": "Users"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}",
+    "subtitle": "Open a module from the list or the menu.",
+    "noModules": "No modules assigned yet",
+    "noModulesHint": "Ask the administrator to give your account a role."
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "text": "The screens of this module arrive in a later step of the build plan."
+  },
+  "forbidden": {
+    "title": "No access",
+    "text": "Your role does not allow this page. Ask the administrator if you need it."
+  },
   "notFound": {
     "title": "Page not found",
+    "text": "The address may be wrong, or the page has moved.",
     "home": "Go to home"
+  },
+  "table": {
+    "columns": "Columns",
+    "showColumns": "Show columns",
+    "rowsPerPage": "Rows per page",
+    "page": "Page {{page}} of {{pages}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "total": "{{count}} total"
+  },
+  "reason": {
+    "label": "Reason",
+    "placeholder": "Why is this being done?",
+    "required": "Enter a reason (at least {{min}} characters)."
+  },
+  "users": {
+    "title": "Users",
+    "description": "Staff accounts, their roles and sign-in status.",
+    "add": "Add user",
+    "searchPlaceholder": "Search username, name or mobile",
+    "never": "Never",
+    "actionsFor": "Actions for {{username}}",
+    "copyFailed": "Could not copy. Select the password and copy it by hand.",
+    "fields": {
+      "username": "Username",
+      "name": "Full name",
+      "mobile": "Mobile",
+      "roles": "Roles",
+      "status": "Status",
+      "lastLogin": "Last sign-in",
+      "actions": "Actions"
+    },
+    "hints": {
+      "username": "3-32 characters: small letters, digits, dot, dash or underscore. Cannot be changed later."
+    },
+    "filter": {
+      "label": "Show",
+      "all": "All users",
+      "active": "Active",
+      "inactive": "Deactivated"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Deactivated",
+      "locked": "Locked",
+      "mustChange": "Must change password"
+    },
+    "actions": {
+      "edit": "Edit details",
+      "roles": "Change roles",
+      "reset": "Reset password",
+      "deactivate": "Deactivate",
+      "activate": "Activate"
+    },
+    "create": {
+      "title": "Add user",
+      "text": "The user gets a temporary password and must change it at first sign-in.",
+      "submit": "Create user"
+    },
+    "edit": {
+      "title": "Edit {{username}}",
+      "text": "Name and mobile number."
+    },
+    "roles": {
+      "title": "Roles of {{username}}",
+      "text": "The roles decide which menus and actions the user gets. Changes apply within a minute."
+    },
+    "reset": {
+      "title": "Reset password?",
+      "text": "{{username}} gets a new temporary password, is signed out everywhere and must choose a new password at next sign-in. A locked account is unlocked."
+    },
+    "deactivate": {
+      "title": "Deactivate user?",
+      "text": "{{username}} is signed out everywhere and can no longer sign in. You can activate the account again later."
+    },
+    "tempPassword": {
+      "title": "Temporary password",
+      "text": "Give this password to {{username}}. It is shown only now; the user must change it at first sign-in."
+    },
+    "messages": {
+      "updated": "User updated.",
+      "rolesSaved": "Roles saved.",
+      "deactivated": "User deactivated.",
+      "activated": "User activated."
+    },
+    "empty": {
+      "title": "No users yet",
+      "text": "Add the first staff account.",
+      "filteredTitle": "No matching users",
+      "filteredText": "Try another search or filter."
+    },
+    "errors": {
+      "usernameFormat": "3-32 characters: small letters, digits, dot, dash or underscore.",
+      "usernameTaken": "This username is already taken.",
+      "nameRequired": "Enter the full name (2-100 characters).",
+      "mobileFormat": "Enter a 10-digit mobile number starting with 6-9, or leave it empty.",
+      "rolesRequired": "Choose at least one role.",
+      "unknownRole": "One of the roles no longer exists. Reload and try again.",
+      "cannotDeactivateSelf": "You cannot deactivate your own account.",
+      "cannotRemoveOwnAdmin": "You cannot remove the ADMIN role from yourself.",
+      "notFound": "This user no longer exists. Reload the list."
+    }
   }
 }
