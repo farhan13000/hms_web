@@ -82,7 +82,7 @@
     "mainMenu": "Main menu",
     "toggleMenu": "Show or hide the menu",
     "search": "Search patient by name, UHID or mobile",
-    "searchSoon": "Patient search arrives with registration (step W03).",
+    "searchSoon": "Patient search arrives with registration (step W04).",
     "userMenu": "Account menu for {{name}}",
     "changePassword": "Change password",
     "logout": "Sign out",
@@ -122,7 +122,15 @@
     "payroll": "Payroll",
     "reports": "Reports",
     "abdm": "ABDM",
-    "users": "Users"
+    "users": "Users",
+    "hospital": "Hospital profile",
+    "departments": "Departments",
+    "doctors": "Doctors",
+    "serviceCategories": "Service categories",
+    "services": "Services & rates",
+    "payerTypes": "Payer types",
+    "settings": "Settings",
+    "numbering": "Numbering formats"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -243,6 +251,291 @@
       "cannotDeactivateSelf": "You cannot deactivate your own account.",
       "cannotRemoveOwnAdmin": "You cannot remove the ADMIN role from yourself.",
       "notFound": "This user no longer exists. Reload the list."
+    }
+  },
+  "masters": {
+    "common": {
+      "code": "Code",
+      "name": "Name",
+      "status": "Status",
+      "actions": "Actions",
+      "actionsFor": "Actions for {{name}}",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "edit": "Edit",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "editTitle": "Edit {{name}}",
+      "codeHint": "2-20 letters, digits, - or _ (saved in capitals)",
+      "searchPlaceholder": "Search by code or name",
+      "filter": {
+        "label": "Show",
+        "all": "All",
+        "active": "Active",
+        "inactive": "Deactivated"
+      },
+      "emptyFilteredTitle": "Nothing matches",
+      "emptyFilteredText": "Try another search or filter.",
+      "deactivateTitle": "Deactivate {{name}}?",
+      "deactivateText": "It will no longer appear in pickers on other screens. Old records keep it, and you can activate it again later.",
+      "deactivated": "{{name}} deactivated",
+      "activated": "{{name}} activated",
+      "created": "{{name}} added",
+      "saved": "{{name}} saved"
+    },
+    "errors": {
+      "codeFormat": "2-20 characters: letters, digits, - or _.",
+      "codeExists": "This code is already used.",
+      "nameRequired": "Enter a name of at least 2 characters.",
+      "nameTooLong": "At most 120 characters.",
+      "tooLong": "This text is too long.",
+      "rupees": "Enter an amount in rupees, e.g. 500 or 1250.50.",
+      "followUpDays": "Enter days from 0 to 365.",
+      "hsnSac": "4 to 8 digits, or leave it empty.",
+      "notFound": "It no longer exists. Reload the list.",
+      "departmentRequired": "Choose a department.",
+      "departmentGone": "This department no longer exists.",
+      "departmentInactive": "This department is deactivated. Choose another one.",
+      "categoryRequired": "Choose a category.",
+      "categoryGone": "This category no longer exists.",
+      "categoryInactive": "This category is deactivated. Choose another one.",
+      "userGone": "This user no longer exists.",
+      "userAlreadyLinked": "This login is already linked to another doctor."
+    },
+    "departments": {
+      "title": "Departments",
+      "description": "Clinical departments see patients; service departments (lab, radiology) do tests.",
+      "add": "Add department",
+      "emptyTitle": "No departments yet",
+      "emptyText": "Add the hospital's departments first: doctors and services belong to them.",
+      "formText": "Code, name and kind of department.",
+      "type": "Kind",
+      "allTypes": "All kinds",
+      "types": {
+        "CLINICAL": "Clinical",
+        "SERVICE": "Service",
+        "ADMIN": "Administration"
+      }
+    },
+    "doctors": {
+      "title": "Doctors",
+      "description": "Doctors who see patients, their department and OPD fees.",
+      "add": "Add doctor",
+      "emptyTitle": "No doctors yet",
+      "emptyText": "Add doctors so the front desk can book OPD visits.",
+      "formText": "Fees are in rupees. A follow-up within the given days costs the follow-up fee.",
+      "qualification": "Qualification",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "chooseDepartment": "Choose a department",
+      "consultationFee": "Consultation fee",
+      "followUpFee": "Follow-up fee",
+      "followUp": "Follow-up",
+      "followUpDays": "Follow-up valid for (days)",
+      "followUpDaysHint": "0 means every visit is charged in full.",
+      "withinDays_one": "within {{count}} day",
+      "withinDays_other": "within {{count}} days",
+      "registrationNo": "Registration no.",
+      "registrationCouncil": "Medical council",
+      "login": "Sign-in account (optional)",
+      "loginHint": "Link the doctor's user so they later see their own OPD queue.",
+      "noLogin": "Not linked",
+      "loginLinked": "Linked to a user",
+      "loginSearch": "Search users with the Doctor role",
+      "loginNone": "No user with the Doctor role found.",
+      "loginRemove": "Remove the link"
+    },
+    "serviceCategories": {
+      "title": "Service categories",
+      "description": "Groups of the rate list, e.g. lab tests, procedures, room charges.",
+      "add": "Add category",
+      "emptyTitle": "No categories yet",
+      "emptyText": "Add categories before services: every service belongs to one.",
+      "formText": "Code and name of the category."
+    },
+    "services": {
+      "title": "Services & rates",
+      "description": "The hospital's rate list. Rates are in rupees; GST is per service.",
+      "add": "Add service",
+      "emptyTitle": "No services yet",
+      "emptyText": "Add services one by one, or import them from a CSV file.",
+      "formText": "Rate in rupees. Most healthcare services are exempt from GST.",
+      "category": "Category",
+      "allCategories": "All categories",
+      "chooseCategory": "Choose a category",
+      "department": "Department",
+      "departmentHint": "Optional: the department that performs it.",
+      "noDepartment": "No department",
+      "rate": "Rate",
+      "gst": "GST",
+      "gstExempt": "Exempt (0%)",
+      "gstHint": "Confirm rates with the hospital's CA.",
+      "hsnSac": "HSN / SAC code",
+      "hsnSacHint": "Optional, 4-8 digits (printed on GST bills)."
+    },
+    "payerTypes": {
+      "title": "Payer types",
+      "description": "Who pays the bill: cash, corporate, later insurance and TPA.",
+      "add": "Add payer type",
+      "emptyTitle": "No payer types yet",
+      "emptyText": "Add at least Cash.",
+      "formText": "Code and name of the payer type."
+    }
+  },
+  "hospital": {
+    "title": "Hospital profile",
+    "description": "Printed on bills and receipts and shown on the sign-in page.",
+    "notSet": "The hospital is not set up yet. Fill in at least the name and save.",
+    "fields": {
+      "name": "Hospital name",
+      "address": "Address",
+      "gstin": "GSTIN",
+      "registrationNo": "Registration no.",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "hints": {
+      "gstin": "15 characters, e.g. 10AABCU9603R1ZM. Leave empty if none.",
+      "registrationNo": "Clinical establishment registration."
+    },
+    "errors": {
+      "gstin": "Enter a valid 15-character GSTIN.",
+      "phone": "Digits, spaces, + or - (6-20 characters).",
+      "email": "Enter a valid email address."
+    },
+    "logoLater": "The logo for printouts can be added in a later version.",
+    "lastSaved": "Last saved",
+    "saved": "Hospital profile saved"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Rules the whole hospital uses. Each change is saved on its own and recorded in the audit log.",
+    "default": "Default: {{value}}",
+    "usingDefault": "Using the default.",
+    "reset": "Use default",
+    "saved": "{{name}} saved",
+    "unknown": "This setting cannot be changed on this screen yet.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "paper": {
+      "A4": "A4",
+      "A5": "A5",
+      "THERMAL_80MM": "Thermal 80 mm"
+    },
+    "errors": {
+      "time": "Enter a time like 06:00.",
+      "tokenPrefix": "Up to 4 letters A-Z.",
+      "percent": "A percentage from 0 to 100, e.g. 10 or 12.5.",
+      "days": "Enter days from 1 to 365."
+    },
+    "keys": {
+      "opd": {
+        "tokenResetTime": {
+          "title": "OPD token reset time",
+          "text": "Token numbers start again at 1 every day at this time.",
+          "field": "Time (IST)"
+        },
+        "tokenFormat": {
+          "title": "OPD token format",
+          "text": "How token numbers look. Tokens count per doctor per day.",
+          "prefix": "Prefix",
+          "padding": "Digits",
+          "sample": "Example:"
+        }
+      },
+      "billing": {
+        "cashPaymentLimitPaise": {
+          "title": "Cash payment limit",
+          "text": "Largest cash payment accepted per bill (cash of ₹2 lakh or more is not allowed by law).",
+          "field": "Limit"
+        },
+        "discountLimitBp": {
+          "title": "Discount limits",
+          "text": "The highest discount each role may give on a bill.",
+          "hint": "Leave a box empty to allow no discount for that role."
+        },
+        "billFooterText": {
+          "title": "Bill footer",
+          "text": "Printed at the bottom of bills and receipts.",
+          "field": "Text"
+        },
+        "receiptPaperSize": {
+          "title": "Receipt paper",
+          "text": "Paper size for printed receipts.",
+          "field": "Paper"
+        }
+      },
+      "pharmacy": {
+        "nearExpiryDays": {
+          "title": "Near-expiry warning",
+          "text": "Stock expiring within this many days is flagged.",
+          "field": "Days"
+        }
+      }
+    }
+  },
+  "numbering": {
+    "title": "Numbering formats",
+    "description": "How UHIDs, bills and receipts are numbered this financial year. Changing the format never resets or moves back the count.",
+    "prefix": "Prefix",
+    "padding": "Digits",
+    "next": "Next number",
+    "year": "Year {{fy}}",
+    "used_one": "{{count}} number used",
+    "used_other": "{{count}} numbers used",
+    "saved": "{{label}} format saved",
+    "errors": {
+      "prefix": "1-10 letters, digits or -, starting with a letter."
+    },
+    "docTypes": {
+      "UHID": "Patient ID (UHID)",
+      "INVOICE": "Bill",
+      "RECEIPT": "Receipt",
+      "REFUND": "Refund",
+      "PHARMACY_SALE": "Pharmacy sale",
+      "GRN": "Goods received note"
+    }
+  },
+  "import": {
+    "open": "Import CSV",
+    "title": "Import services from CSV",
+    "text": "Every row is checked first; nothing is saved until you press Import.",
+    "columns": "Required columns:",
+    "optionalColumns": "Optional columns:",
+    "columnsHint": "Category and department by code or name. Rate in rupees, GST in percent (empty = 0).",
+    "template": "Download a sample file",
+    "file": "CSV file",
+    "fileHint": "Saved from Excel as CSV, up to {{max}} rows.",
+    "summary": "{{valid}} rows ready, {{invalid}} with problems (fix them in the file and choose it again).",
+    "progress": "{{done}} of {{total}} done: {{created}} added, {{failed}} failed.",
+    "line": "Line",
+    "result": "Result",
+    "ready": "Ready",
+    "created": "Added",
+    "submit_one": "Import {{count}} row",
+    "submit_other": "Import {{count}} rows",
+    "stop": "Stop",
+    "otherFile": "Choose another file",
+    "errors": {
+      "missingColumns": "Missing columns: {{columns}}.",
+      "empty": "The file has no rows.",
+      "tooMany": "More than {{max}} rows: split the file.",
+      "duplicateInFile": "This code appears twice in the file.",
+      "unknownCategory": "Unknown or deactivated category \"{{value}}\".",
+      "unknownDepartment": "Unknown or deactivated department \"{{value}}\".",
+      "gst": "GST must be a percentage, e.g. 0 or 18."
+    }
+  },
+  "setup": {
+    "title": "Set up your hospital",
+    "text": "A few steps before the front desk can start.",
+    "done": "done",
+    "todo": "to do",
+    "steps": {
+      "hospital": "Hospital profile",
+      "departments": "Departments",
+      "doctors": "Doctors",
+      "services": "Services & rates"
     }
   }
 }

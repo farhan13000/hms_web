@@ -1,6 +1,13 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { AuthGate } from '@/auth/AuthGate';
 import { RequireAuth, RequirePermission } from '@/auth/guards';
+import { HospitalProfilePage } from '@/features/admin/hospital/HospitalProfilePage';
+import { DepartmentsPage } from '@/features/admin/masters/DepartmentsPage';
+import { DoctorsPage } from '@/features/admin/masters/DoctorsPage';
+import { ServicesWithImport } from '@/features/admin/masters/ServicesWithImport';
+import { PayerTypesPage, ServiceCategoriesPage } from '@/features/admin/masters/SimpleMasterPage';
+import { NumberingPage } from '@/features/admin/numbering/NumberingPage';
+import { SettingsPage } from '@/features/admin/settings/SettingsPage';
 import { UsersPage } from '@/features/admin/users/UsersPage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
@@ -33,6 +40,17 @@ export const routes: RouteObject[] = [
             element: <AppShell />,
             children: [
               { path: '/', element: <DashboardPage /> },
+              guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
+              guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
+              guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),
+              guarded('admin.masters.view', {
+                path: '/admin/service-categories',
+                element: <ServiceCategoriesPage />,
+              }),
+              guarded('admin.masters.view', { path: '/admin/services', element: <ServicesWithImport /> }),
+              guarded('admin.masters.view', { path: '/admin/payer-types', element: <PayerTypesPage /> }),
+              guarded('admin.settings.manage', { path: '/admin/settings', element: <SettingsPage /> }),
+              guarded('admin.settings.manage', { path: '/admin/numbering', element: <NumberingPage /> }),
               guarded('admin.users.view', { path: '/admin/users', element: <UsersPage /> }),
               ...COMING_SOON_ITEMS.map((item) =>
                 guarded(item.permission ?? '', {
