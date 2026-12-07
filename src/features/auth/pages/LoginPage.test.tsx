@@ -52,7 +52,15 @@ describe('login page', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText('Enter your username')).toBeInTheDocument();
     expect(screen.getByText('Enter your password')).toBeInTheDocument();
-    expect(calls).toHaveLength(0);
+    // the page loads the hospital name (GET /hospital/public); no sign-in request may go out
+    expect(calls.filter((c) => c.url.startsWith('/auth/'))).toHaveLength(0);
+  });
+
+  it('shows the hospital name from the hospital profile', async () => {
+    mockApi({ 'GET /hospital/public': { status: 200, data: { name: 'Sunrise Hospital' } } });
+    const first = renderRoute('/login');
+    expect(await screen.findByText('Sunrise Hospital')).toBeInTheDocument();
+    first.unmount();
   });
 
   it('shows and hides the password', async () => {

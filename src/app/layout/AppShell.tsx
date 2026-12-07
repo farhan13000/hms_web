@@ -7,7 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from './AppSidebar';
-import { hospitalName } from './hospital';
+import { useHospitalName } from './hospital';
 import { UserMenu } from './UserMenu';
 
 // Wide screens start with the sidebar open; at 1366x768 and on tablets it starts as icons only.
@@ -16,6 +16,7 @@ const startOpen = () => typeof window === 'undefined' || window.innerWidth >= 14
 /** Sidebar + top bar around every signed-in page. */
 export function AppShell() {
   const { t } = useTranslation();
+  const hospitalName = useHospitalName();
   return (
     <SidebarProvider defaultOpen={startOpen()}>
       <AppSidebar />
@@ -23,9 +24,7 @@ export function AppShell() {
         <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4">
           <SidebarTrigger className="size-11" aria-label={t('shell.toggleMenu')} />
           <Separator orientation="vertical" className="h-6" />
-          <span className="hidden truncate font-semibold md:inline">
-            {hospitalName() ?? t('app.fullName')}
-          </span>
+          <span className="hidden truncate font-semibold md:inline">{hospitalName ?? t('app.fullName')}</span>
           <form
             role="search"
             className="mx-auto w-full max-w-md px-2"

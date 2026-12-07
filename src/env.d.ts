@@ -1,10 +1,4 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  /** Shown in the top bar until the hospital settings endpoint arrives (A04). */
-  readonly VITE_HOSPITAL_NAME?: string;
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}
+// No VITE_* settings yet: the hospital name comes from the API (GET /hospital/public).
+// Declare future VITE_* values here in an `interface ImportMetaEnv { ... }`.

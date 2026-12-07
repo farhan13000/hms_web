@@ -20,8 +20,8 @@ pnpm exec playwright install chromium   # once, for pnpm e2e (~150 MB)
 ```
 
 The app calls `/api/v1/...` on its own origin and Vite forwards `/api` to `http://localhost:4000` (see
-`vite.config.ts`), so the API's refresh cookie is first-party in dev. Optional: copy `.env.example` to `.env` to set
-the hospital name in the top bar (`VITE_HOSPITAL_NAME`).
+`vite.config.ts`), so the API's refresh cookie is first-party in dev. The hospital name on the login page and in the
+top bar comes from Admin > Hospital profile (`GET /api/v1/hospital/public`).
 
 The typed API client (`src/api/generated/`) is not committed. With hms-api running, generate it once after cloning
 and again whenever the API changes; typecheck, tests and build need it:
