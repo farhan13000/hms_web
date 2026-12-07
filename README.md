@@ -30,6 +30,9 @@ and again whenever the API changes; typecheck, tests and build need it:
 pnpm api:gen
 ```
 
+`pnpm dev` at the workspace root does the first generation for you: when `src/api/generated/` is missing it waits
+for the API, runs `api:gen`, then starts the web app.
+
 ## Run
 
 ```sh
