@@ -2,15 +2,20 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { domainBorder, domainText, visibleMenu } from '@/app/layout/menu';
 import { useAuthStore } from '@/auth/store';
+import { usePermission } from '@/auth/usePermission';
 import { EmptyState } from '@/components/hms/EmptyState';
 import { PageHeader } from '@/components/hms/PageHeader';
 import { cn } from '@/lib/utils';
 import { ApiStatus } from '../components/ApiStatus';
+import { SetupChecklist } from '../components/SetupChecklist';
 
 /** Start page: a tile for every module this user may open. Real dashboards come with each module. */
 export function DashboardPage() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
+  const canManageSettings = usePermission('admin.settings.manage');
+  const canViewMasters = usePermission('admin.masters.view');
+  const canSetUp = canManageSettings && canViewMasters;
   const items = visibleMenu(user?.permissions ?? [])
     .flatMap((g) => g.items)
     .filter((i) => i.path !== '/');
@@ -22,6 +27,7 @@ export function DashboardPage() {
         description={t('dashboard.subtitle')}
         actions={<ApiStatus />}
       />
+      {canSetUp && <SetupChecklist />}
       {items.length === 0 ? (
         <EmptyState title={t('dashboard.noModules')} description={t('dashboard.noModulesHint')} />
       ) : (
