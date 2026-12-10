@@ -67,6 +67,9 @@ after the minute is up.
 - `smoke.spec.ts` needs nothing else.
 - `auth.spec.ts` needs hms-api running and the dev admin in `E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD`; it keeps a
   user `e2e.reception` (RECEPTIONIST) on the **dev** branch and resets its password on every run. Skipped otherwise.
+- `masters.spec.ts` (same admin variables) sets up masters on dev and deactivates what it created.
+- `patients.spec.ts` (same admin variables) registers one patient on dev per run with a unique "Etoe…" surname;
+  patients can never be deleted, so these stay (harmless). Printing is checked without opening a print dialog.
 - `token-refresh.spec.ts` also needs `E2E_SHORT_TOKEN=1` and hms-api started with `ACCESS_TOKEN_TTL_SECONDS=60`
   (takes about 75 s).
 
@@ -80,3 +83,14 @@ after the minute is up.
 - `src/i18n/en.json`, `hi.json`: every visible text; a test checks both files have the same keys
 - Domain colours as Tailwind classes: `access`, `clinical`, `pharmacy`, `billing`, `admin`, `reports`
   (e.g. `bg-access`, `text-billing`); the primary colour is access teal.
+
+## Patient screens (W04)
+
+- `/registration` search (F3 search box, F2 new registration after a search), `/registration/new` (Quick / Full,
+  Enter saves, Esc cancels), `/patients/:id` profile (by id: a UHID holds slashes), `/patients/merge` (patient.merge).
+- The top-bar search (every page except `/registration`) works with ↑ / ↓ / Enter; a barcode scanner types the UHID.
+- Selects in the patient form are plain `<select>` elements (`NativeSelect`): faster with the keyboard at a counter.
+- `POST /patients` sends an `Idempotency-Key` made when the form opens (orval `headers: true` gives the hook a
+  `headers` argument); the duplicate override resends with the same key.
+- Printing: `PrintPatientButton` (react-to-print) with layouts `card` (80 mm), `wristband` (25 mm strip) and `a5`;
+  the barcode (JsBarcode, Code 128) holds only the UHID.
