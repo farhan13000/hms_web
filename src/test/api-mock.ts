@@ -3,7 +3,14 @@ import { http } from '@/api/http';
 
 type Reply = { status: number; data?: unknown };
 type Route = Reply | ((config: InternalAxiosRequestConfig) => Reply | Promise<Reply>);
-export type ApiCall = { method: string; url: string; params: unknown; data: unknown; authorization?: string };
+export type ApiCall = {
+  method: string;
+  url: string;
+  params: unknown;
+  data: unknown;
+  authorization?: string;
+  idempotencyKey?: string;
+};
 
 const original = http.defaults.adapter;
 
@@ -24,6 +31,7 @@ export function mockApi(routes: Record<string, Route>): ApiCall[] {
       params: config.params,
       data: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       authorization: headers.get('Authorization')?.toString(),
+      idempotencyKey: headers.get('Idempotency-Key')?.toString(),
     });
     const route = routes[`${method} ${url}`];
     if (!route) throw new AxiosError('Network Error', AxiosError.ERR_NETWORK, config, {});

@@ -46,8 +46,8 @@ describe('app load and route guards', () => {
   it('a module that is not built yet shows "Coming soon" with its name', async () => {
     signInAs();
     mockApi(health);
-    renderRoute('/registration');
-    expect(await screen.findByRole('heading', { name: 'Registration' })).toBeInTheDocument();
+    renderRoute('/opd');
+    expect(await screen.findByRole('heading', { name: 'OPD' })).toBeInTheDocument();
     expect(screen.getByText('Coming soon')).toBeInTheDocument();
   });
 

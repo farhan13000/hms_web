@@ -1,0 +1,67 @@
+import type { Patient, PatientSummary } from '@/api/generated/model';
+
+export const PATIENT_ID = '0190a0b0-0000-7000-8000-0000000000a1';
+export const OTHER_ID = '0190a0b0-0000-7000-8000-0000000000b2';
+
+/** A registered patient as GET /patients/:id returns it. */
+export const makePatient = (o: Partial<Patient> = {}): Patient => ({
+  id: PATIENT_ID,
+  uhid: 'UHID/2026-27/000123-6',
+  status: 'ACTIVE',
+  mergedInto: null,
+  title: 'MR',
+  firstName: 'Ramesh',
+  middleName: null,
+  lastName: 'Kumar',
+  fullName: 'Ramesh Kumar',
+  gender: 'M',
+  dateOfBirth: '1980-05-14',
+  dobEstimated: false,
+  ageYears: 46,
+  relativeName: 'Suresh Kumar',
+  relativeType: 'FATHER',
+  mobile: '9876543212',
+  altMobile: null,
+  email: null,
+  addressLine: null,
+  city: null,
+  district: null,
+  state: null,
+  pincode: null,
+  bloodGroup: null,
+  maritalStatus: null,
+  category: 'GENERAL',
+  defaultPayer: 'CASH',
+  guardianName: null,
+  guardianRelation: null,
+  guardianMobile: null,
+  emergencyContactName: null,
+  emergencyContactRelation: null,
+  emergencyContactMobile: null,
+  abhaNumber: null,
+  isMlc: false,
+  photoFileKey: null,
+  profileComplete: false,
+  registrationSource: 'COUNTER',
+  alerts: [],
+  version: 1,
+  createdAt: '2026-12-10T05:00:00.000Z',
+  updatedAt: '2026-12-10T05:00:00.000Z',
+  ...o,
+});
+
+/** The same patient as a search result. */
+export const toSummary = (p: Patient): PatientSummary => ({
+  id: p.id,
+  uhid: p.uhid,
+  status: p.status,
+  mergedInto: p.mergedInto,
+  fullName: p.fullName,
+  relativeName: p.relativeName,
+  relativeType: p.relativeType,
+  gender: p.gender,
+  ageYears: p.ageYears,
+  dobEstimated: p.dobEstimated,
+  mobileMasked: `${p.mobile.slice(0, 2)}xxxxxx${p.mobile.slice(-2)}`,
+  profileComplete: p.profileComplete,
+});

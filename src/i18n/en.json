@@ -82,7 +82,6 @@
     "mainMenu": "Main menu",
     "toggleMenu": "Show or hide the menu",
     "search": "Search patient by name, UHID or mobile",
-    "searchSoon": "Patient search arrives with registration (step W04).",
     "userMenu": "Account menu for {{name}}",
     "changePassword": "Change password",
     "logout": "Sign out",
@@ -130,7 +129,8 @@
     "services": "Services & rates",
     "payerTypes": "Payer types",
     "settings": "Settings",
-    "numbering": "Numbering formats"
+    "numbering": "Numbering formats",
+    "mergePatients": "Merge patients"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -536,6 +536,267 @@
       "departments": "Departments",
       "doctors": "Doctors",
       "services": "Services & rates"
+    }
+  },
+  "patients": {
+    "title": {
+      "MR": "Mr",
+      "MRS": "Mrs",
+      "MS": "Ms",
+      "MASTER": "Master",
+      "BABY": "Baby",
+      "DR": "Dr"
+    },
+    "gender": {
+      "M": "Male",
+      "F": "Female",
+      "OTHER": "Other",
+      "UNKNOWN": "Unknown"
+    },
+    "genderShort": {
+      "M": "M",
+      "F": "F",
+      "OTHER": "O",
+      "UNKNOWN": "U"
+    },
+    "relative": {
+      "FATHER": "Father",
+      "HUSBAND": "Husband",
+      "MOTHER": "Mother",
+      "GUARDIAN": "Guardian"
+    },
+    "relativeOf": {
+      "FATHER": "S/o {{name}}",
+      "HUSBAND": "W/o {{name}}",
+      "MOTHER": "C/o {{name}}",
+      "GUARDIAN": "C/o {{name}}"
+    },
+    "category": {
+      "GENERAL": "General",
+      "SENIOR": "Senior citizen",
+      "STAFF": "Staff",
+      "BPL": "BPL",
+      "VIP": "VIP",
+      "CORPORATE": "Corporate"
+    },
+    "payer": {
+      "CASH": "Cash",
+      "INSURANCE": "Insurance",
+      "SCHEME": "Govt scheme",
+      "CORPORATE": "Corporate"
+    },
+    "blood": {
+      "A_POS": "A+",
+      "A_NEG": "A−",
+      "B_POS": "B+",
+      "B_NEG": "B−",
+      "AB_POS": "AB+",
+      "AB_NEG": "AB−",
+      "O_POS": "O+",
+      "O_NEG": "O−"
+    },
+    "marital": {
+      "SINGLE": "Single",
+      "MARRIED": "Married",
+      "WIDOWED": "Widowed",
+      "DIVORCED": "Divorced",
+      "SEPARATED": "Separated"
+    },
+    "display": {
+      "ageSex": "{{age}} Y / {{sex}}"
+    },
+    "fields": {
+      "uhid": "UHID",
+      "title": "Title",
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "lastName": "Last name",
+      "gender": "Gender",
+      "dateOfBirth": "Date of birth",
+      "ageYears": "Age (years)",
+      "relativeType": "Relation",
+      "relativeName": "Father / husband name",
+      "mobile": "Mobile",
+      "altMobile": "Other mobile",
+      "email": "Email",
+      "addressLine": "House / street",
+      "city": "City / village",
+      "district": "District",
+      "state": "State",
+      "pincode": "Pincode",
+      "guardianName": "Guardian name",
+      "guardianRelation": "Guardian relation",
+      "guardianMobile": "Guardian mobile",
+      "emergencyContactName": "Contact name",
+      "emergencyContactRelation": "Relation",
+      "emergencyContactMobile": "Contact mobile",
+      "category": "Category",
+      "defaultPayer": "Payer",
+      "bloodGroup": "Blood group",
+      "maritalStatus": "Marital status",
+      "isMlc": "Medico-legal case (MLC)"
+    },
+    "form": {
+      "identity": "Identity",
+      "contact": "Contact",
+      "address": "Address",
+      "emergency": "Emergency contact",
+      "guardian": "Guardian",
+      "other": "Category and payer",
+      "choose": "Choose…",
+      "estimatedHint": "Estimated from the age (1 July)",
+      "guardianNeeded": "The patient is under 18: a guardian is required.",
+      "lockedHint": "Locked: only an admin can change this, with a reason"
+    },
+    "errors": {
+      "required": "Required.",
+      "requiredFull": "Required for a full registration.",
+      "name": "Letters, spaces, dots and apostrophes only (at most 50).",
+      "gender": "Choose the gender.",
+      "mobile": "10 digits starting with 6, 7, 8 or 9.",
+      "email": "Not a valid email address.",
+      "pincode": "6 digits.",
+      "dobOrAge": "Enter the date of birth or the age.",
+      "dob": "Not a valid date.",
+      "dobFuture": "Cannot be in the future.",
+      "ageMax": "Age must be 120 or less."
+    },
+    "search": {
+      "title": "Registration",
+      "description": "Search first: the patient may already be registered.",
+      "label": "Search patient",
+      "placeholder": "UHID, mobile or name",
+      "hint": "F3 search · F2 new registration · Enter opens a single match",
+      "start": "Search for the patient",
+      "startHint": "Type at least 2 characters: a mobile shows the whole family.",
+      "results": "Search results",
+      "noResults": "No patient found for \"{{q}}\"",
+      "noResultsHint": "Check the spelling, or register a new patient.",
+      "new": "New registration",
+      "searchFirst": "Search first, then register",
+      "name": "Name",
+      "ageSex": "Age / sex",
+      "status": "Status",
+      "active": "Active",
+      "mergedInto": "Merged into {{uhid}}"
+    },
+    "register": {
+      "title": "New registration",
+      "description": "Enter saves · Esc cancels",
+      "modeLabel": "Registration type",
+      "mode": {
+        "QUICK": "Quick",
+        "FULL": "Full"
+      },
+      "save": "Save and get UHID",
+      "cancel": "Cancel",
+      "saved": "Registered: {{uhid}}"
+    },
+    "matches": {
+      "title": "Possible matches",
+      "none": "No similar patients so far.",
+      "hint": "Updates as you type the name, date of birth and mobile."
+    },
+    "duplicate": {
+      "title": "This patient seems to be registered already",
+      "description": "Check the details below. Open the existing patient if it is the same person.",
+      "candidates": "Matching patients",
+      "score": "{{score}}% match",
+      "field": "Field",
+      "entered": "You entered",
+      "existing": "Existing patient",
+      "matched": "Matches",
+      "name": "Name",
+      "ageOnly": "Age {{age}} (estimated)",
+      "useExisting": "Use this patient",
+      "createAnyway": "Create a new patient",
+      "confirmCreate": "Create new patient",
+      "reasonLabel": "Why is this a different person?",
+      "reasonPlaceholder": "e.g. different person, same name and family mobile"
+    },
+    "success": {
+      "title": "Patient registered",
+      "incomplete": "Quick registration: complete the address later.",
+      "openProfile": "Open profile",
+      "bookOpd": "Book OPD",
+      "bookSoon": "OPD booking arrives with the OPD screens.",
+      "next": "New registration"
+    },
+    "print": {
+      "card": "Print card",
+      "wristband": "Print wristband",
+      "a5": "Print A5",
+      "cardTitle": "Patient card",
+      "emergency": "Emergency: {{mobile}}",
+      "registered": "Registered {{date}}"
+    },
+    "banner": {
+      "label": "Patient",
+      "mlc": "MLC",
+      "incomplete": "Incomplete profile"
+    },
+    "profile": {
+      "tabs": {
+        "details": "Details",
+        "visits": "Visits",
+        "bills": "Bills"
+      },
+      "merge": "Merge",
+      "notFound": "Patient not found",
+      "backToSearch": "Back to search",
+      "redirected": "That record was merged. Showing {{uhid}}.",
+      "noVisits": "No visits yet",
+      "visitsSoon": "Visits appear here once OPD is in use.",
+      "noBills": "No bills yet",
+      "billsSoon": "Bills appear here once billing is in use."
+    },
+    "details": {
+      "edit": "Edit",
+      "estimated": "estimated",
+      "address": "Address",
+      "registered": "Registered",
+      "saved": "Patient details saved",
+      "nothingChanged": "Nothing changed.",
+      "reload": "Reload",
+      "conflict": "Someone else saved this patient first. Reload to see their changes, then edit again.",
+      "sensitiveDenied": "Name, gender and date of birth can only be changed by an admin.",
+      "reasonTitle": "Why are name, gender or date of birth changing?",
+      "reasonDescription": "The reason is kept in the audit log with the old and new values."
+    },
+    "alerts": {
+      "title": "Alerts",
+      "none": "No alerts.",
+      "text": "New alert (e.g. allergy to penicillin)",
+      "severityLabel": "Severity",
+      "severity": {
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low"
+      },
+      "add": "Add alert",
+      "added": "Alert added",
+      "deactivate": "Remove",
+      "deactivated": "Alert removed",
+      "confirmTitle": "Remove this alert?",
+      "textRequired": "Enter at least 2 characters."
+    },
+    "merge": {
+      "title": "Merge patients",
+      "description": "Two records of the same person: keep one, the other is retired and opens the kept one.",
+      "first": "First patient",
+      "second": "Second patient",
+      "change": "Change",
+      "keep": "Record to keep",
+      "keepThis": "Keep {{uhid}}",
+      "older": "older record",
+      "effect": "{{merged}} will be marked merged; searches for it open {{kept}}. Alerts move to {{kept}}.",
+      "reasonPlaceholder": "e.g. same person registered twice (same father, DOB and mobile)",
+      "submit": "Merge",
+      "confirmTitle": "Merge these patients?",
+      "confirmText": "Keep {{kept}} and retire {{merged}}. This cannot be undone here.",
+      "done": "Merged: {{merged}} now opens {{kept}}",
+      "alreadyMerged": "One of these records was already merged. Reload and choose again.",
+      "same": "Choose two different patients."
     }
   }
 }

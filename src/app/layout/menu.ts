@@ -7,6 +7,7 @@ import {
   ChartColumn,
   FileHeart,
   Fingerprint,
+  GitMerge,
   FlaskConical,
   HandCoins,
   Hash,
@@ -70,7 +71,8 @@ export const MENU: MenuGroup[] = [
     key: 'frontDesk',
     labelKey: 'menu.groups.frontDesk',
     items: [
-      item('registration', '/registration', UserPlus, 'access', 'patient.view'),
+      item('registration', '/registration', UserPlus, 'access', 'patient.view', false),
+      item('mergePatients', '/patients/merge', GitMerge, 'access', 'patient.merge', false),
       item('opd', '/opd', Stethoscope, 'access', 'opd.view'),
       item('emergency', '/emergency', Siren, 'clinical', 'er.view'),
     ],

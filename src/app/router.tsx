@@ -11,6 +11,10 @@ import { SettingsPage } from '@/features/admin/settings/SettingsPage';
 import { UsersPage } from '@/features/admin/users/UsersPage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
+import { PatientProfilePage } from '@/features/patients/PatientProfilePage';
+import { PatientSearchPage } from '@/features/patients/PatientSearchPage';
+import { RegisterPatientPage } from '@/features/patients/RegisterPatientPage';
 import { ComingSoonPage } from '@/features/home/pages/ComingSoonPage';
 import { DashboardPage } from '@/features/home/pages/DashboardPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
@@ -40,6 +44,10 @@ export const routes: RouteObject[] = [
             element: <AppShell />,
             children: [
               { path: '/', element: <DashboardPage /> },
+              guarded('patient.view', { path: '/registration', element: <PatientSearchPage /> }),
+              guarded('patient.create', { path: '/registration/new', element: <RegisterPatientPage /> }),
+              guarded('patient.merge', { path: '/patients/merge', element: <MergePatientsPage /> }),
+              guarded('patient.view', { path: '/patients/:id', element: <PatientProfilePage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

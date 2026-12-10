@@ -1,9 +1,7 @@
-import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
-import { toast } from 'sonner';
 import { LanguageToggle } from '@/components/hms/LanguageToggle';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { GlobalPatientSearch } from '@/features/patients/GlobalPatientSearch';
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from './AppSidebar';
@@ -25,21 +23,7 @@ export function AppShell() {
           <SidebarTrigger className="size-11" aria-label={t('shell.toggleMenu')} />
           <Separator orientation="vertical" className="h-6" />
           <span className="hidden truncate font-semibold md:inline">{hospitalName ?? t('app.fullName')}</span>
-          <form
-            role="search"
-            className="mx-auto w-full max-w-md px-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              toast.info(t('shell.searchSoon'));
-            }}
-          >
-            <InputGroup className="h-11">
-              <InputGroupAddon>
-                <Search aria-hidden />
-              </InputGroupAddon>
-              <InputGroupInput type="search" aria-label={t('shell.search')} placeholder={t('shell.search')} />
-            </InputGroup>
-          </form>
+          <GlobalPatientSearch />
           <div className="hidden sm:block">
             <LanguageToggle />
           </div>
