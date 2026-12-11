@@ -23,7 +23,9 @@
     "search": "Search",
     "copy": "Copy",
     "copied": "Copied",
-    "done": "Done"
+    "done": "Done",
+    "actions": "Actions",
+    "edit": "Edit"
   },
   "errors": {
     "network": "Cannot reach the server. Check the network and try again.",
@@ -102,7 +104,7 @@
     },
     "dashboard": "Dashboard",
     "registration": "Registration",
-    "opd": "OPD",
+    "opd": "OPD appointments",
     "emergency": "Emergency",
     "ipd": "IPD / wards",
     "emr": "Medical records",
@@ -130,7 +132,11 @@
     "payerTypes": "Payer types",
     "settings": "Settings",
     "numbering": "Numbering formats",
-    "mergePatients": "Merge patients"
+    "mergePatients": "Merge patients",
+    "opdBoard": "OPD queues",
+    "opdDesk": "My OPD queue",
+    "opdSchedules": "OPD schedules",
+    "opdDisplays": "TV displays"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -719,7 +725,6 @@
       "incomplete": "Quick registration: complete the address later.",
       "openProfile": "Open profile",
       "bookOpd": "Book OPD",
-      "bookSoon": "OPD booking arrives with the OPD screens.",
       "next": "New registration"
     },
     "print": {
@@ -746,9 +751,9 @@
       "backToSearch": "Back to search",
       "redirected": "That record was merged. Showing {{uhid}}.",
       "noVisits": "No visits yet",
-      "visitsSoon": "Visits appear here once OPD is in use.",
       "noBills": "No bills yet",
-      "billsSoon": "Bills appear here once billing is in use."
+      "billsSoon": "Bills appear here once billing is in use.",
+      "visitsHidden": "You don't have access to OPD visits."
     },
     "details": {
       "edit": "Edit",
@@ -797,6 +802,270 @@
       "done": "Merged: {{merged}} now opens {{kept}}",
       "alreadyMerged": "One of these records was already merged. Reload and choose again.",
       "same": "Choose two different patients."
+    }
+  },
+  "opd": {
+    "department": "Department",
+    "allDepartments": "All departments",
+    "doctor": "Doctor",
+    "chooseDoctor": "Choose a doctor",
+    "chooseDoctorHint": "Pick the doctor to see free slots and today's appointments.",
+    "doctorAndDate": "Doctor and date",
+    "date": "Date",
+    "today": "Today",
+    "room": "Room {{room}}",
+    "desk": {
+      "title": "OPD front desk",
+      "description": "Book appointments, check patients in and print token slips."
+    },
+    "patient": {
+      "search": "Find patient (UHID, mobile or name)",
+      "results": "Matching patients",
+      "register": "Register new patient",
+      "change": "Change patient",
+      "merged": "This record was merged into UHID {{uhid}}.",
+      "useSurvivor": "Use that record"
+    },
+    "fee": {
+      "full": "Full fee",
+      "followUp": "Follow-up fee",
+      "followUpUntil": "Follow-up fee applies until {{date}}"
+    },
+    "feeKind": {
+      "FULL": "Full fee",
+      "FOLLOW_UP": "Follow-up"
+    },
+    "slots": {
+      "title": "Slots",
+      "onLeave": "The doctor is on leave this day.",
+      "noSession": "No OPD session this day.",
+      "booked": "{{booked}} of {{max}} booked",
+      "extra": "Extra session",
+      "status": {
+        "FREE": "Free",
+        "BOOKED": "Booked",
+        "BLOCKED": "Blocked",
+        "PAST": "Past",
+        "FULL": "Full"
+      }
+    },
+    "book": {
+      "type": "Visit type",
+      "source": "Booked by",
+      "button": "Book {{time}}",
+      "pickSlot": "Pick a free slot",
+      "needPatient": "Find or register the patient first.",
+      "done": "Booked for {{time}} on {{date}}."
+    },
+    "type": {
+      "NEW": "New",
+      "FOLLOW_UP": "Follow-up"
+    },
+    "source": {
+      "COUNTER": "Counter",
+      "PHONE": "Phone"
+    },
+    "list": {
+      "title": "Appointments this day",
+      "empty": "No appointments yet."
+    },
+    "appointmentStatus": {
+      "BOOKED": "Booked",
+      "CHECKED_IN": "Checked in",
+      "IN_CONSULT": "With doctor",
+      "COMPLETED": "Done",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "Did not come"
+    },
+    "visitStatus": {
+      "WAITING": "Waiting",
+      "CALLED": "Called",
+      "IN_CONSULT": "With doctor",
+      "COMPLETED": "Done",
+      "NO_SHOW": "Did not come"
+    },
+    "checkIn": {
+      "button": "Check in",
+      "title": "Check in",
+      "description": "{{name}}, booked for {{time}}. A token is given now.",
+      "confirm": "Check in and give token"
+    },
+    "walkIn": {
+      "button": "Walk-in token",
+      "title": "Walk-in",
+      "description": "Give {{name}} a token for {{doctor}} today.",
+      "confirm": "Give token"
+    },
+    "flags": {
+      "title": "Priority (moves the patient up the queue)",
+      "auto": "Senior citizens (60+) and children under 5 get priority by themselves.",
+      "SENIOR": "Senior",
+      "CHILD": "Child",
+      "PREGNANT": "Pregnant",
+      "DIVYANG": "Divyang",
+      "EMERGENCY": "Emergency"
+    },
+    "slip": {
+      "title": "Token slip",
+      "heading": "OPD token",
+      "notWaiting": "Not in the waiting line",
+      "ahead_one": "{{count}} patient ahead",
+      "ahead_other": "{{count}} patients ahead",
+      "print": "Print slip",
+      "footer": "Please wait for your token on the screen."
+    },
+    "cancel": {
+      "button": "Cancel",
+      "title": "Cancel appointment",
+      "description": "{{name}} at {{time}}. The slot becomes free again.",
+      "confirm": "Cancel appointment",
+      "done": "Appointment cancelled."
+    },
+    "reschedule": {
+      "button": "Reschedule",
+      "title": "Reschedule appointment",
+      "description": "{{name}}, now on {{date}} at {{time}}. Pick a new slot.",
+      "confirm": "Move to {{time}}",
+      "done": "Moved to {{date}} at {{time}}."
+    },
+    "board": {
+      "title": "OPD queues",
+      "description": "Every doctor's queue today. Refreshes by itself.",
+      "counts": "{{waiting}} waiting · {{completed}} done · {{noShow}} did not come",
+      "nowServing": "Now serving",
+      "waiting": "Waiting",
+      "noneWaiting": "Nobody waiting.",
+      "noDoctors": "No doctors in this department."
+    },
+    "queue": {
+      "title": "My OPD queue",
+      "titleFor": "OPD queue · {{name}}",
+      "description": "Call the next patient with F9. The list refreshes by itself.",
+      "callNext": "Call next",
+      "calledToken": "Token {{token}} called.",
+      "start": "Start consultation",
+      "started": "Consultation started.",
+      "complete": "Complete",
+      "completed": "Consultation completed.",
+      "noShow": "Did not come",
+      "noShowTitle": "Mark token {{token}} as not come?",
+      "noShowDescription": "Use this when the patient did not answer the call. They leave the queue.",
+      "noShowDone": "Token {{token}} marked as not come.",
+      "nobody": "Nobody called yet. Press Call next.",
+      "counts": "{{waiting}} waiting · {{completed}} done · {{noShow}} did not come"
+    },
+    "visits": {
+      "book": "Book OPD",
+      "date": "Date",
+      "token": "Token",
+      "status": "Status",
+      "fee": "Fee"
+    },
+    "display": {
+      "title": "OPD",
+      "next": "Next",
+      "loading": "Loading…",
+      "offline": "Connection lost, retrying",
+      "fullScreen": "Full screen",
+      "setupTitle": "Set up this screen",
+      "setupHint": "Open the set-up link from Admin, TV displays on this screen, or paste it below.",
+      "link": "Set-up link",
+      "badLink": "This is not a valid set-up link.",
+      "expired": "This screen was turned off by the admin. Set it up again.",
+      "start": "Start"
+    },
+    "displays": {
+      "title": "TV displays",
+      "description": "Waiting-area screens that show tokens. Turning one off stops it at once.",
+      "add": "Add display",
+      "addText": "Name the screen and pick the doctors it shows.",
+      "name": "Name",
+      "namePlaceholder": "e.g. Ground floor waiting",
+      "doctors": "Doctors shown (up to {{max}})",
+      "create": "Create",
+      "createdTitle": "Display created",
+      "createdText": "Open this link once on the TV. It is shown only now; if lost, add the display again.",
+      "link": "Set-up link",
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "copyFailed": "Could not copy. Select the link and copy it by hand.",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Off",
+      "lastSeen": "Last seen",
+      "never": "Never",
+      "deactivate": "Turn off",
+      "deactivateTitle": "Turn off {{name}}?",
+      "deactivateText": "The screen stops showing tokens at once. To use it again, add a new display.",
+      "deactivated": "Display turned off.",
+      "empty": "No displays yet",
+      "emptyText": "Add one for each TV in the waiting area."
+    },
+    "schedules": {
+      "title": "OPD schedules",
+      "description": "Each doctor's weekly OPD sessions, plus leave and extra sessions.",
+      "weekly": "Weekly sessions",
+      "exceptions": "Leave and extra sessions (next 60 days)",
+      "addSession": "Add session",
+      "editSession": "Edit session",
+      "sessionHint": "Slots are cut from the start time every few minutes.",
+      "addException": "Add leave or extra session",
+      "exceptionHint": "Leave blocks booking; an extra session opens more slots on that date.",
+      "weekday": "Day",
+      "time": "Time",
+      "start": "Start",
+      "end": "End",
+      "slotMinutes": "Minutes per slot",
+      "maxPatients": "Most appointments",
+      "maxHint": "Walk-ins come on top of this.",
+      "room": "Room",
+      "type": "Type",
+      "reason": "Reason",
+      "wholeDay": "Whole day",
+      "wholeDayHint": "Leave start and end empty for the whole day.",
+      "remove": "Remove",
+      "removeTitle": "Remove this?",
+      "removeText": "Booked appointments in it must be moved or cancelled first.",
+      "removed": "Removed.",
+      "saved": "Saved.",
+      "noSessions": "No weekly sessions yet.",
+      "noExceptions": "No leave or extra sessions coming up.",
+      "badTime": "Enter a time like 09:00.",
+      "badSlot": "From 5 to 60 minutes.",
+      "badMax": "From 1 to 500.",
+      "badDate": "Choose a date.",
+      "endAfterStart": "End must be after start.",
+      "reasonShort": "At least 3 letters.",
+      "badNumber": "Enter a number."
+    },
+    "exceptionType": {
+      "LEAVE": "Leave",
+      "EXTRA_SESSION": "Extra session"
+    },
+    "weekdays": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "errors": {
+      "SLOT_TAKEN": "Someone booked this slot first. Next free: {{times}}",
+      "SESSION_FULL": "This session is full. Choose another day or give a walk-in token.",
+      "DUPLICATE_APPOINTMENT": "This patient already has a booking with this doctor that day.",
+      "DUPLICATE_VISIT": "This patient is already in this doctor's queue today.",
+      "APPOINTMENT_EXISTS": "The patient has a booking today: check that in instead.",
+      "QUEUE_EMPTY": "Nobody is waiting.",
+      "OUTSIDE_BOOKING_WINDOW": "That date is outside the booking window.",
+      "NOT_TODAY": "Check-in is only possible on the appointment day.",
+      "INVALID_STATUS": "This was already changed. The list has been refreshed.",
+      "PATIENT_BLOCKED": "This patient record is blocked.",
+      "PATIENT_MERGED": "This patient record was merged into another one.",
+      "SCHEDULE_OVERLAP": "This overlaps another session of the doctor.",
+      "DATE_IN_PAST": "Choose today or a later date.",
+      "DOCTOR_INACTIVE": "This doctor is inactive."
     }
   }
 }

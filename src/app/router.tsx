@@ -17,6 +17,12 @@ import { PatientSearchPage } from '@/features/patients/PatientSearchPage';
 import { RegisterPatientPage } from '@/features/patients/RegisterPatientPage';
 import { ComingSoonPage } from '@/features/home/pages/ComingSoonPage';
 import { DashboardPage } from '@/features/home/pages/DashboardPage';
+import { DisplayDevicesPage } from '@/features/opd/DisplayDevicesPage';
+import { DisplayPage } from '@/features/opd/DisplayPage';
+import { DoctorDeskPage } from '@/features/opd/DoctorDeskPage';
+import { FrontDeskPage } from '@/features/opd/FrontDeskPage';
+import { QueueBoardPage } from '@/features/opd/QueueBoardPage';
+import { SchedulesPage } from '@/features/opd/SchedulesPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -29,6 +35,8 @@ const guarded = (permission: string, route: RouteObject): RouteObject => ({
 });
 
 export const routes: RouteObject[] = [
+  // The waiting-area TV: no staff sign-in (it uses its own display token), so it sits outside AuthGate.
+  { path: '/display', element: <DisplayPage /> },
   {
     element: <AuthGate />,
     children: [
@@ -48,6 +56,11 @@ export const routes: RouteObject[] = [
               guarded('patient.create', { path: '/registration/new', element: <RegisterPatientPage /> }),
               guarded('patient.merge', { path: '/patients/merge', element: <MergePatientsPage /> }),
               guarded('patient.view', { path: '/patients/:id', element: <PatientProfilePage /> }),
+              guarded('opd.view', { path: '/opd', element: <FrontDeskPage /> }),
+              guarded('opd.queue.view', { path: '/opd/board', element: <QueueBoardPage /> }),
+              guarded('opd.queue.call', { path: '/opd/desk', element: <DoctorDeskPage /> }),
+              guarded('opd.schedule.manage', { path: '/opd/schedules', element: <SchedulesPage /> }),
+              guarded('opd.display.manage', { path: '/opd/displays', element: <DisplayDevicesPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),
