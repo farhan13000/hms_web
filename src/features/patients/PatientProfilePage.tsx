@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { GitMerge, ReceiptIndianRupee, Stethoscope, UserX } from 'lucide-react';
+import { GitMerge, ReceiptIndianRupee, UserX } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -13,6 +13,7 @@ import { PatientBanner } from '@/components/hms/PatientBanner';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PatientVisits } from '@/features/opd/PatientVisits';
 import { patientPath } from './display';
 import { PatientAlerts } from './PatientAlerts';
 import { PatientDetails } from './PatientDetails';
@@ -106,11 +107,10 @@ export function PatientProfilePage() {
           <PatientAlerts patient={p} onChanged={() => void refresh()} />
         </TabsContent>
         <TabsContent value="visits">
-          <EmptyState
-            icon={Stethoscope}
-            title={t('patients.profile.noVisits')}
-            description={t('patients.profile.visitsSoon')}
-          />
+          {/* The visit list needs opd.view; without it the tab says so instead of showing an error. */}
+          <Can permission="opd.view" fallback={<EmptyState title={t('patients.profile.visitsHidden')} />}>
+            <PatientVisits patientId={p.id} />
+          </Can>
         </TabsContent>
         <TabsContent value="bills">
           <EmptyState

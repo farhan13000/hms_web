@@ -13,6 +13,7 @@ import {
 } from '@/api/generated/patients/patients';
 import type { DuplicateCandidate, Patient, ProblemCandidatesItem } from '@/api/generated/model';
 import { problemOf } from '@/api/problem';
+import { Can } from '@/auth/Can';
 import { PageHeader } from '@/components/hms/PageHeader';
 import { StatusBadge } from '@/components/hms/StatusBadge';
 import { Button } from '@/components/ui/button';
@@ -306,10 +307,14 @@ function RegistrationSuccess({ patient, onNext }: { patient: Patient; onNext: ()
             {t('patients.success.openProfile')}
           </Link>
         </Button>
-        <Button variant="outline" className="min-h-11" disabled title={t('patients.success.bookSoon')}>
-          <CalendarPlus aria-hidden />
-          {t('patients.success.bookOpd')}
-        </Button>
+        <Can permission="opd.register">
+          <Button variant="outline" className="min-h-11" asChild>
+            <Link to={`/opd?patientId=${patient.id}`}>
+              <CalendarPlus aria-hidden />
+              {t('patients.success.bookOpd')}
+            </Link>
+          </Button>
+        </Can>
         <Button ref={newRef} variant="outline" className="min-h-11" onClick={onNext}>
           <UserPlus aria-hidden />
           {t('patients.success.next')}

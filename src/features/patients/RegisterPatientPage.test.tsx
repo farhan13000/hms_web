@@ -63,7 +63,7 @@ describe('New registration', { timeout: 15_000 }, () => {
   });
 
   it('saves with an Idempotency-Key and shows the UHID large with the print buttons', async () => {
-    signInAs({ permissions: RECEPTION });
+    signInAs({ permissions: [...RECEPTION, 'opd.register'] });
     const calls = mockApi({
       'POST /patients/duplicate-check': noMatches,
       'POST /patients': { status: 201, data: makePatient() },
@@ -77,7 +77,10 @@ describe('New registration', { timeout: 15_000 }, () => {
     expect(await screen.findByTestId('new-uhid')).toHaveTextContent('UHID/2026-27/000123-6');
     expect(screen.getByRole('button', { name: 'Print card' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Print wristband' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Book OPD' })).toBeDisabled();
+    expect(screen.getByRole('link', { name: 'Book OPD' })).toHaveAttribute(
+      'href',
+      `/opd?patientId=${makePatient().id}`,
+    );
     expect(screen.getByRole('button', { name: 'New registration' })).toHaveFocus();
     // the printable card holds the UHID as a barcode
     expect(

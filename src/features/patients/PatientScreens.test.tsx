@@ -68,7 +68,7 @@ describe('Registration search', () => {
 });
 
 describe('Patient profile', () => {
-  it('shows the banner with alerts and MLC, and empty Visits / Bills tabs', async () => {
+  it('shows the banner with alerts and MLC; Visits needs opd.view', async () => {
     signInAs({ permissions: RECEPTION });
     mockApi({
       [`GET /patients/${PATIENT_ID}`]: {
@@ -89,7 +89,8 @@ describe('Patient profile', () => {
     expect(within(banner).getByText('Allergic to penicillin')).toBeInTheDocument();
     expect(within(banner).queryByRole('link', { name: 'Merge' })).not.toBeInTheDocument(); // reception: no merge
     await user.click(screen.getByRole('tab', { name: 'Visits' }));
-    expect(screen.getByText('No visits yet')).toBeInTheDocument();
+    // without opd.view the tab says so instead of calling the API (the visit list itself is tested in features/opd)
+    expect(screen.getByText("You don't have access to OPD visits.")).toBeInTheDocument();
   });
 
   it('a merged record redirects to the one that was kept (spec TC-10)', async () => {
