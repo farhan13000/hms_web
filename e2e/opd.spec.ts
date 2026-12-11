@@ -36,8 +36,11 @@ async function signIn(page: Page) {
 async function pickFirstDoctor(page: Page): Promise<string> {
   const doctor = page.getByLabel('Doctor', { exact: true });
   await expect(doctor.locator('option')).not.toHaveCount(1); // options loaded beyond "Choose a doctor"
-  await doctor.selectOption({ index: 1 });
-  return (await doctor.locator('option:checked').textContent())!.split(' · ')[0]!;
+  const first = doctor.locator('option').nth(1);
+  const [id, label] = [(await first.getAttribute('value'))!, (await first.textContent())!];
+  await doctor.selectOption(id);
+  await expect(doctor).toHaveValue(id);
+  return label.split(' · ')[0]!;
 }
 
 test('reception books and checks in; the doctor calls the token and the TV shows it', async ({
@@ -53,11 +56,11 @@ test('reception books and checks in; the doctor calls the token and the TV shows
   await page.goto('/opd/schedules');
   const doctorName = await pickFirstDoctor(page);
   await page.getByRole('button', { name: 'Add session' }).click();
-  await page.getByLabel('Day').selectOption(String(isoWeekday));
-  await page.getByLabel('Start').fill('00:00');
-  await page.getByLabel('End').fill('23:55');
-  await page.getByLabel('Minutes per slot').fill('5');
-  await page.getByLabel('Most appointments').fill('287');
+  await page.getByLabel('Day', { exact: true }).selectOption(String(isoWeekday));
+  await page.getByLabel('Start', { exact: true }).fill('00:00');
+  await page.getByLabel('End', { exact: true }).fill('23:55');
+  await page.getByLabel('Minutes per slot', { exact: true }).fill('5');
+  await page.getByLabel('Most appointments', { exact: true }).fill('287');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(
     page.getByText('Saved.').or(page.getByText('This overlaps another session of the doctor.')),
@@ -81,7 +84,10 @@ test('reception books and checks in; the doctor calls the token and the TV shows
   expect(await pickFirstDoctor(page)).toBe(doctorName);
   await page.getByRole('button', { name: /Free$/ }).first().click();
   await page.keyboard.press('F4');
-  await expect(page.getByText(/^Booked for /)).toBeVisible();
+  const booked = page.getByText(/^Booked for /);
+  const bookError = page.getByRole('region', { name: 'Slots' }).getByRole('alert');
+  await expect(booked.or(bookError)).toBeVisible();
+  expect(await bookError.count(), await bookError.allTextContents().then((t) => t.join(' '))).toBe(0);
   const row = page
     .getByRole('region', { name: 'Appointments this day' })
     .getByRole('listitem')
@@ -96,13 +102,13 @@ test('reception books and checks in; the doctor calls the token and the TV shows
   // 4. Admin: a TV display for this doctor; open its set-up link in a fresh browser (no staff sign-in)
   await page.goto('/opd/displays');
   await page.getByRole('button', { name: 'Add display' }).first().click();
-  await page.getByLabel('Name').fill(`E2E TV ${surname}`);
+  await page.getByLabel('Name', { exact: true }).fill(`E2E TV ${surname}`);
   await page
     .getByRole('checkbox', { name: new RegExp(doctorName) })
     .first()
     .click();
   await page.getByRole('button', { name: 'Create' }).click();
-  const link = await page.getByLabel('Set-up link').inputValue();
+  const link = await page.getByLabel('Set-up link', { exact: true }).inputValue();
   await page.getByRole('button', { name: 'Done' }).click();
   const tv = await (await browser.newContext()).newPage();
   await tv.goto(link); // the link carries the full address of this app
