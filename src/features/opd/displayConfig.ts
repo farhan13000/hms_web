@@ -37,3 +37,14 @@ export function parseSetupHash(hash: string): DisplayConfig | null {
 /** The link an admin opens on the TV once. */
 export const setupLink = (origin: string, token: string, doctorIds: string[]) =>
   `${origin}/display#token=${encodeURIComponent(token)}&doctors=${doctorIds.join(',')}`;
+
+/**
+ * How the TV splits its screen: 1 doctor fills it, 2 sit side by side, then 2×2, 3×2, 3×3 and 4×3 (12 at most).
+ * Every text size is a share of one card's height (--h) and width (--w), so tokens stay as big as the screen allows:
+ * on a 1080p 32-inch TV the now-serving token is about 10 cm tall for 1 doctor, 5 cm for 4 and 3.5 cm for 12.
+ */
+export function tvLayout(count: number): { cols: number; rows: number } {
+  const n = Math.min(Math.max(count, 1), 12);
+  const cols = n === 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
+  return { cols, rows: Math.ceil(n / cols) };
+}

@@ -6,7 +6,7 @@ import { signInAs } from '@/test/auth';
 import { DOCTOR_ID, makeAppointment, makeQueue, makeVisit, pickerRoutes, slotGrid } from '@/test/opd';
 import { makePatient, PATIENT_ID } from '@/test/patients';
 import { renderRoute } from '@/test/render';
-import { parseSetupHash, setupLink } from './displayConfig';
+import { parseSetupHash, setupLink, tvLayout } from './displayConfig';
 import { addDays, showDate, time12, todayIST } from './utils';
 
 const RECEPTION = ['patient.view', 'opd.view', 'opd.register', 'opd.token.manage', 'opd.queue.view'];
@@ -31,6 +31,18 @@ describe('OPD helpers', () => {
     expect(time12('12:00')).toBe('12:00 PM');
     expect(time12('14:30')).toBe('02:30 PM');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+  });
+
+  it('splits the TV screen by the number of doctors (12 at most)', () => {
+    expect([1, 2, 4, 5, 9, 12, 20].map((n) => tvLayout(n))).toEqual([
+      { cols: 1, rows: 1 },
+      { cols: 2, rows: 1 },
+      { cols: 2, rows: 2 },
+      { cols: 3, rows: 2 },
+      { cols: 3, rows: 3 },
+      { cols: 4, rows: 3 },
+      { cols: 4, rows: 3 },
+    ]);
   });
 
   it('reads the TV set-up link and rejects broken ones', () => {

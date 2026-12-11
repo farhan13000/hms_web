@@ -1,6 +1,7 @@
 import { Maximize } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { OpdDisplayDoctorsItem } from '@/api/generated/model';
 import { useGetOpdDisplay } from '@/api/generated/opd/opd';
 import { problemOf } from '@/api/problem';
 import { Button } from '@/components/ui/button';
@@ -11,12 +12,19 @@ import {
   loadDisplayConfig,
   parseSetupHash,
   saveDisplayConfig,
+  tvLayout,
   type DisplayConfig,
 } from './displayConfig';
 import { time12 } from './utils';
 
 /** The TV asks for fresh tokens this often (spec: every few seconds). */
 const POLL_MS = 5_000;
+
+/** A font size from the card's height and width shares, whichever is smaller. */
+const size = (ofHeight: number, ofWidth: number): CSSProperties => ({
+  fontSize: `min(calc(var(--h) * ${ofHeight}), calc(var(--w) * ${ofWidth}))`,
+  lineHeight: 1.1,
+});
 
 /** Fixed text on the TV shows in English and Hindi together, whatever the app language is. */
 function useBoth() {
@@ -95,6 +103,65 @@ function SetupScreen({ expired, onSave }: { expired: boolean; onSave: (c: Displa
   );
 }
 
+/** The doctor cards, sized to fill the screen (see tvLayout). */
+function TvGrid({ doctors }: { doctors: OpdDisplayDoctorsItem[] }) {
+  const both = useBoth();
+  const { cols, rows } = tvLayout(doctors.length);
+  // 91 vh is what is left under the header; the gaps between cards take a little of each share.
+  const grid = {
+    '--h': `${91 / rows - 1.5}vh`,
+    '--w': `${100 / cols - 1.5}vw`,
+    gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+    gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+  } as CSSProperties;
+  return (
+    <div className="grid min-h-0 flex-1 gap-[1.5vh]" style={grid} data-testid="tv-grid">
+      {doctors.slice(0, 12).map((d) => (
+        <section
+          key={d.doctorId}
+          aria-label={d.doctorName}
+          className="flex min-h-0 flex-col justify-between overflow-hidden rounded-xl bg-slate-800 px-[4%] py-[3%]"
+        >
+          <div
+            className={
+              cols >= 3 ? 'flex flex-col' : 'flex items-baseline justify-between gap-4' // narrow cards: room below the name
+            }
+          >
+            <h2 className="truncate font-semibold" style={size(0.09, 0.06)}>
+              {d.doctorName}
+            </h2>
+            {d.room && (
+              <p className="shrink-0 text-slate-300" style={size(0.08, 0.05)}>
+                <Both text={both('opd.room', { room: d.room })} />
+              </p>
+            )}
+          </div>
+          <div>
+            <p className="uppercase tracking-wide text-slate-400" style={size(0.05, 0.03)}>
+              <Both text={both('opd.board.nowServing')} />
+            </p>
+            <p
+              className="font-mono font-bold text-emerald-300"
+              style={size(0.3, 0.24)}
+              data-testid={`now-${d.doctorId}`}
+            >
+              {d.nowServing ?? '—'}
+            </p>
+          </div>
+          <div>
+            <p className="uppercase tracking-wide text-slate-400" style={size(0.05, 0.03)}>
+              <Both text={both('opd.display.next')} />
+            </p>
+            <ol className="flex flex-wrap gap-x-[0.6em] font-mono text-slate-100" style={size(0.11, 0.065)}>
+              {d.next.length ? d.next.map((tok) => <li key={tok}>{tok}</li>) : <li>—</li>}
+            </ol>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /** The board itself: one card per doctor with the token now serving and the next five. */
 function Board({ config, onUnauthorized }: { config: DisplayConfig; onUnauthorized: () => void }) {
   const both = useBoth();
@@ -129,18 +196,18 @@ function Board({ config, onUnauthorized }: { config: DisplayConfig; onUnauthoriz
     : '';
 
   return (
-    <main className="flex min-h-svh flex-col gap-6 bg-slate-900 p-6 text-white">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold">
+    <main className="flex h-svh flex-col gap-[1.5vh] overflow-hidden bg-slate-900 p-[1.5vh] text-white">
+      <header className="flex h-[7vh] items-center justify-between gap-4">
+        <h1 className="text-[4.5vh] font-semibold">
           <Both text={both('opd.display.title')} />
         </h1>
         <div className="flex items-center gap-4 text-slate-300">
           {display.isError && display.data && (
-            <span role="status" className="text-amber-300">
+            <span role="status" className="text-[3vh] text-amber-300">
               <Both text={both('opd.display.offline')} />
             </span>
           )}
-          {clock && <span className="font-mono text-2xl">{clock}</span>}
+          {clock && <span className="font-mono text-[4vh]">{clock}</span>}
           <Button
             variant="outline"
             className="min-h-11 border-slate-600 bg-transparent text-white"
@@ -152,38 +219,11 @@ function Board({ config, onUnauthorized }: { config: DisplayConfig; onUnauthoriz
         </div>
       </header>
       {!display.data ? (
-        <p className="text-2xl text-slate-300">
+        <p className="text-[5vh] text-slate-300">
           <Both text={both(display.isError ? 'opd.display.offline' : 'opd.display.loading')} />
         </p>
       ) : (
-        <div className="grid flex-1 gap-4 [grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))]">
-          {display.data.doctors.map((d) => (
-            <section
-              key={d.doctorId}
-              aria-label={d.doctorName}
-              className="flex flex-col rounded-xl bg-slate-800 p-5"
-            >
-              <h2 className="text-2xl font-semibold">{d.doctorName}</h2>
-              {d.room && (
-                <p className="text-lg text-slate-300">
-                  <Both text={both('opd.room', { room: d.room })} />
-                </p>
-              )}
-              <p className="mt-4 text-sm uppercase tracking-wide text-slate-400">
-                <Both text={both('opd.board.nowServing')} />
-              </p>
-              <p className="font-mono text-7xl font-bold text-emerald-300" data-testid={`now-${d.doctorId}`}>
-                {d.nowServing ?? '—'}
-              </p>
-              <p className="mt-4 text-sm uppercase tracking-wide text-slate-400">
-                <Both text={both('opd.display.next')} />
-              </p>
-              <ol className="flex flex-wrap gap-3 font-mono text-3xl">
-                {d.next.length ? d.next.map((tok) => <li key={tok}>{tok}</li>) : <li>—</li>}
-              </ol>
-            </section>
-          ))}
-        </div>
+        <TvGrid doctors={display.data.doctors} />
       )}
     </main>
   );
