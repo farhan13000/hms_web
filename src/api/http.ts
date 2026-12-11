@@ -60,7 +60,8 @@ export function refreshAccessToken(): Promise<string> {
 }
 
 // A 401 from these means "wrong password" or "sign in again", never "token expired".
-const NO_REFRESH = ['/auth/login', '/auth/refresh', '/auth/logout'];
+// /opd/display is the TV: it uses a device token, not a user session, so a 401 there must not try a refresh.
+const NO_REFRESH = ['/auth/login', '/auth/refresh', '/auth/logout', '/opd/display'];
 
 http.interceptors.response.use(undefined, async (error: unknown) => {
   if (!isAxiosError(error) || !error.config) throw error;
