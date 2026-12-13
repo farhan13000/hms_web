@@ -12,7 +12,7 @@ describe('menu', () => {
   it('shows each item only with its permission', () => {
     const reception = labels(['patient.view', 'opd.view', 'billing.view']);
     const admin = labels(ADMIN_PERMISSIONS);
-    expect(reception).toEqual(['dashboard', 'registration', 'opd', 'billing']);
+    expect(reception).toEqual(['dashboard', 'registration', 'opd', 'billing', 'bills']);
     expect(admin).toContain('users');
     expect(reception).not.toContain('users');
   });
