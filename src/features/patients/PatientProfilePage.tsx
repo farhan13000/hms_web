@@ -13,6 +13,7 @@ import { PatientBanner } from '@/components/hms/PatientBanner';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PatientBills } from '@/features/billing/PatientBills';
 import { PatientVisits } from '@/features/opd/PatientVisits';
 import { patientPath } from './display';
 import { PatientAlerts } from './PatientAlerts';
@@ -113,11 +114,12 @@ export function PatientProfilePage() {
           </Can>
         </TabsContent>
         <TabsContent value="bills">
-          <EmptyState
-            icon={ReceiptIndianRupee}
-            title={t('patients.profile.noBills')}
-            description={t('patients.profile.billsSoon')}
-          />
+          <Can
+            permission="billing.view"
+            fallback={<EmptyState icon={ReceiptIndianRupee} title={t('patients.profile.billsHidden')} />}
+          >
+            <PatientBills patientId={p.id} />
+          </Can>
         </TabsContent>
       </Tabs>
     </div>
