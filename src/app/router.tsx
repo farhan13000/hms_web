@@ -9,6 +9,11 @@ import { PayerTypesPage, ServiceCategoriesPage } from '@/features/admin/masters/
 import { NumberingPage } from '@/features/admin/numbering/NumberingPage';
 import { SettingsPage } from '@/features/admin/settings/SettingsPage';
 import { UsersPage } from '@/features/admin/users/UsersPage';
+import { ApprovalsPage } from '@/features/billing/ApprovalsPage';
+import { BillDetailPage } from '@/features/billing/BillDetailPage';
+import { BillsListPage } from '@/features/billing/BillsListPage';
+import { CounterPage } from '@/features/billing/CounterPage';
+import { ShiftPage } from '@/features/billing/ShiftPage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
@@ -61,6 +66,11 @@ export const routes: RouteObject[] = [
               guarded('opd.queue.call', { path: '/opd/desk', element: <DoctorDeskPage /> }),
               guarded('opd.schedule.manage', { path: '/opd/schedules', element: <SchedulesPage /> }),
               guarded('opd.display.manage', { path: '/opd/displays', element: <DisplayDevicesPage /> }),
+              guarded('billing.view', { path: '/billing', element: <CounterPage /> }),
+              guarded('billing.view', { path: '/billing/bills', element: <BillsListPage /> }),
+              guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
+              guarded('billing.collect', { path: '/billing/shift', element: <ShiftPage /> }),
+              guarded('billing.discount.approve', { path: '/billing/approvals', element: <ApprovalsPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

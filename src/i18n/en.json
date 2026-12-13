@@ -136,7 +136,10 @@
     "opdBoard": "OPD queues",
     "opdDesk": "My OPD queue",
     "opdSchedules": "OPD schedules",
-    "opdDisplays": "TV displays"
+    "opdDisplays": "TV displays",
+    "bills": "Bills",
+    "cashierShift": "Cashier shift",
+    "billingApprovals": "Billing approvals"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -752,8 +755,8 @@
       "redirected": "That record was merged. Showing {{uhid}}.",
       "noVisits": "No visits yet",
       "noBills": "No bills yet",
-      "billsSoon": "Bills appear here once billing is in use.",
-      "visitsHidden": "You don't have access to OPD visits."
+      "visitsHidden": "You don't have access to OPD visits.",
+      "billsHidden": "You don't have access to bills."
     },
     "details": {
       "edit": "Edit",
@@ -1066,6 +1069,279 @@
       "SCHEDULE_OVERLAP": "This overlaps another session of the doctor.",
       "DATE_IN_PAST": "Choose today or a later date.",
       "DOCTOR_INACTIVE": "This doctor is inactive."
+    }
+  },
+  "billing": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "gstRate": "{{rate}} % GST",
+    "mode": {
+      "CASH": "Cash",
+      "UPI": "UPI",
+      "CARD": "Card",
+      "CHEQUE": "Cheque"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "FINAL": "Final",
+      "CANCELLED": "Cancelled"
+    },
+    "refundStatus": {
+      "REQUESTED": "Asked",
+      "APPROVED": "Approved",
+      "PAID": "Paid out",
+      "REJECTED": "Rejected"
+    },
+    "shiftStatus": {
+      "OPEN": "Open",
+      "PENDING_APPROVAL": "Waiting for approval",
+      "CLOSED": "Closed"
+    },
+    "counter": {
+      "title": "Billing counter",
+      "description": "Scan or type the UHID, mobile or name. The patient's open charges become the bill.",
+      "openCharges": "Open charges",
+      "noCharges": "No open charges. Start the bill with a service.",
+      "makeBill_one": "Make bill ({{count}} charge)",
+      "makeBill_other": "Make bill ({{count}} charges)",
+      "orService": "Or add a service from the rate list:",
+      "chargeTaken": "A charge was just billed at another counter. The list is updated; try again.",
+      "otherPatient": "Other patient",
+      "next": "Next patient",
+      "details": "Bill details",
+      "cancelled": "This bill is cancelled.",
+      "billPatient": "New bill"
+    },
+    "services": {
+      "search": "Search services",
+      "placeholder": "Service code or name",
+      "results": "Services",
+      "none": "No service matches “{{q}}”"
+    },
+    "line": {
+      "description": "Item",
+      "qty": "Qty",
+      "qtyOf": "Qty of {{name}}",
+      "rate": "Rate",
+      "discount": "Discount",
+      "gst": "GST",
+      "amount": "Amount",
+      "remove": "Remove {{name}}",
+      "fromOrder": "From an order (qty fixed)"
+    },
+    "draft": {
+      "lines": "Bill lines",
+      "finalize": "Finalize bill",
+      "waiting": "A discount of {{pct}} is waiting for approval. The bill cannot change until it is decided.",
+      "discountPending": "A discount is waiting for approval; decide it first.",
+      "empty": "Add at least one line before finalizing."
+    },
+    "totals": {
+      "title": "Totals",
+      "gross": "Gross",
+      "discount": "Discount",
+      "gst": "GST",
+      "roundOff": "Round off",
+      "net": "Net amount",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "due": "Due"
+    },
+    "discount": {
+      "title": "Discount",
+      "open": "Discount",
+      "onLine": "On {{name}}",
+      "onBill": "On the whole bill",
+      "billHint": "Spread over the lines after their own discounts.",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "apply": "Apply discount",
+      "applied": "Discount applied",
+      "sent": "Discount sent for approval",
+      "overTitle": "Above your limit",
+      "overText": "This discount is {{asked}} of the bill; your limit is {{limit}}. Send it to an approver?",
+      "sendForApproval": "Send for approval",
+      "reasons": {
+        "HARDSHIP": "Financial hardship",
+        "STAFF": "Staff",
+        "SCHEME": "Scheme",
+        "COMPLAINT": "Complaint resolution",
+        "VIP": "VIP",
+        "OTHER": "Other"
+      },
+      "errors": {
+        "moreThanLine": "More than this line",
+        "moreThanBill": "More than what is left of the bill"
+      }
+    },
+    "pay": {
+      "title": "Take payment",
+      "done": "Paid in full",
+      "row": "Payment {{n}}",
+      "mode": "Mode",
+      "amount": "Amount",
+      "reference": "Reference / UTR",
+      "last4": "Card last 4 digits",
+      "split": "Split: add a mode",
+      "removeRow": "Remove payment {{n}}",
+      "left": "Left to pay",
+      "collect": "Collect",
+      "noPermission": "You can't take payments.",
+      "saved_one": "Payment saved",
+      "saved_other": "{{count}} payments saved",
+      "errors": {
+        "amount": "Enter an amount in rupees",
+        "last4": "Enter the last 4 digits of the card",
+        "reference": "Enter the reference (at least 4 characters)",
+        "moreThanDue": "More than the amount due",
+        "cashLimit": "Cash of ₹2 lakh or more is not allowed (Income Tax 269ST). Use another mode."
+      }
+    },
+    "print": {
+      "receipt": "Print receipt {{no}}",
+      "bill": "Print bill",
+      "failed": "Could not load the PDF to print. Try again."
+    },
+    "shift": {
+      "title": "Cashier shift",
+      "none": "No shift open",
+      "needed": "Open your shift to take payments.",
+      "open": "Open shift",
+      "openingCash": "Opening cash",
+      "current": "Current shift",
+      "openedAt": "Opened {{at}}",
+      "payments_one": "{{count}} payment",
+      "payments_other": "{{count}} payments",
+      "refresh": "Refresh",
+      "close": "Close shift",
+      "cashCount": "Count the cash",
+      "countOf": "Number of {{note}}",
+      "cashCounted": "Cash counted",
+      "settled": "{{mode}} settled",
+      "byMode": "By mode",
+      "expected": "Expected",
+      "counted": "Counted",
+      "difference": "Difference",
+      "reason": "Reason for the difference",
+      "reasonNeeded": "Write why the amounts differ (at least 5 characters)",
+      "closedOk": "Shift closed.",
+      "closedWaiting": "Shift closed; it waits for approval.",
+      "notOpen": "Open your shift first."
+    },
+    "list": {
+      "title": "Bills",
+      "filters": "Filters",
+      "from": "From",
+      "to": "To",
+      "status": "Status",
+      "cashier": "Cashier",
+      "all": "All",
+      "date": "Date",
+      "number": "Bill no.",
+      "patient": "Patient",
+      "none": "No bills for these filters",
+      "badRange": "“From” is after “To”."
+    },
+    "detail": {
+      "notFound": "Bill not found",
+      "lines": "Lines",
+      "payments": "Payments",
+      "refunds": "Refunds",
+      "noPayments": "No payments yet",
+      "receipt": "Receipt",
+      "receivedBy": "Received by",
+      "edit": "Edit at counter",
+      "collect": "Collect payment",
+      "creditNote": "Credit note",
+      "cancelled": "Cancelled {{at}}",
+      "discountBy": "Discount: {{reason}}, by {{by}}",
+      "approvedBy": "approved by {{name}}"
+    },
+    "cancel": {
+      "action": "Cancel bill",
+      "title": "Cancel this bill?",
+      "finalNote": "Every payment must be refunded first. A credit note is made.",
+      "done": "Bill cancelled",
+      "unrefunded": "Refund every payment before cancelling.",
+      "refundInProgress": "A refund is still in progress."
+    },
+    "refund": {
+      "action": "Refund",
+      "ask": "Refund for receipt {{no}}",
+      "refundable": "Refundable",
+      "send": "Ask for refund",
+      "requested": "Refund asked; another user approves it",
+      "approved": "Refund approved",
+      "rejected": "Refund rejected",
+      "rejectTitle": "Reject this refund?",
+      "payOut": "Pay out",
+      "paid": "Refund paid out",
+      "number": "Refund no.",
+      "people": "Who",
+      "askedBy": "Asked by {{name}}",
+      "decidedBy": "Decided by {{name}}",
+      "paidBy": "Paid by {{name}}",
+      "sameUser": "You asked for this refund; someone else must decide it.",
+      "errors": {
+        "moreThanPaid": "More than can be refunded",
+        "reason": "Write a reason (at least 5 characters)"
+      }
+    },
+    "approvals": {
+      "title": "Approvals",
+      "description": "Discounts, refunds and shift differences waiting for you.",
+      "nothingForYou": "Nothing here needs your approval.",
+      "discounts": "Discounts",
+      "refundsToDecide": "Refunds to approve",
+      "refundsToPay": "Approved refunds to pay out",
+      "shifts": "Shifts with a difference",
+      "noneWaiting": "Nothing waiting.",
+      "askedBy": "Asked by {{name}}, {{at}}",
+      "lineCount_one": "{{count}} line discount",
+      "lineCount_other": "{{count}} line discounts",
+      "openBill": "Open the bill",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "rejectDiscount": "Reject this discount?",
+      "sameUser": "You asked for this; someone else must decide.",
+      "overLimit": "This is above your approval limit.",
+      "alreadyDecided": "Someone already decided this."
+    },
+    "audit": {
+      "title": "History",
+      "none": "No history yet",
+      "system": "System",
+      "actions": {
+        "billing_invoice": {
+          "create": "Bill started",
+          "add_line": "Line added",
+          "remove_line": "Line removed",
+          "update_line": "Qty changed",
+          "discount": "Discount set",
+          "finalize": "Bill finalized",
+          "cancel": "Bill cancelled"
+        },
+        "billing_charge": {
+          "create": "Charge recorded",
+          "duplicate_ignored": "Repeat charge ignored"
+        },
+        "billing_discount_request": {
+          "create": "Discount sent for approval",
+          "approve": "Discount approved",
+          "reject": "Discount rejected",
+          "decide": "Discount decided"
+        },
+        "billing_payment": {
+          "create": "Payment received"
+        },
+        "billing_refund": {
+          "create": "Refund asked",
+          "approve": "Refund approved",
+          "reject": "Refund rejected",
+          "decide": "Refund decided",
+          "pay": "Refund paid out"
+        }
+      }
     }
   }
 }
