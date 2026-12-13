@@ -144,6 +144,7 @@ const format = (o: Partial<NumberingFormat> = {}): NumberingFormat => ({
   fy: '2026-27',
   prefix: 'INV',
   padding: 6,
+  shortFy: false,
   nextValue: 124,
   preview: 'INV/2026-27/000124',
   ...o,
