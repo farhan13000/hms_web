@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 /**
  * Find an active item by code, name, generic name or barcode. A scanner types the barcode and Enter, which takes the
  * first match, so scanning and typing work the same way. Arrow keys move through the list.
+ * onSubmitText (the sale counter) gets Enter first, to look the text up as an exact barcode or code; when it
+ * finds nothing the first match is taken as usual.
  */
 export function ItemSearch({
   onPick,
@@ -17,8 +19,10 @@ export function ItemSearch({
   autoFocus,
   ref,
   className,
+  onSubmitText,
 }: {
   onPick: (item: StockItem) => void;
+  onSubmitText?: (text: string) => Promise<boolean>;
   label: string;
   placeholder?: string;
   autoFocus?: boolean;
@@ -68,8 +72,19 @@ export function ItemSearch({
             } else if (e.key === 'Enter') {
               e.preventDefault();
               e.stopPropagation();
+              const typed = text.trim();
               const item = items[active] ?? items[0];
-              if (item && search === text.trim()) pick(item);
+              const fallback = () => {
+                if (item && search === typed) pick(item);
+              };
+              if (onSubmitText && typed && active === 0) {
+                void onSubmitText(typed).then((found) => {
+                  if (found) {
+                    setText('');
+                    setActive(0);
+                  } else fallback();
+                });
+              } else fallback();
             } else if (e.key === 'Escape') {
               setText('');
             }

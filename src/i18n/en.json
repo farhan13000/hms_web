@@ -1553,5 +1553,79 @@
         "notEnough": "Not that many in stock any more."
       }
     }
+  },
+  "pharmacy": {
+    "counter": {
+      "title": "Pharmacy counter",
+      "description": "Scan each pack (or type the name). The batch is chosen by expiry (FEFO). F2 sells.",
+      "scan": "Scan or search a medicine",
+      "scanPlaceholder": "Scan the barcode, or type 2 letters of the name",
+      "cart": "Medicines in this sale",
+      "empty": "No medicines yet",
+      "emptyText": "Scan the first pack to start the bill.",
+      "exp": "Exp",
+      "qty": "Qty",
+      "rate": "Price ₹",
+      "atMrp": "MRP",
+      "remove": "Remove {{name}}",
+      "dosage": "Dosage",
+      "dosageWords": "Quick dosage words",
+      "buyer": "Customer",
+      "buyers": {
+        "walkIn": "Walk-in",
+        "patient": "Hospital patient"
+      },
+      "customerName": "Customer name",
+      "customerMobile": "Mobile (optional)",
+      "otherPatient": "Other patient",
+      "rx": "Prescription",
+      "rxText": "Needed for Schedule H / H1 medicines; it goes into the register.",
+      "prescriberName": "Doctor's name",
+      "prescriberRegNo": "Doctor's registration no.",
+      "rxRef": "Prescription ref.",
+      "rxDate": "Prescription date",
+      "totals": "Bill",
+      "noTotals": "The total appears once the medicines are in.",
+      "sell": "Sell (F2)"
+    },
+    "done": {
+      "title": "Sold · {{no}}",
+      "items_one": "{{count}} line",
+      "items_other": "{{count}} lines",
+      "details": "Sale details",
+      "next": "Next customer"
+    },
+    "bill": {
+      "title": "Pharmacy bill (tax invoice)",
+      "to": "To",
+      "prescriber": "Prescribed by",
+      "item": "Medicine",
+      "qty": "Qty",
+      "rate": "Price",
+      "amount": "Amount",
+      "taxable": "Taxable value",
+      "gst": "GST (included)",
+      "roundOff": "Round off",
+      "net": "Total",
+      "paid": "Paid",
+      "due": "Due",
+      "mrpNote": "Prices include GST. Never above MRP.",
+      "returnNote": "Returns with this bill until {{date}}.",
+      "print": {
+        "80mm": "Print bill (80 mm)",
+        "a5": "Print bill (A5)"
+      }
+    },
+    "errors": {
+      "customerName": "Enter the customer's name.",
+      "patient": "Choose the patient.",
+      "prescriber": "Enter the doctor's name.",
+      "regNo": "Enter the doctor's registration no.",
+      "rxRef": "Enter the prescription reference.",
+      "noLines": "Scan at least one medicine.",
+      "qty": "1 to 10000",
+      "wait": "The bill is still being worked out. Try again in a moment.",
+      "fixCart": "Fix the medicines marked in red first."
+    }
   }
 }

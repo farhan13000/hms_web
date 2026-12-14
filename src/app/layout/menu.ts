@@ -112,7 +112,7 @@ export const MENU: MenuGroup[] = [
     key: 'pharmacy',
     labelKey: 'menu.groups.pharmacy',
     items: [
-      item('pharmacy', '/pharmacy', Pill, 'pharmacy', 'pharmacy.sell'),
+      item('pharmacy', '/pharmacy', Pill, 'pharmacy', 'pharmacy.sell', false),
       item('pharmacySales', '/pharmacy/sales', ReceiptText, 'pharmacy', 'pharmacy.view'),
       item('h1Register', '/pharmacy/h1-register', BookLock, 'pharmacy', 'pharmacy.view'),
       item('stock', '/stock', Boxes, 'pharmacy', 'stock.view', false),

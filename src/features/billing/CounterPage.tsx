@@ -75,7 +75,7 @@ export function CounterPage() {
 }
 
 /** Payments need an open shift: say so at the top, with the opening form right there. */
-function ShiftNotice() {
+export function ShiftNotice() {
   const { t } = useTranslation();
   const current = useGetCurrentBillingShift({ query: { staleTime: 30_000 } });
   if (!current.data || current.data.shift) return null;
