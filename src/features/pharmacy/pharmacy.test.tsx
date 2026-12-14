@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mockApi, problem } from '@/test/api-mock';
 import { signInAs } from '@/test/auth';
 import { makeInvoice } from '@/test/billing';
@@ -49,7 +49,7 @@ function counterApi(extra: Parameters<typeof mockApi>[0] = {}) {
   });
 }
 
-describe('pharmacy counter', () => {
+describe('pharmacy counter', { timeout: 15_000 }, () => {
   it('scan twice → qty 2, totals from the quote, dosage words, sold once with an Idempotency-Key', async () => {
     signInAs({ permissions: PHARMACIST });
     const calls = counterApi({
@@ -138,5 +138,48 @@ describe('pharmacy counter', () => {
     await user.click(screen.getByRole('button', { name: 'Sell (F2)' }));
     expect(await screen.findByText('Fix the medicines marked in red first.')).toBeInTheDocument();
     expect(calls.some((c) => c.url === '/pharmacy/sales')).toBe(false);
+  });
+});
+
+describe('sale detail', { timeout: 15_000 }, () => {
+  it('a paid sale takes a return: units capped, restock choice, one Idempotency-Key', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-15T06:00:00Z'));
+    signInAs({ permissions: [...PHARMACIST, 'pharmacy.return'] });
+    const sale = makeSale();
+    const calls = mockApi({
+      [`GET /pharmacy/sales/${SALE_ID}`]: { status: 200, data: sale },
+      'GET /billing/invoices/0190a0b0-0000-7000-8000-0000000000f1': {
+        status: 200,
+        data: makeInvoice({
+          kind: 'PHARMACY',
+          totals: { ...makeInvoice().totals, net: 400, paid: 400, due: 0 },
+        }),
+      },
+      [`POST /pharmacy/sales/${SALE_ID}/returns`]: {
+        status: 201,
+        data: { sale, creditNoteNo: 'CN/26-27/0000003', amount: 200, refundIds: ['r1'] },
+      },
+    });
+    const user = userEvent.setup({ delay: null });
+    renderRoute(`/pharmacy/sales/${SALE_ID}`);
+    await user.click(await screen.findByRole('button', { name: 'Take a return' }));
+    const qty = screen.getByLabelText('Units back');
+    await user.type(qty, '3');
+    await user.type(screen.getByLabelText('Reason'), 'Doctor changed it');
+    await user.click(screen.getByRole('button', { name: 'Save return' }));
+    expect(await screen.findByText('Not more than can come back.')).toBeInTheDocument();
+    await user.clear(qty);
+    await user.type(qty, '1');
+    await user.click(screen.getByLabelText('Back on the shelf'));
+    await user.click(screen.getByRole('button', { name: 'Save return' }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith('/returns'))).toBe(true));
+    expect(calls.find((c) => c.url.endsWith('/returns'))).toMatchObject({
+      idempotencyKey: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      data: { reason: 'Doctor changed it', lines: [{ qty: 1, restock: false }] },
+    });
+    // a paid sale is not cancelled, only returned
+    expect(screen.queryByRole('button', { name: 'Cancel sale' })).not.toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

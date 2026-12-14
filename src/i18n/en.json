@@ -1625,7 +1625,70 @@
       "noLines": "Scan at least one medicine.",
       "qty": "1 to 10000",
       "wait": "The bill is still being worked out. Try again in a moment.",
-      "fixCart": "Fix the medicines marked in red first."
+      "fixCart": "Fix the medicines marked in red first.",
+      "returnQty": "Not more than can come back.",
+      "nothingToReturn": "Enter the units coming back for at least one medicine."
+    },
+    "sales": {
+      "title": "Pharmacy sales",
+      "filters": "Find sales",
+      "billNo": "Bill no.",
+      "none": "No sales found",
+      "status": {
+        "COMPLETED": "Sold",
+        "CANCELLED": "Cancelled"
+      },
+      "day": "Day summary",
+      "daySales_one": "{{count}} sale",
+      "daySales_other": "{{count}} sales",
+      "dayReturns_one": "{{count}} return",
+      "dayReturns_other": "{{count}} returns",
+      "dayNet": "Net",
+      "dayCancelled": "Cancelled"
+    },
+    "detail": {
+      "bill": "Bill in billing",
+      "cancelledBecause": "Cancelled: {{reason}}",
+      "returned": "Returned",
+      "returns": "Returns",
+      "returnUntil": "Returns are taken until {{date}}.",
+      "takeReturn": "Take a return",
+      "cancel": "Cancel sale",
+      "cancelTitle": "Cancel {{no}}?",
+      "cancelText": "Only an unpaid sale can be cancelled. The medicines go back to stock and the bill is cancelled with a credit note.",
+      "cancelled": "Sale cancelled; stock is back",
+      "paidNoCancel": "This sale is paid: take a return instead.",
+      "credited": "Credited (returns)",
+      "refunded": "Refunded",
+      "returnTitle": "Return from {{no}}",
+      "returnText": "Units coming back per medicine. Untick \"back on the shelf\" for damaged packs.",
+      "canReturn_one": "{{count}} can come back",
+      "canReturn_other": "{{count}} can come back",
+      "returnQty": "Units back",
+      "restock": "Back on the shelf",
+      "saveReturn": "Save return",
+      "returnSaved": "Return saved: credit note {{no}}",
+      "refundNext": "The refund is approved and paid in billing.",
+      "windowOver": "The return period for this bill is over."
+    },
+    "h1": {
+      "title": "Schedule H1 register",
+      "description": "Every H1 unit sold or returned, with the prescriber and the running balance.",
+      "print": "Print register",
+      "printTitle": "Schedule H1 register · {{from}} to {{to}}",
+      "none": "No H1 entries in this period",
+      "cols": {
+        "when": "Date & time",
+        "drug": "Drug",
+        "batch": "Batch",
+        "patient": "Patient",
+        "prescriber": "Prescriber (reg. no.)",
+        "rx": "Rx ref.",
+        "out": "Out",
+        "in": "In",
+        "balance": "Balance",
+        "bill": "Bill no."
+      }
     }
   }
 }

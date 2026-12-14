@@ -28,6 +28,9 @@ import { DoctorDeskPage } from '@/features/opd/DoctorDeskPage';
 import { FrontDeskPage } from '@/features/opd/FrontDeskPage';
 import { QueueBoardPage } from '@/features/opd/QueueBoardPage';
 import { SchedulesPage } from '@/features/opd/SchedulesPage';
+import { H1RegisterPage } from '@/features/pharmacy/H1RegisterPage';
+import { SaleDetailPage } from '@/features/pharmacy/SaleDetailPage';
+import { SalesListPage } from '@/features/pharmacy/SalesListPage';
 import { PharmacyCounterPage } from '@/features/pharmacy/CounterPage';
 import { GrnListPage } from '@/features/stock/GrnListPage';
 import { GrnPage } from '@/features/stock/GrnPage';
@@ -78,6 +81,9 @@ export const routes: RouteObject[] = [
               guarded('billing.collect', { path: '/billing/shift', element: <ShiftPage /> }),
               guarded('billing.discount.approve', { path: '/billing/approvals', element: <ApprovalsPage /> }),
               guarded('pharmacy.sell', { path: '/pharmacy', element: <PharmacyCounterPage /> }),
+              guarded('pharmacy.view', { path: '/pharmacy/sales', element: <SalesListPage /> }),
+              guarded('pharmacy.view', { path: '/pharmacy/sales/:id', element: <SaleDetailPage /> }),
+              guarded('pharmacy.view', { path: '/pharmacy/h1-register', element: <H1RegisterPage /> }),
               guarded('stock.view', { path: '/stock', element: <StockPage /> }),
               guarded('stock.view', { path: '/stock/items', element: <ItemsPage /> }),
               guarded('stock.view', { path: '/stock/grns', element: <GrnListPage /> }),

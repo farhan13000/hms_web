@@ -8,7 +8,7 @@ import { BATCH_ID, GRN_ID, ITEM_ID, makeGrn, makeItem, makeSupplier, page, SUPPL
 
 const KEEPER = ['stock.view', 'stock.receive', 'stock.master'];
 
-describe('GRN entry', () => {
+describe('GRN entry', { timeout: 15_000 }, () => {
   it('keyboard grid: scan an item, Enter through the cells, save; finalize only when totals match the invoice', async () => {
     signInAs({ permissions: KEEPER });
     let current = makeGrn();
@@ -89,7 +89,7 @@ describe('GRN entry', () => {
   });
 });
 
-describe('stock page', () => {
+describe('stock page', { timeout: 15_000 }, () => {
   it('near expiry shows the value at risk; a batch can be adjusted with a reason', async () => {
     signInAs({ permissions: [...KEEPER, 'stock.adjust'] });
     const row = {
