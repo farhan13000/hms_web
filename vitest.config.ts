@@ -10,6 +10,8 @@ export default mergeConfig(
       setupFiles: ['./src/test/setup.ts'],
       include: ['src/**/*.test.{ts,tsx}'],
       css: false,
+      // whole-page flows (scan, type, save) take a few seconds when every file runs at once
+      testTimeout: 15_000,
     },
   }),
 );
