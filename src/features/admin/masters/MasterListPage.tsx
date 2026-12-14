@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
+import { useMutation, useQueryClient, type QueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type { ColumnDef, PaginationState } from '@tanstack/react-table';
 import { MoreHorizontal, Plus, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -23,7 +23,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { invalidateMasters } from './cache';
 import { FormSheet } from './SheetForm';
 
-export type MasterRow = { id: string; code: string; name: string; isActive: boolean };
+/** code is left out by masters without one (suppliers): the Code column is then hidden. */
+export type MasterRow = { id: string; code?: string; name: string; isActive: boolean };
 type Page<T> = { items: T[]; total: number; page: number; pageSize: number };
 export type ListParams = { search?: string; active?: 'true' | 'false'; page: number; pageSize: number };
 
@@ -44,6 +45,10 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
   setActive,
   renderForm,
   headerActions,
+  managePermission = 'admin.masters.manage',
+  invalidate = invalidateMasters,
+  showCode = true,
+  searchPlaceholder,
 }: {
   /** i18n group under masters.* (title, description, add, empty texts) */
   kind: string;
@@ -63,10 +68,16 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
   /** The add / edit form (inside a side sheet). item undefined = add. */
   renderForm: (props: { item?: T; onDone: () => void }) => ReactNode;
   headerActions?: ReactNode;
+  /** Who may add, edit and (de)activate (stock masters: stock.master). */
+  managePermission?: string;
+  /** What to reload after a change (default: the admin masters). */
+  invalidate?: (queryClient: QueryClient) => Promise<unknown>;
+  showCode?: boolean;
+  searchPlaceholder?: string;
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const canManage = usePermission('admin.masters.manage');
+  const canManage = usePermission(managePermission);
   const [search, setSearch] = useState('');
   const [active, setActiveFilter] = useState<'all' | 'true' | 'false'>('all');
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 20 });
@@ -87,7 +98,7 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
     onSuccess: async (_res, { item, to }) => {
       toast.success(t(to ? 'masters.common.activated' : 'masters.common.deactivated', { name: item.name }));
       setConfirm(null);
-      await invalidateMasters(queryClient);
+      await invalidate(queryClient);
     },
     onError: (error) => {
       const problem = problemOf(error);
@@ -113,13 +124,16 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
   );
 
   const columns = useMemo<ColumnDef<T>[]>(() => {
-    const cols: ColumnDef<T>[] = [
+    const codeColumn: ColumnDef<T>[] = [
       {
         id: 'code',
         header: labels.code,
         enableHiding: false,
         cell: ({ row }) => <span className="font-mono text-sm font-medium">{row.original.code}</span>,
       },
+    ];
+    const cols: ColumnDef<T>[] = [
+      ...(showCode ? codeColumn : []),
       { id: 'name', header: labels.name, enableHiding: false, cell: ({ row }) => row.original.name },
       ...extraColumns,
       {
@@ -176,7 +190,7 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
       });
     }
     return cols;
-  }, [labels, extraColumns, canManage, t, toggleMutate]);
+  }, [labels, extraColumns, canManage, t, toggleMutate, showCode]);
 
   const resetPage = () => setPagination((p) => ({ ...p, pageIndex: 0 }));
   const filtering = !!search || active !== 'all' || extraFiltering;
@@ -212,7 +226,7 @@ export function MasterListPage<T extends MasterRow, F extends object = object>({
           setSearch(v);
           resetPage();
         }}
-        searchPlaceholder={t('masters.common.searchPlaceholder')}
+        searchPlaceholder={searchPlaceholder ?? t('masters.common.searchPlaceholder')}
         toolbar={
           <>
             {toolbar}

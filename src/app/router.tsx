@@ -28,6 +28,8 @@ import { DoctorDeskPage } from '@/features/opd/DoctorDeskPage';
 import { FrontDeskPage } from '@/features/opd/FrontDeskPage';
 import { QueueBoardPage } from '@/features/opd/QueueBoardPage';
 import { SchedulesPage } from '@/features/opd/SchedulesPage';
+import { ItemsPage } from '@/features/stock/ItemsPage';
+import { SuppliersPage } from '@/features/stock/SuppliersPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -71,6 +73,8 @@ export const routes: RouteObject[] = [
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
               guarded('billing.collect', { path: '/billing/shift', element: <ShiftPage /> }),
               guarded('billing.discount.approve', { path: '/billing/approvals', element: <ApprovalsPage /> }),
+              guarded('stock.view', { path: '/stock/items', element: <ItemsPage /> }),
+              guarded('stock.view', { path: '/stock/suppliers', element: <SuppliersPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

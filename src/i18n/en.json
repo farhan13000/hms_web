@@ -113,8 +113,8 @@
     "icu": "ICU",
     "lab": "Laboratory",
     "radiology": "Radiology",
-    "pharmacy": "Pharmacy",
-    "stock": "Stores",
+    "pharmacy": "Pharmacy counter",
+    "stock": "Stock",
     "billing": "Billing",
     "insurance": "Insurance / TPA",
     "procurement": "Purchase",
@@ -139,7 +139,12 @@
     "opdDisplays": "TV displays",
     "bills": "Bills",
     "cashierShift": "Cashier shift",
-    "billingApprovals": "Billing approvals"
+    "billingApprovals": "Billing approvals",
+    "pharmacySales": "Pharmacy sales",
+    "h1Register": "H1 register",
+    "grns": "Goods received (GRN)",
+    "stockItems": "Medicines & items",
+    "suppliers": "Suppliers"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -389,6 +394,22 @@
       "emptyTitle": "No payer types yet",
       "emptyText": "Add at least Cash.",
       "formText": "Code and name of the payer type."
+    },
+    "stockItems": {
+      "title": "Medicines & items",
+      "description": "Everything the store keeps: medicines and consumables, with schedule, GST and barcode.",
+      "add": "Add item",
+      "emptyTitle": "No items yet",
+      "emptyText": "Add the medicines the store sells; then receive stock with a GRN.",
+      "formText": "Quantities are counted in units (tablet, bottle); MRP is entered per unit on the GRN."
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "description": "Distributors the store buys from.",
+      "add": "Add supplier",
+      "emptyTitle": "No suppliers yet",
+      "emptyText": "Add a supplier before the first GRN.",
+      "formText": "GSTIN and drug licence number are printed on purchase records."
     }
   },
   "hospital": {
@@ -1342,6 +1363,54 @@
           "pay": "Refund paid out"
         }
       }
+    }
+  },
+  "stock": {
+    "schedule": {
+      "NONE": "No schedule",
+      "H": "Schedule H",
+      "H1": "Schedule H1",
+      "X": "Schedule X"
+    },
+    "items": {
+      "search": "Search by code, name, generic name or barcode",
+      "details": "Generic · strength · form",
+      "code": "Code",
+      "name": "Name",
+      "genericName": "Generic name",
+      "form": "Form (tablet, syrup…)",
+      "strength": "Strength",
+      "manufacturer": "Manufacturer",
+      "schedule": "Schedule",
+      "hsn": "HSN",
+      "gst": "GST",
+      "gstRateBp": "GST",
+      "packSize": "Units per pack",
+      "unit": "Unit",
+      "barcode": "Barcode",
+      "reorderLevel": "Reorder level"
+    },
+    "suppliers": {
+      "search": "Search by name or GSTIN",
+      "name": "Name",
+      "gstin": "GSTIN",
+      "drugLicenceNo": "Drug licence no.",
+      "contactName": "Contact person",
+      "contact": "Contact",
+      "phone": "Mobile",
+      "email": "Email",
+      "address": "Address"
+    },
+    "errors": {
+      "code": "2-30 characters: letters, digits, - or _.",
+      "nameTooLong": "At most 200 characters.",
+      "wholeNumber": "Enter a whole number.",
+      "unit": "Enter the unit, e.g. tablet.",
+      "barcode": "4-40 letters or digits, or leave it empty.",
+      "barcodeExists": "This barcode is already on another item.",
+      "gstin": "A 15-character GSTIN, or leave it empty.",
+      "mobile": "10 digits starting with 6, 7, 8 or 9.",
+      "email": "Enter a valid email, or leave it empty."
     }
   }
 }
