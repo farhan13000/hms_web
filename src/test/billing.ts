@@ -10,7 +10,9 @@ export const CASHIER_ID = '0190a0b0-0000-7000-8000-0000000000f4';
 export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => ({
   id: INVOICE_ID,
   invoiceNo: 'OP/26-27/0000001',
+  kind: 'OP',
   status: 'FINAL',
+  customer: null,
   patient: { id: PATIENT_ID, uhid: 'UHID/2026-27/000123-6', fullName: 'Ramesh Kumar' },
   visitId: null,
   payerType: null,
@@ -23,6 +25,7 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
     net: 50_000,
     paid: 0,
     refunded: 0,
+    credited: 0,
     due: 50_000,
   },
   finalizedAt: '2026-12-13T05:00:00.000Z',
@@ -33,6 +36,7 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
   finalizedById: CASHIER_ID,
   cancelReason: null,
   creditNote: null,
+  returnNotes: [],
   lines: [
     {
       id: LINE_ID,
@@ -42,6 +46,7 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
       hsnSac: null,
       qty: 1,
       rate: 50_000,
+      taxInclusive: false,
       gross: 50_000,
       lineDiscount: 0,
       discount: 0,
