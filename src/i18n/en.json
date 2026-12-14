@@ -1484,6 +1484,74 @@
         "units": "At least one unit.",
         "noLines": "Add at least one item."
       }
+    },
+    "page": {
+      "title": "Stock",
+      "description": "What is on the shelf in the main store, and what needs action.",
+      "tabs": {
+        "current": "Current stock",
+        "nearExpiry": "Near expiry",
+        "expired": "Expired",
+        "reorder": "Reorder",
+        "ledger": "Ledger"
+      },
+      "includeEmpty": "Also items with no stock",
+      "noStock": "No stock yet",
+      "qty": "Qty",
+      "value": "Value (cost)",
+      "more": "Showing {{shown}} of {{total}} items: search to find the rest.",
+      "valueAtRisk": "Value at cost",
+      "within": "Expiring within",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "noNearExpiry": "Nothing expires in this period.",
+      "noExpired": "No expired stock on the shelf.",
+      "noReorder": "Every item is above its reorder level.",
+      "sellable": "Sellable now",
+      "shortBy": "Short by",
+      "ledgerItem": "Item for the ledger",
+      "chooseItem": "Scan or search an item to see every movement of its stock.",
+      "noMovements": "No movements yet.",
+      "when": "When",
+      "movement": "Movement",
+      "balance": "Balance",
+      "note": "Note"
+    },
+    "expiry": {
+      "expired": "expired",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left"
+    },
+    "ledgerType": {
+      "PURCHASE": "Received (GRN)",
+      "PURCHASE_RETURN": "Returned to supplier",
+      "SALE": "Sold",
+      "RETURN": "Returned by customer",
+      "ADJUST": "Adjusted",
+      "EXPIRE": "Written off (expired)"
+    },
+    "batch": {
+      "actionsFor": "Actions for batch {{batch}}",
+      "ledger": "Ledger",
+      "inStock": "{{qty}} in stock",
+      "adjustTitle": "Adjust stock",
+      "adjustQty": "Change (+ found, − lost or damaged)",
+      "adjustHint": "For example -2 for two broken strips.",
+      "adjustConfirm": "Save adjustment",
+      "adjusted": "Stock adjusted",
+      "returnTitle": "Return to supplier",
+      "returnQty": "Units to return",
+      "returnConfirm": "Return",
+      "returned": "Purchase return {{no}} saved",
+      "writeOffTitle": "Write off (expired)",
+      "writeOffConfirm": "Write off",
+      "writtenOff": "Expired stock written off",
+      "errors": {
+        "reason": "Enter a reason (at least 3 characters).",
+        "adjustQty": "A whole number, not 0, and stock cannot go below 0.",
+        "returnQty": "From 1 up to what is in stock.",
+        "notEnough": "Not that many in stock any more."
+      }
     }
   }
 }

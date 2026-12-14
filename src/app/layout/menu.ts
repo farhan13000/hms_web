@@ -115,7 +115,7 @@ export const MENU: MenuGroup[] = [
       item('pharmacy', '/pharmacy', Pill, 'pharmacy', 'pharmacy.sell'),
       item('pharmacySales', '/pharmacy/sales', ReceiptText, 'pharmacy', 'pharmacy.view'),
       item('h1Register', '/pharmacy/h1-register', BookLock, 'pharmacy', 'pharmacy.view'),
-      item('stock', '/stock', Boxes, 'pharmacy', 'stock.view'),
+      item('stock', '/stock', Boxes, 'pharmacy', 'stock.view', false),
       item('grns', '/stock/grns', PackagePlus, 'pharmacy', 'stock.view', false),
       item('stockItems', '/stock/items', Tablets, 'pharmacy', 'stock.view', false),
       item('suppliers', '/stock/suppliers', Truck, 'pharmacy', 'stock.view', false),

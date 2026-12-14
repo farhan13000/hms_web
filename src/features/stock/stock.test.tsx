@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { mockApi, problem } from '@/test/api-mock';
 import { signInAs } from '@/test/auth';
 import { renderRoute } from '@/test/render';
-import { GRN_ID, ITEM_ID, makeGrn, makeItem, makeSupplier, page, SUPPLIER_ID } from '@/test/stock';
+import { BATCH_ID, GRN_ID, ITEM_ID, makeGrn, makeItem, makeSupplier, page, SUPPLIER_ID } from '@/test/stock';
 
 const KEEPER = ['stock.view', 'stock.receive', 'stock.master'];
 
@@ -86,5 +86,50 @@ describe('GRN entry', () => {
     await user.click(await screen.findByRole('button', { name: /Finalize/ }));
     expect(await screen.findByText('Expires before 2027-06-11')).toBeInTheDocument();
     expect(screen.getByLabelText('Expiry, row 1')).toHaveAttribute('aria-invalid', 'true');
+  });
+});
+
+describe('stock page', () => {
+  it('near expiry shows the value at risk; a batch can be adjusted with a reason', async () => {
+    signInAs({ permissions: [...KEEPER, 'stock.adjust'] });
+    const row = {
+      item: { id: ITEM_ID, code: 'PCM500', name: 'Paracetamol' },
+      batchId: BATCH_ID,
+      batchNo: 'B7',
+      expiry: '2027-01-20',
+      mrp: 200,
+      purchaseRate: 100,
+      qty: 30,
+      daysLeft: 37,
+      value: 3_000,
+    };
+    const calls = mockApi({
+      'GET /stock/near-expiry': {
+        status: 200,
+        data: { days: 90, items: [row, { ...row, batchId: 'x', batchNo: 'B8', value: 1_550 }] },
+      },
+      'POST /stock/adjustments': { status: 201, data: {} },
+    });
+    const user = userEvent.setup({ delay: null });
+    renderRoute('/stock?tab=nearExpiry');
+    expect(await screen.findByText('₹45.50')).toBeInTheDocument();
+    expect(screen.getAllByText(/37 days left/)).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: 'Actions for batch B7' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Adjust stock' }));
+    await user.type(screen.getByLabelText(/Change/), '-31');
+    await user.type(screen.getByLabelText('Reason'), 'Strips broken');
+    await user.click(screen.getByRole('button', { name: 'Save adjustment' }));
+    expect(await screen.findByText(/stock cannot go below 0/)).toBeInTheDocument();
+    await user.clear(screen.getByLabelText(/Change/));
+    await user.type(screen.getByLabelText(/Change/), '-2');
+    await user.click(screen.getByRole('button', { name: 'Save adjustment' }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === '/stock/adjustments')?.data).toEqual({
+        batchId: BATCH_ID,
+        qty: -2,
+        reason: 'Strips broken',
+      }),
+    );
   });
 });

@@ -31,6 +31,7 @@ import { SchedulesPage } from '@/features/opd/SchedulesPage';
 import { GrnListPage } from '@/features/stock/GrnListPage';
 import { GrnPage } from '@/features/stock/GrnPage';
 import { ItemsPage } from '@/features/stock/ItemsPage';
+import { StockPage } from '@/features/stock/StockPage';
 import { SuppliersPage } from '@/features/stock/SuppliersPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
@@ -75,6 +76,7 @@ export const routes: RouteObject[] = [
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
               guarded('billing.collect', { path: '/billing/shift', element: <ShiftPage /> }),
               guarded('billing.discount.approve', { path: '/billing/approvals', element: <ApprovalsPage /> }),
+              guarded('stock.view', { path: '/stock', element: <StockPage /> }),
               guarded('stock.view', { path: '/stock/items', element: <ItemsPage /> }),
               guarded('stock.view', { path: '/stock/grns', element: <GrnListPage /> }),
               guarded('stock.receive', { path: '/stock/grns/new', element: <GrnPage /> }),
