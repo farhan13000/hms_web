@@ -24,6 +24,7 @@ import { ComingSoonPage } from '@/features/home/pages/ComingSoonPage';
 import { DashboardPage } from '@/features/home/pages/DashboardPage';
 import { DisplayDevicesPage } from '@/features/opd/DisplayDevicesPage';
 import { DisplayPage } from '@/features/opd/DisplayPage';
+import { ConsultPage } from '@/features/emr/ConsultPage';
 import { DoctorDeskPage } from '@/features/opd/DoctorDeskPage';
 import { FrontDeskPage } from '@/features/opd/FrontDeskPage';
 import { QueueBoardPage } from '@/features/opd/QueueBoardPage';
@@ -73,6 +74,7 @@ export const routes: RouteObject[] = [
               guarded('opd.view', { path: '/opd', element: <FrontDeskPage /> }),
               guarded('opd.queue.view', { path: '/opd/board', element: <QueueBoardPage /> }),
               guarded('opd.queue.call', { path: '/opd/desk', element: <DoctorDeskPage /> }),
+              guarded('emr.view', { path: '/opd/consult/:visitId', element: <ConsultPage /> }),
               guarded('opd.schedule.manage', { path: '/opd/schedules', element: <SchedulesPage /> }),
               guarded('opd.display.manage', { path: '/opd/displays', element: <DisplayDevicesPage /> }),
               guarded('billing.view', { path: '/billing', element: <CounterPage /> }),

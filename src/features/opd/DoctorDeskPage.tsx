@@ -1,7 +1,7 @@
-import { BellRing, CheckCircle2, Stethoscope, UserX } from 'lucide-react';
+import { BellRing, CheckCircle2, ClipboardPen, Stethoscope, UserX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import type { OpdVisit } from '@/api/generated/model';
 import {
@@ -35,7 +35,16 @@ function ServingCard({ visit, onChanged }: { visit: OpdVisit; onChanged: () => v
   const start = useStartOpdConsult();
   const complete = useCompleteOpdConsult();
   const noShow = useMarkOpdNoShow();
+  const navigate = useNavigate();
+  const canConsult = usePermission('opd.consult');
   const busy = start.isPending || complete.isPending || noShow.isPending;
+  // a called patient is started first, so the consultation clock (startedAt) is right
+  const openConsult = () => {
+    const go = () => void navigate(`/opd/consult/${visit.id}`);
+    if (visit.status === 'CALLED' && canConsult) {
+      start.mutate({ id: visit.id }, { onSuccess: go, onError: (err) => toast.error(opdError(t, err)) });
+    } else go();
+  };
   const run = (m: typeof start, done: string) =>
     m.mutate(
       { id: visit.id },
@@ -62,6 +71,14 @@ function ServingCard({ visit, onChanged }: { visit: OpdVisit; onChanged: () => v
         {t(`opd.visitStatus.${visit.status}`)}
       </StatusBadge>
       <div className="flex flex-wrap gap-2">
+        {(visit.status === 'CALLED' || visit.status === 'IN_CONSULT') && (
+          <Can permission="emr.view">
+            <Button className="min-h-11" disabled={busy} onClick={openConsult}>
+              <ClipboardPen aria-hidden />
+              {t('opd.queue.openConsult')}
+            </Button>
+          </Can>
+        )}
         {visit.status === 'CALLED' && (
           <Can permission="opd.consult">
             <Button className="min-h-11" disabled={busy} onClick={() => run(start, t('opd.queue.started'))}>
