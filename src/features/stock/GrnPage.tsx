@@ -14,6 +14,7 @@ import {
   useCreateStockGrn,
   useFinalizeStockGrn,
   useGetStockGrn,
+  lookupStockItem,
   useListStockSuppliers,
   useUpdateStockGrn,
 } from '@/api/generated/stock/stock';
@@ -421,6 +422,15 @@ function GrnEditor({ grn }: { grn?: StockGrn }) {
                           <ItemSearch
                             label={t('stock.grn.cellLabel', { col: t('stock.grn.item'), row: i + 1 })}
                             onPick={(item) => pickItem(i, item)}
+                            onSubmitText={async (code) => {
+                              // a scanned barcode: exactly that item, even before the search list loads
+                              try {
+                                pickItem(i, (await lookupStockItem({ code })).item);
+                                return true;
+                              } catch {
+                                return false;
+                              }
+                            }}
                           />
                         </div>
                       )}

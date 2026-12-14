@@ -20,6 +20,7 @@ describe('GRN entry', { timeout: 15_000 }, () => {
     const calls = mockApi({
       'GET /stock/suppliers': { status: 200, data: page([makeSupplier()]) },
       'GET /stock/items': { status: 200, data: page([makeItem()]) },
+      'GET /stock/items/lookup': { status: 200, data: { item: makeItem(), available: 0 } },
       'POST /stock/grns': () => ({ status: 201, data: current }),
       [`GET /stock/grns/${GRN_ID}`]: () => ({ status: 200, data: current }),
       [`POST /stock/grns/${GRN_ID}/finalize`]: () => {
@@ -38,7 +39,6 @@ describe('GRN entry', { timeout: 15_000 }, () => {
 
     // a scanner types the barcode and Enter: the first match is taken, focus moves to the batch
     await user.type(screen.getByLabelText('Item, row 1'), '8901234567890');
-    await screen.findByRole('button', { name: /Paracetamol/ });
     await user.keyboard('{Enter}');
     expect(await screen.findByText('Paracetamol 500 mg')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByLabelText('Batch, row 1')).toHaveFocus());
