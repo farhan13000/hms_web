@@ -32,6 +32,16 @@ http.interceptors.request.use((config) => {
   return config;
 });
 
+// --- file uploads ----------------------------------------------------------------------------------------------
+// A file sent as the raw body (IPD consent scans) goes with its own type: orval writes one fixed Content-Type
+// (the first one the API lists, application/pdf) into the generated call, which would mislabel a JPEG or PNG.
+http.interceptors.request.use((config) => {
+  if (typeof Blob !== 'undefined' && config.data instanceof Blob && config.data.type) {
+    config.headers.set('Content-Type', config.data.type);
+  }
+  return config;
+});
+
 // --- refresh -------------------------------------------------------------------------------------------------------
 // One refresh at a time. Every request that gets a 401 while a refresh is running waits for the same promise
 // (the "queue"), so the refresh token is used once: using it twice would look like theft to the API, which then
