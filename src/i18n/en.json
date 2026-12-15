@@ -2104,7 +2104,7 @@
       }
     },
     "admit": {
-      "title": "Admit {{name}}",
+      "title": "Admit patient",
       "depositToAsk": "Deposit to ask",
       "estimate": "Estimate",
       "heldBed": "Bed {{bed}} is held until {{time}}",

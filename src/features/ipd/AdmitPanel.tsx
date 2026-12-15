@@ -66,6 +66,8 @@ export function AdmitPanel({
   const [deposit, setDeposit] = useState(request.deposit != null ? paiseToInput(request.deposit) : '');
   const [override, setOverride] = useState('');
   const [taken, setTaken] = useState<{ bedId: string; code: string }[] | null>(null);
+  // codes of the beds the API offered after a "bed taken" answer, so the one picked is still named
+  const [offered, setOffered] = useState<{ bedId: string; code: string }[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -78,11 +80,13 @@ export function AdmitPanel({
     if (s) return { id: s.bed.id, code: s.bed.code, wardId: s.ward.id, wardCode: s.ward.code };
     const f = free.data?.beds.find((b) => b.id === bedId);
     if (f) return { id: f.id, code: f.code, wardId: f.ward.id, wardCode: f.ward.code };
+    const o = offered.find((x) => x.bedId === bedId);
+    if (o) return { id: o.bedId, code: o.code, wardId: '', wardCode: '' };
     if (bedId && request.reservation?.bedId === bedId) {
       return { id: bedId, code: request.reservation.bedCode, wardId: '', wardCode: '' };
     }
     return bedId ? { id: bedId, code: '', wardId: '', wardCode: '' } : null;
-  }, [bedId, suggestions.data, free.data, request.reservation]);
+  }, [bedId, suggestions.data, free.data, request.reservation, offered]);
   const rule = chosen?.wardId ? wardById.get(chosen.wardId)?.genderRule : undefined;
   const genderOk = fitsGenderRule(rule, request.patient);
 
@@ -126,6 +130,7 @@ export function AdmitPanel({
       const problem = problemOf(err);
       if (problem?.code === 'BED_NOT_AVAILABLE') {
         setTaken(problem.suggestions ?? []);
+        setOffered(problem.suggestions ?? []);
         setBedId(null);
         await invalidateIpd(queryClient);
       }
