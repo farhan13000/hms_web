@@ -38,6 +38,14 @@ import { GrnPage } from '@/features/stock/GrnPage';
 import { ItemsPage } from '@/features/stock/ItemsPage';
 import { StockPage } from '@/features/stock/StockPage';
 import { SuppliersPage } from '@/features/stock/SuppliersPage';
+import { AdmissionDeskPage } from '@/features/ipd/AdmissionDeskPage';
+import { AdmissionPage } from '@/features/ipd/AdmissionPage';
+import { AdmissionsListPage } from '@/features/ipd/AdmissionsListPage';
+import { BedBoardPage } from '@/features/ipd/BedBoardPage';
+import { DischargesPage } from '@/features/ipd/DischargesPage';
+import { HousekeepingPage } from '@/features/ipd/HousekeepingPage';
+import { BedsPage, RoomsPage, WardsPage } from '@/features/ipd/MastersPages';
+import { TransfersPage } from '@/features/ipd/TransfersPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -77,6 +85,14 @@ export const routes: RouteObject[] = [
               guarded('emr.view', { path: '/opd/consult/:visitId', element: <ConsultPage /> }),
               guarded('opd.schedule.manage', { path: '/opd/schedules', element: <SchedulesPage /> }),
               guarded('opd.display.manage', { path: '/opd/displays', element: <DisplayDevicesPage /> }),
+              guarded('ipd.view', { path: '/ipd', element: <BedBoardPage /> }),
+              // /ipd/admit is for ipd.admit or ipd.request.create; the page shows only what the user may do
+              guarded('ipd.view', { path: '/ipd/admit', element: <AdmissionDeskPage /> }),
+              guarded('ipd.view', { path: '/ipd/admissions', element: <AdmissionsListPage /> }),
+              guarded('ipd.view', { path: '/ipd/admissions/:id', element: <AdmissionPage /> }),
+              guarded('ipd.view', { path: '/ipd/transfers', element: <TransfersPage /> }),
+              guarded('ipd.view', { path: '/ipd/discharges', element: <DischargesPage /> }),
+              guarded('ipd.bed.status', { path: '/ipd/housekeeping', element: <HousekeepingPage /> }),
               guarded('billing.view', { path: '/billing', element: <CounterPage /> }),
               guarded('billing.view', { path: '/billing/bills', element: <BillsListPage /> }),
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
@@ -104,6 +120,9 @@ export const routes: RouteObject[] = [
               guarded('admin.settings.manage', { path: '/admin/settings', element: <SettingsPage /> }),
               guarded('admin.settings.manage', { path: '/admin/numbering', element: <NumberingPage /> }),
               guarded('admin.users.view', { path: '/admin/users', element: <UsersPage /> }),
+              guarded('ipd.view', { path: '/admin/wards', element: <WardsPage /> }),
+              guarded('ipd.view', { path: '/admin/rooms', element: <RoomsPage /> }),
+              guarded('ipd.view', { path: '/admin/beds', element: <BedsPage /> }),
               ...COMING_SOON_ITEMS.map((item) =>
                 guarded(item.permission ?? '', {
                   path: item.path,

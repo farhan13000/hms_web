@@ -1,4 +1,6 @@
 import {
+  BedSingle,
+  DoorClosed,
   Activity,
   Banknote,
   BedDouble,
@@ -93,7 +95,7 @@ export const MENU: MenuGroup[] = [
     labelKey: 'menu.groups.clinical',
     items: [
       item('opdDesk', '/opd/desk', Stethoscope, 'clinical', 'opd.queue.call', false),
-      item('ipd', '/ipd', BedDouble, 'clinical', 'ipd.view'),
+      item('ipd', '/ipd', BedDouble, 'clinical', 'ipd.view', false),
       item('emr', '/emr', FileHeart, 'clinical', 'emr.view'),
       item('nursing', '/nursing', HeartPulse, 'clinical', 'nursing.view'),
       item('ot', '/ot', Scissors, 'clinical', 'ot.view'),
@@ -170,6 +172,9 @@ export const MENU: MenuGroup[] = [
       item('settings', '/admin/settings', SlidersHorizontal, 'admin', 'admin.settings.manage', false),
       item('numbering', '/admin/numbering', Hash, 'admin', 'admin.settings.manage', false),
       item('users', '/admin/users', UserCog, 'admin', 'admin.users.view', false),
+      item('wards', '/admin/wards', Hospital, 'admin', 'ipd.master.manage', false),
+      item('rooms', '/admin/rooms', DoorClosed, 'admin', 'ipd.master.manage', false),
+      item('beds', '/admin/beds', BedSingle, 'admin', 'ipd.master.manage', false),
       item('opdSchedules', '/opd/schedules', CalendarClock, 'admin', 'opd.schedule.manage', false),
       item('opdDisplays', '/opd/displays', MonitorPlay, 'admin', 'opd.display.manage', false),
     ],
