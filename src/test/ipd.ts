@@ -116,7 +116,7 @@ export const makeRequest = (o: Partial<IpdAdmissionRequest> = {}): IpdAdmissionR
   estimate: 2_500_000,
   deposit: 1_000_000,
   clinicalNote: 'Pneumonia, needs IV antibiotics',
-  status: 'OPEN',
+  status: 'WAITING',
   cancelReason: null,
   waitingMinutes: 25,
   score: 500,
