@@ -108,7 +108,6 @@
     "emergency": "Emergency",
     "ipd": "IPD / wards",
     "emr": "Medical records",
-    "nursing": "Nursing",
     "ot": "Operation theatre",
     "icu": "ICU",
     "lab": "Laboratory",
@@ -147,7 +146,8 @@
     "suppliers": "Suppliers",
     "wards": "Wards",
     "rooms": "Rooms",
-    "beds": "Beds"
+    "beds": "Beds",
+    "ward": "Ward / inpatients"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -2054,7 +2054,8 @@
       "tariff": "Rent class",
       "equipment": "Equipment",
       "since": "In this state since",
-      "admitHere": "Admit here"
+      "admitHere": "Admit here",
+      "openChart": "Open chart"
     },
     "bedActions": {
       "BLOCK": "Block bed",
@@ -2199,7 +2200,8 @@
       "dischargedAt": "Discharged",
       "cancelReason": "Cancelled because",
       "timeline": "Beds so far",
-      "now": "now"
+      "now": "now",
+      "openChart": "Open chart"
     },
     "moveReason": {
       "ADMIT": "Admitted",
@@ -2444,6 +2446,489 @@
       "FILE_TYPE_NOT_ALLOWED": "Only PDF, JPG or PNG files.",
       "FILE_EMPTY": "The file is empty.",
       "PERMISSION_DENIED": "You are not allowed to do this."
+    }
+  },
+  "ward": {
+    "yes": "Yes",
+    "no": "No",
+    "news2": "NEWS2 {{score}}",
+    "news2None": "NEWS2 —",
+    "news2Risk": {
+      "LOW": "low",
+      "LOW_MEDIUM": "low-medium",
+      "MEDIUM": "medium",
+      "HIGH": "high"
+    },
+    "shift": {
+      "MORNING": "Morning",
+      "EVENING": "Evening",
+      "NIGHT": "Night"
+    },
+    "tabs": {
+      "mar": "MAR",
+      "vitals": "Vitals",
+      "io": "Intake / output",
+      "nursing": "Notes & tasks",
+      "assessment": "Assessment",
+      "orders": "Orders",
+      "notes": "Doctor notes",
+      "summary": "Discharge summary"
+    },
+    "list": {
+      "title": "Ward / inpatients",
+      "description": "Patients on the ward: NEWS2, vitals and medicines due, open tasks. Refreshes every 30 seconds.",
+      "ward": "Ward",
+      "allWards": "All wards",
+      "whose": "Whose patients",
+      "mine": "My patients",
+      "everyone": "Everyone",
+      "asOf": "Updated {{time}}",
+      "empty": "No patients admitted here.",
+      "patients": "Patients",
+      "years": "y",
+      "dischargeAdvised": "Discharge advised",
+      "vitalsOverdue": "Vitals overdue",
+      "vitalsDue": "Vitals at {{time}}",
+      "vitalsNone": "No vitals yet",
+      "dosesOverdue_one": "{{count}} dose overdue",
+      "dosesOverdue_other": "{{count}} doses overdue",
+      "dosesDue_one": "{{count}} dose due",
+      "dosesDue_other": "{{count}} doses due",
+      "tasks_one": "{{count}} task",
+      "tasks_other": "{{count}} tasks",
+      "fallRisk": "Fall risk",
+      "pressureRisk": "Pressure sore risk"
+    },
+    "chart": {
+      "back": "Ward list",
+      "admission": "Admission",
+      "ipNo": "IP no.",
+      "bed": "Bed",
+      "doctor": "Doctor",
+      "day": "Admitted {{time}} ago",
+      "weight": "{{kg}} kg",
+      "tabs": "Chart sections"
+    },
+    "mar": {
+      "scanTitle": "Scan to give",
+      "scanBand": "1. Scan the wristband",
+      "scanBandHint": "IP number or UHID",
+      "scanDrug": "2. Scan the medicine",
+      "scanDrugHint": "Barcode or item code",
+      "scanBandFirst": "Scan the wristband first",
+      "bandOk": "Right patient: {{name}}",
+      "wrongPatient": "WRONG PATIENT: this wristband is not this patient. Do not give.",
+      "notDue": "No dose of {{drug}} is due now.",
+      "notOnChart": "This medicine is not on this patient's chart. Tap the dose, then scan again.",
+      "nextPatient": "Next patient",
+      "nextDrug": "Recorded. Scan the next medicine.",
+      "empty": "No medicine orders.",
+      "gridCaption": "Medicines and dose times",
+      "drug": "Medicine",
+      "highRisk": "High risk",
+      "prn": "As needed (SOS)",
+      "stopped": "Stopped",
+      "late": "Late",
+      "lateShort": "L",
+      "prnNone": "Not given yet",
+      "prnLast_one": "Last {{time}} ({{count}} dose)",
+      "prnLast_other": "Last {{time}} ({{count}} doses)",
+      "givePrn": "Give SOS dose",
+      "prnScan": "Scan {{drug}} to give the SOS dose",
+      "selected": "Selected dose",
+      "scanToGive": "Scan the medicine to give, or record why it was not given.",
+      "hold": "Hold",
+      "refused": "Refused",
+      "holdTitle": "Hold this dose",
+      "refusedTitle": "Patient refused the dose",
+      "heldDone": "Dose held",
+      "refusedDone": "Refusal recorded",
+      "look": {
+        "given": "given",
+        "held": "held or refused",
+        "missed": "missed",
+        "due": "due now",
+        "overdue": "overdue",
+        "future": "later",
+        "cancelled": "cancelled"
+      },
+      "short": {
+        "given": "Given",
+        "held": "Held",
+        "missed": "Missed",
+        "due": "Due",
+        "overdue": "Overdue",
+        "future": "—",
+        "cancelled": "×"
+      }
+    },
+    "give": {
+      "title": "Give dose",
+      "prnTitle": "Give SOS dose",
+      "description": "Check the medicine and the dose, then press Enter.",
+      "dueAt": "Due {{time}}",
+      "dose": "Dose given ({{unit}})",
+      "doseRequired": "Enter the dose given",
+      "lateReasonLabel": "Reason for the time (outside the window)",
+      "lateReason": "This dose is outside its time: give the reason",
+      "prnReason": "Why the SOS dose is given",
+      "reasonRequired": "Give a reason (at least 3 characters)",
+      "witness": "Second nurse (high-risk medicine)",
+      "witnessUsername": "Witness username",
+      "witnessPassword": "Witness password",
+      "witnessRequired": "A second nurse must confirm",
+      "confirm": "Given ✓",
+      "done": "{{drug}} recorded as given"
+    },
+    "vitals": {
+      "entry": "Record vitals",
+      "save": "Save",
+      "saved": "Vitals saved",
+      "number": "Numbers only",
+      "empty": "No vitals recorded yet.",
+      "bothBp": "Enter both systolic and diastolic",
+      "air": "Air",
+      "oxygen": "Oxygen",
+      "recorded": "Recorded at {{time}}",
+      "news2Partial": "NEWS2 needs all parameters",
+      "callDoctor": "High NEWS2: tell the doctor now",
+      "overdue": "Vitals overdue (due {{time}})",
+      "nextDue": "Next vitals {{time}} (every {{hours}} h)",
+      "unusualTitle": "Unusual values",
+      "unusualText": "Some values are outside the usual range. Check them.",
+      "unusualConfirm": "Values are correct, save",
+      "table": "Vitals readings",
+      "at": "Time",
+      "bp": "BP",
+      "by": "By",
+      "flagged": "unusual",
+      "f": {
+        "temperatureF": "Temp °F",
+        "pulse": "Pulse",
+        "bpSystolic": "BP sys",
+        "bpDiastolic": "BP dia",
+        "respRate": "Resp rate",
+        "spo2": "SpO₂ %",
+        "weightKg": "Weight kg",
+        "onOxygen": "O₂",
+        "consciousness": "ACVPU"
+      },
+      "acvpu": {
+        "A": "A · alert",
+        "C": "C · new confusion",
+        "V": "V · voice",
+        "P": "P · pain",
+        "U": "U · unresponsive"
+      },
+      "chart": {
+        "news2": "NEWS2",
+        "temperature": "Temperature °F",
+        "pulse": "Pulse /min",
+        "bp": "Blood pressure mmHg",
+        "spo2": "SpO₂ %"
+      }
+    },
+    "io": {
+      "entry": "Record intake / output",
+      "direction": "In or out",
+      "kind": "Kind",
+      "volume": "Volume (ml)",
+      "note": "Note",
+      "save": "Save",
+      "saved": "Saved",
+      "volumeInvalid": "1 to 20,000 ml",
+      "empty": "No intake / output recorded yet.",
+      "balanceTitle": "Daily balance (day starts {{time}})",
+      "day": "Day",
+      "balance": "Balance",
+      "byKind": "By kind",
+      "entries": "Entries",
+      "dir": {
+        "INTAKE": "Intake",
+        "OUTPUT": "Output"
+      },
+      "kinds": {
+        "ORAL": "Oral",
+        "IV": "IV",
+        "RT_FEED": "RT feed",
+        "BLOOD": "Blood",
+        "URINE": "Urine",
+        "DRAIN": "Drain",
+        "VOMIT": "Vomit",
+        "STOOL": "Stool",
+        "ASPIRATE": "Aspirate",
+        "OTHER": "Other"
+      }
+    },
+    "tasks": {
+      "title": "Care tasks",
+      "new": "New task",
+      "dueAt": "Due at",
+      "add": "Add",
+      "empty": "No open tasks.",
+      "showAll": "Show all",
+      "showOpen": "Open only",
+      "titleRequired": "Write the task",
+      "due": "Due {{time}}",
+      "doneBy": "done by {{name}} at {{time}}",
+      "overdue": "Overdue",
+      "markDone": "Mark done: {{title}}",
+      "cancel": "Cancel task: {{title}}",
+      "cancelTitle": "Cancel this task",
+      "cancelConfirm": "Cancel task",
+      "status": {
+        "OPEN": "Open",
+        "DONE": "Done",
+        "CANCELLED": "Cancelled"
+      }
+    },
+    "notes": {
+      "title": "Nursing notes",
+      "new": "New note (Ctrl+Enter saves)",
+      "save": "Save note",
+      "saved": "Note saved",
+      "empty": "No nursing notes yet.",
+      "late": "late entry",
+      "textRequired": "Write the note"
+    },
+    "handover": {
+      "title": "Shift handover (SBAR)",
+      "new": "New handover",
+      "save": "Save handover",
+      "saved": "Handover saved",
+      "empty": "No handovers yet.",
+      "situationRequired": "Write the situation",
+      "situation": "Situation",
+      "background": "Background",
+      "assessment": "Assessment",
+      "recommendation": "Recommendation",
+      "letter": {
+        "situation": "S",
+        "background": "B",
+        "assessment": "A",
+        "recommendation": "R"
+      }
+    },
+    "risk": {
+      "morse": "Morse fall scale",
+      "braden": "Braden scale (pressure sores)",
+      "save": "Save score",
+      "saved": "Score {{score}} saved",
+      "history": "Scores recorded",
+      "bradenHint": "1 = worst, 4 = best (friction: 3 = no problem)",
+      "kind": {
+        "MORSE": "Morse",
+        "BRADEN": "Braden"
+      },
+      "level": {
+        "LOW": "Low",
+        "MODERATE": "Moderate",
+        "HIGH": "High",
+        "NONE": "No risk",
+        "MILD": "Mild",
+        "SEVERE": "Severe"
+      },
+      "m": {
+        "historyOfFalling": "Fell in the last 3 months",
+        "secondaryDiagnosis": "More than one diagnosis",
+        "ambulatoryAid": "Walking aid",
+        "ivOrHeparinLock": "IV line / heparin lock",
+        "gait": "Gait",
+        "mentalStatus": "Mental status",
+        "aid": {
+          "NONE": "None / bed rest / nurse",
+          "CRUTCHES_CANE_WALKER": "Crutches / cane / walker",
+          "FURNITURE": "Holds furniture"
+        },
+        "gaitV": {
+          "NORMAL": "Normal / bed rest",
+          "WEAK": "Weak",
+          "IMPAIRED": "Impaired"
+        },
+        "mental": {
+          "ORIENTED": "Knows own ability",
+          "FORGETS_LIMITATIONS": "Forgets limitations"
+        }
+      },
+      "b": {
+        "sensoryPerception": "Sensory perception",
+        "moisture": "Moisture",
+        "activity": "Activity",
+        "mobility": "Mobility",
+        "nutrition": "Nutrition",
+        "frictionShear": "Friction & shear"
+      }
+    },
+    "assessment": {
+      "title": "Admission nursing assessment",
+      "save": "Save assessment",
+      "saved": "Assessment saved",
+      "notYet": "Not written yet",
+      "s": {
+        "complaints": "Complaints on arrival",
+        "skin": "Skin",
+        "mobility": "Mobility",
+        "diet": "Diet",
+        "elimination": "Bladder / bowel",
+        "devices": "Lines, tubes, devices",
+        "psychosocial": "Psychosocial"
+      }
+    },
+    "orders": {
+      "new": "New order",
+      "category": "Order type",
+      "place": "Place order",
+      "placed": "Order {{no}} placed ({{doses}} doses on the MAR)",
+      "active": "Active orders",
+      "ended": "Stopped / completed",
+      "noneActive": "No active orders.",
+      "stop": "Stop",
+      "stopTitle": "Stop this order",
+      "stopped": "Order stopped",
+      "complete": "Done",
+      "stopReason": "stopped: {{reason}}",
+      "changeDrug": "Change",
+      "dose": "Dose",
+      "unit": "Unit",
+      "route": "Route",
+      "frequency": "Frequency",
+      "timing": "When",
+      "daysLabel": "Days",
+      "prn": "As needed (SOS)",
+      "instructions": "Instructions",
+      "code": "Code (optional)",
+      "vitalsOrder": "Vitals order",
+      "everyHours": "Every (hours)",
+      "priority": "Priority",
+      "note": "Note",
+      "everyH": "every {{h}} h",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "cat": {
+        "MEDICATION": "Medicine",
+        "LAB": "Lab",
+        "RADIOLOGY": "Radiology",
+        "PROCEDURE": "Procedure",
+        "DIET": "Diet",
+        "NURSING": "Nursing"
+      },
+      "titleFor": {
+        "LAB": "Test (e.g. CBC)",
+        "RADIOLOGY": "Study (e.g. Chest X-ray)",
+        "PROCEDURE": "Procedure",
+        "DIET": "Diet (e.g. soft diabetic)",
+        "NURSING": "Nursing order"
+      },
+      "prio": {
+        "ROUTINE": "Routine",
+        "URGENT": "Urgent",
+        "STAT": "STAT"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled",
+        "DISCONTINUED": "Stopped"
+      },
+      "e": {
+        "drug": "Choose the medicine",
+        "dose": "Enter the dose",
+        "unit": "Enter the unit",
+        "frequency": "Write it like 1-0-1, BD, TDS, Q6H, STAT or SOS",
+        "days": "Whole days only",
+        "title": "Write what is ordered",
+        "everyHours": "1 to 24 hours"
+      }
+    },
+    "ipNotes": {
+      "new": "New note",
+      "editor": "Doctor note",
+      "typeLabel": "Note type",
+      "saveDraft": "Save draft",
+      "sign": "Sign",
+      "close": "Close",
+      "saved": "Draft saved",
+      "signed": "Note signed",
+      "empty": "No doctor notes yet.",
+      "addendum": "Add addendum",
+      "addendumBy": "Addendum by {{name}}, {{time}}",
+      "referDept": "Refer to department",
+      "referDoctor": "Refer to doctor",
+      "referTarget": "Choose the department or doctor",
+      "referredTo": "Referred to {{to}}",
+      "type": {
+        "PROGRESS": "Progress note",
+        "CONSULTANT_VISIT": "Consultant visit",
+        "REFERRAL": "Referral"
+      },
+      "status": {
+        "DRAFT": "Draft",
+        "SIGNED": "Signed"
+      },
+      "soap": {
+        "subjective": "S · subjective",
+        "objective": "O · objective",
+        "assessment": "A · assessment",
+        "plan": "P · plan"
+      }
+    },
+    "summary": {
+      "title": "Discharge summary",
+      "notStarted": "Discharge summary not started",
+      "notStartedText": "Start fills it from the admission: diagnosis, notes, investigations and current medicines.",
+      "start": "Start summary",
+      "save": "Save",
+      "saved": "Summary saved",
+      "sign": "Sign",
+      "signed": "Summary signed",
+      "adviseFirst": "Discharge has not been advised yet. You can write the summary now; signing opens after discharge is advised.",
+      "missing": "Fill these before signing:",
+      "icd10": "An ICD-10 code such as J18.9",
+      "noMeds": "No discharge medicines.",
+      "updated": "Last saved by {{name}}, {{time}}",
+      "signedBy": "Signed by {{name}}, {{time}}",
+      "print": "Print (A4)",
+      "printTitle": "Discharge summary {{ipNo}}",
+      "f": {
+        "finalDiagnosis": "Final diagnosis",
+        "icd10Code": "ICD-10",
+        "otherDiagnoses": "Other diagnoses",
+        "presentingComplaints": "Presenting complaints",
+        "procedures": "Procedures",
+        "investigations": "Key investigations",
+        "hospitalCourse": "Course in hospital",
+        "conditionAtDischarge": "Condition at discharge",
+        "medications": "Discharge medicines",
+        "adviceEn": "Advice (English)",
+        "adviceHi": "Advice (Hindi)",
+        "followUpDate": "Follow-up date",
+        "followUpNote": "Follow-up note"
+      },
+      "m": {
+        "drug": "Medicine",
+        "dose": "Dose",
+        "frequency": "Frequency",
+        "timing": "When",
+        "days": "Days",
+        "hindi": "Instructions (Hindi)",
+        "add": "Add medicine",
+        "remove": "Remove medicine"
+      }
+    },
+    "errors": {
+      "PATIENT_MISMATCH": "Wrong patient: the wristband is not this patient. Do not give.",
+      "DRUG_MISMATCH": "Wrong medicine: the scanned medicine is not the one ordered. Do not give.",
+      "DOSE_MISMATCH": "Wrong dose: the dose differs from the order.",
+      "WITNESS_INVALID": "The witness must be a different nurse with a valid sign-in.",
+      "WITNESS_REQUIRED": "High-risk medicine: a second nurse must confirm.",
+      "LATE_REASON_REQUIRED": "This dose is outside its time window: give the reason.",
+      "DOSE_NOT_DUE": "This dose is already recorded.",
+      "ORDER_NOT_ACTIVE": "This order is no longer active.",
+      "NOT_ADMITTING_DOCTOR": "Only the admitting doctor can do this.",
+      "NOT_AUTHOR": "Only the writer of the note can change or sign it.",
+      "NOTE_LOCKED": "This note is signed. Add an addendum instead.",
+      "TASK_NOT_OPEN": "This task is already closed.",
+      "INVALID_GIVEN_TIME": "The time given must be within the last 24 hours."
     }
   }
 }

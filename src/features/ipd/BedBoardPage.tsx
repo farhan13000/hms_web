@@ -306,6 +306,7 @@ function BedSheet({ bed, onClose }: { bed: IpdBoardBed | null; onClose: () => vo
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const canManage = usePermission('ipd.bed.manage');
+  const canChart = usePermission('nursing.view');
   const canClean = usePermission('ipd.bed.status');
   const canAdmit = usePermission('ipd.admit');
   const [blocking, setBlocking] = useState(false);
@@ -351,9 +352,16 @@ function BedSheet({ bed, onClose }: { bed: IpdBoardBed | null; onClose: () => vo
                   {bed.occupant.expectedDischargeDate && (
                     <p>{t('ipd.bed.edd', { date: formatDate(bed.occupant.expectedDischargeDate) })}</p>
                   )}
-                  <Button asChild variant="outline" className="mt-2 min-h-11">
-                    <Link to={`/ipd/admissions/${bed.occupant.admissionId}`}>{t('ipd.bed.openAdmission')}</Link>
-                  </Button>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <Button asChild variant="outline" className="min-h-11">
+                      <Link to={`/ipd/admissions/${bed.occupant.admissionId}`}>{t('ipd.bed.openAdmission')}</Link>
+                    </Button>
+                    {canChart && (
+                      <Button asChild variant="outline" className="min-h-11">
+                        <Link to={`/ward/${bed.occupant.admissionId}`}>{t('ipd.bed.openChart')}</Link>
+                      </Button>
+                    )}
+                  </div>
                 </div>
               )}
               {bed.reservation && (

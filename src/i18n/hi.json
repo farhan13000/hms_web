@@ -108,7 +108,6 @@
     "emergency": "इमरजेंसी",
     "ipd": "आईपीडी / वार्ड",
     "emr": "मेडिकल रिकॉर्ड",
-    "nursing": "नर्सिंग",
     "ot": "ऑपरेशन थिएटर",
     "icu": "आईसीयू",
     "lab": "लैब",
@@ -147,7 +146,8 @@
     "suppliers": "सप्लायर",
     "wards": "वार्ड",
     "rooms": "कमरे",
-    "beds": "बेड"
+    "beds": "बेड",
+    "ward": "वार्ड / भर्ती मरीज़"
   },
   "dashboard": {
     "welcome": "स्वागत है, {{name}}",
@@ -2054,7 +2054,8 @@
       "tariff": "किराया वर्ग",
       "equipment": "उपकरण",
       "since": "इस स्थिति में कब से",
-      "admitHere": "यहाँ भर्ती करें"
+      "admitHere": "यहाँ भर्ती करें",
+      "openChart": "चार्ट खोलें"
     },
     "bedActions": {
       "BLOCK": "बेड बंद करें",
@@ -2199,7 +2200,8 @@
       "dischargedAt": "डिस्चार्ज समय",
       "cancelReason": "रद्द करने का कारण",
       "timeline": "अब तक के बेड",
-      "now": "अब तक"
+      "now": "अब तक",
+      "openChart": "चार्ट खोलें"
     },
     "moveReason": {
       "ADMIT": "भर्ती",
@@ -2444,6 +2446,489 @@
       "FILE_TYPE_NOT_ALLOWED": "केवल PDF, JPG या PNG फ़ाइल।",
       "FILE_EMPTY": "फ़ाइल खाली है।",
       "PERMISSION_DENIED": "आपको यह करने की अनुमति नहीं है।"
+    }
+  },
+  "ward": {
+    "yes": "हाँ",
+    "no": "नहीं",
+    "news2": "NEWS2 {{score}}",
+    "news2None": "NEWS2 —",
+    "news2Risk": {
+      "LOW": "कम",
+      "LOW_MEDIUM": "कम-मध्यम",
+      "MEDIUM": "मध्यम",
+      "HIGH": "अधिक"
+    },
+    "shift": {
+      "MORNING": "सुबह",
+      "EVENING": "शाम",
+      "NIGHT": "रात"
+    },
+    "tabs": {
+      "mar": "MAR (दवा चार्ट)",
+      "vitals": "वाइटल्स",
+      "io": "इनटेक / आउटपुट",
+      "nursing": "नोट्स और काम",
+      "assessment": "आकलन",
+      "orders": "आदेश",
+      "notes": "डॉक्टर नोट्स",
+      "summary": "डिस्चार्ज सारांश"
+    },
+    "list": {
+      "title": "वार्ड / भर्ती मरीज़",
+      "description": "वार्ड के मरीज़: NEWS2, बाकी वाइटल्स और दवाएँ, खुले काम। हर 30 सेकंड में ताज़ा।",
+      "ward": "वार्ड",
+      "allWards": "सभी वार्ड",
+      "whose": "किसके मरीज़",
+      "mine": "मेरे मरीज़",
+      "everyone": "सभी",
+      "asOf": "{{time}} पर अपडेट",
+      "empty": "यहाँ कोई मरीज़ भर्ती नहीं है।",
+      "patients": "मरीज़",
+      "years": "वर्ष",
+      "dischargeAdvised": "डिस्चार्ज की सलाह",
+      "vitalsOverdue": "वाइटल्स बाकी (देर)",
+      "vitalsDue": "वाइटल्स {{time}} पर",
+      "vitalsNone": "अभी कोई वाइटल्स नहीं",
+      "dosesOverdue_one": "{{count}} खुराक देर से",
+      "dosesOverdue_other": "{{count}} खुराकें देर से",
+      "dosesDue_one": "{{count}} खुराक बाकी",
+      "dosesDue_other": "{{count}} खुराकें बाकी",
+      "tasks_one": "{{count}} काम",
+      "tasks_other": "{{count}} काम",
+      "fallRisk": "गिरने का खतरा",
+      "pressureRisk": "बेडसोर का खतरा"
+    },
+    "chart": {
+      "back": "वार्ड सूची",
+      "admission": "भर्ती",
+      "ipNo": "IP नं.",
+      "bed": "बेड",
+      "doctor": "डॉक्टर",
+      "day": "{{time}} पहले भर्ती",
+      "weight": "{{kg}} किग्रा",
+      "tabs": "चार्ट के भाग"
+    },
+    "mar": {
+      "scanTitle": "स्कैन करके दें",
+      "scanBand": "1. रिस्टबैंड स्कैन करें",
+      "scanBandHint": "IP नंबर या UHID",
+      "scanDrug": "2. दवा स्कैन करें",
+      "scanDrugHint": "बारकोड या आइटम कोड",
+      "scanBandFirst": "पहले रिस्टबैंड स्कैन करें",
+      "bandOk": "सही मरीज़: {{name}}",
+      "wrongPatient": "गलत मरीज़: यह रिस्टबैंड इस मरीज़ का नहीं है। दवा न दें।",
+      "notDue": "{{drug}} की कोई खुराक अभी बाकी नहीं है।",
+      "notOnChart": "यह दवा इस मरीज़ के चार्ट में नहीं है। खुराक चुनें, फिर दोबारा स्कैन करें।",
+      "nextPatient": "अगला मरीज़",
+      "nextDrug": "दर्ज हो गया। अगली दवा स्कैन करें।",
+      "empty": "दवा का कोई आदेश नहीं।",
+      "gridCaption": "दवाएँ और खुराक का समय",
+      "drug": "दवा",
+      "highRisk": "हाई रिस्क",
+      "prn": "ज़रूरत पर (SOS)",
+      "stopped": "बंद",
+      "late": "देर से",
+      "lateShort": "दे",
+      "prnNone": "अभी नहीं दी",
+      "prnLast_one": "आखिरी {{time}} ({{count}} खुराक)",
+      "prnLast_other": "आखिरी {{time}} ({{count}} खुराकें)",
+      "givePrn": "SOS खुराक दें",
+      "prnScan": "SOS खुराक देने के लिए {{drug}} स्कैन करें",
+      "selected": "चुनी गई खुराक",
+      "scanToGive": "देने के लिए दवा स्कैन करें, या न देने का कारण दर्ज करें।",
+      "hold": "रोकें",
+      "refused": "मना किया",
+      "holdTitle": "यह खुराक रोकें",
+      "refusedTitle": "मरीज़ ने खुराक लेने से मना किया",
+      "heldDone": "खुराक रोकी गई",
+      "refusedDone": "मना करना दर्ज हुआ",
+      "look": {
+        "given": "दी गई",
+        "held": "रोकी या मना",
+        "missed": "छूट गई",
+        "due": "अभी देनी है",
+        "overdue": "देर हो गई",
+        "future": "बाद में",
+        "cancelled": "रद्द"
+      },
+      "short": {
+        "given": "दी",
+        "held": "रोकी",
+        "missed": "छूटी",
+        "due": "अभी",
+        "overdue": "देर",
+        "future": "—",
+        "cancelled": "×"
+      }
+    },
+    "give": {
+      "title": "खुराक दें",
+      "prnTitle": "SOS खुराक दें",
+      "description": "दवा और खुराक जाँचें, फिर Enter दबाएँ।",
+      "dueAt": "समय {{time}}",
+      "dose": "दी गई खुराक ({{unit}})",
+      "doseRequired": "दी गई खुराक लिखें",
+      "lateReasonLabel": "समय का कारण (समय-सीमा से बाहर)",
+      "lateReason": "यह खुराक अपने समय से बाहर है: कारण लिखें",
+      "prnReason": "SOS खुराक क्यों दी जा रही है",
+      "reasonRequired": "कारण लिखें (कम से कम 3 अक्षर)",
+      "witness": "दूसरी नर्स (हाई रिस्क दवा)",
+      "witnessUsername": "गवाह का यूज़रनेम",
+      "witnessPassword": "गवाह का पासवर्ड",
+      "witnessRequired": "दूसरी नर्स की पुष्टि ज़रूरी है",
+      "confirm": "दी गई ✓",
+      "done": "{{drug}} दी गई, दर्ज हुआ"
+    },
+    "vitals": {
+      "entry": "वाइटल्स दर्ज करें",
+      "save": "सेव करें",
+      "saved": "वाइटल्स सेव हुए",
+      "number": "केवल अंक",
+      "empty": "अभी कोई वाइटल्स दर्ज नहीं।",
+      "bothBp": "सिस्टोलिक और डायस्टोलिक दोनों लिखें",
+      "air": "हवा",
+      "oxygen": "ऑक्सीजन",
+      "recorded": "{{time}} पर दर्ज",
+      "news2Partial": "NEWS2 के लिए सभी मान चाहिए",
+      "callDoctor": "NEWS2 अधिक: अभी डॉक्टर को बताएँ",
+      "overdue": "वाइटल्स बाकी ({{time}} पर थे)",
+      "nextDue": "अगले वाइटल्स {{time}} (हर {{hours}} घंटे)",
+      "unusualTitle": "असामान्य मान",
+      "unusualText": "कुछ मान सामान्य सीमा से बाहर हैं। जाँच लें।",
+      "unusualConfirm": "मान सही हैं, सेव करें",
+      "table": "वाइटल्स रीडिंग",
+      "at": "समय",
+      "bp": "BP",
+      "by": "किसने",
+      "flagged": "असामान्य",
+      "f": {
+        "temperatureF": "तापमान °F",
+        "pulse": "नाड़ी",
+        "bpSystolic": "BP सिस्टो",
+        "bpDiastolic": "BP डायस्टो",
+        "respRate": "साँस दर",
+        "spo2": "SpO₂ %",
+        "weightKg": "वज़न किग्रा",
+        "onOxygen": "O₂",
+        "consciousness": "ACVPU"
+      },
+      "acvpu": {
+        "A": "A · सतर्क",
+        "C": "C · नया भ्रम",
+        "V": "V · आवाज़ पर",
+        "P": "P · दर्द पर",
+        "U": "U · कोई प्रतिक्रिया नहीं"
+      },
+      "chart": {
+        "news2": "NEWS2",
+        "temperature": "तापमान °F",
+        "pulse": "नाड़ी /मिनट",
+        "bp": "रक्तचाप mmHg",
+        "spo2": "SpO₂ %"
+      }
+    },
+    "io": {
+      "entry": "इनटेक / आउटपुट दर्ज करें",
+      "direction": "अंदर या बाहर",
+      "kind": "प्रकार",
+      "volume": "मात्रा (ml)",
+      "note": "नोट",
+      "save": "सेव करें",
+      "saved": "सेव हुआ",
+      "volumeInvalid": "1 से 20,000 ml",
+      "empty": "अभी कोई इनटेक / आउटपुट दर्ज नहीं।",
+      "balanceTitle": "रोज़ का बैलेंस (दिन {{time}} से)",
+      "day": "दिन",
+      "balance": "बैलेंस",
+      "byKind": "प्रकार अनुसार",
+      "entries": "एंट्री",
+      "dir": {
+        "INTAKE": "इनटेक",
+        "OUTPUT": "आउटपुट"
+      },
+      "kinds": {
+        "ORAL": "मुँह से",
+        "IV": "IV",
+        "RT_FEED": "RT फ़ीड",
+        "BLOOD": "खून",
+        "URINE": "पेशाब",
+        "DRAIN": "ड्रेन",
+        "VOMIT": "उल्टी",
+        "STOOL": "मल",
+        "ASPIRATE": "एस्पिरेट",
+        "OTHER": "अन्य"
+      }
+    },
+    "tasks": {
+      "title": "देखभाल के काम",
+      "new": "नया काम",
+      "dueAt": "कब तक",
+      "add": "जोड़ें",
+      "empty": "कोई खुला काम नहीं।",
+      "showAll": "सभी दिखाएँ",
+      "showOpen": "केवल खुले",
+      "titleRequired": "काम लिखें",
+      "due": "{{time}} तक",
+      "doneBy": "{{name}} ने {{time}} पर किया",
+      "overdue": "देर हो गई",
+      "markDone": "पूरा करें: {{title}}",
+      "cancel": "काम रद्द करें: {{title}}",
+      "cancelTitle": "यह काम रद्द करें",
+      "cancelConfirm": "काम रद्द करें",
+      "status": {
+        "OPEN": "खुला",
+        "DONE": "पूरा",
+        "CANCELLED": "रद्द"
+      }
+    },
+    "notes": {
+      "title": "नर्सिंग नोट्स",
+      "new": "नया नोट (Ctrl+Enter सेव)",
+      "save": "नोट सेव करें",
+      "saved": "नोट सेव हुआ",
+      "empty": "अभी कोई नर्सिंग नोट नहीं।",
+      "late": "देर से लिखा",
+      "textRequired": "नोट लिखें"
+    },
+    "handover": {
+      "title": "शिफ्ट हैंडओवर (SBAR)",
+      "new": "नया हैंडओवर",
+      "save": "हैंडओवर सेव करें",
+      "saved": "हैंडओवर सेव हुआ",
+      "empty": "अभी कोई हैंडओवर नहीं।",
+      "situationRequired": "स्थिति लिखें",
+      "situation": "स्थिति",
+      "background": "पृष्ठभूमि",
+      "assessment": "आकलन",
+      "recommendation": "सुझाव",
+      "letter": {
+        "situation": "S",
+        "background": "B",
+        "assessment": "A",
+        "recommendation": "R"
+      }
+    },
+    "risk": {
+      "morse": "मोर्स फॉल स्केल",
+      "braden": "ब्रेडन स्केल (बेडसोर)",
+      "save": "स्कोर सेव करें",
+      "saved": "स्कोर {{score}} सेव हुआ",
+      "history": "दर्ज स्कोर",
+      "bradenHint": "1 = सबसे खराब, 4 = सबसे अच्छा (घर्षण: 3 = कोई समस्या नहीं)",
+      "kind": {
+        "MORSE": "मोर्स",
+        "BRADEN": "ब्रेडन"
+      },
+      "level": {
+        "LOW": "कम",
+        "MODERATE": "मध्यम",
+        "HIGH": "अधिक",
+        "NONE": "कोई खतरा नहीं",
+        "MILD": "हल्का",
+        "SEVERE": "गंभीर"
+      },
+      "m": {
+        "historyOfFalling": "पिछले 3 महीने में गिरे",
+        "secondaryDiagnosis": "एक से अधिक बीमारी",
+        "ambulatoryAid": "चलने का सहारा",
+        "ivOrHeparinLock": "IV लाइन / हेपरिन लॉक",
+        "gait": "चाल",
+        "mentalStatus": "मानसिक स्थिति",
+        "aid": {
+          "NONE": "कोई नहीं / बेड रेस्ट / नर्स",
+          "CRUTCHES_CANE_WALKER": "बैसाखी / छड़ी / वॉकर",
+          "FURNITURE": "फर्नीचर पकड़कर"
+        },
+        "gaitV": {
+          "NORMAL": "सामान्य / बेड रेस्ट",
+          "WEAK": "कमज़ोर",
+          "IMPAIRED": "बिगड़ी हुई"
+        },
+        "mental": {
+          "ORIENTED": "अपनी क्षमता जानते हैं",
+          "FORGETS_LIMITATIONS": "सीमाएँ भूल जाते हैं"
+        }
+      },
+      "b": {
+        "sensoryPerception": "संवेदना",
+        "moisture": "नमी",
+        "activity": "गतिविधि",
+        "mobility": "हिलना-डुलना",
+        "nutrition": "पोषण",
+        "frictionShear": "घर्षण"
+      }
+    },
+    "assessment": {
+      "title": "भर्ती पर नर्सिंग आकलन",
+      "save": "आकलन सेव करें",
+      "saved": "आकलन सेव हुआ",
+      "notYet": "अभी नहीं लिखा",
+      "s": {
+        "complaints": "आने पर शिकायतें",
+        "skin": "त्वचा",
+        "mobility": "चलना-फिरना",
+        "diet": "आहार",
+        "elimination": "पेशाब / मल",
+        "devices": "लाइन, ट्यूब, उपकरण",
+        "psychosocial": "मानसिक-सामाजिक"
+      }
+    },
+    "orders": {
+      "new": "नया आदेश",
+      "category": "आदेश का प्रकार",
+      "place": "आदेश दें",
+      "placed": "आदेश {{no}} दिया गया (MAR पर {{doses}} खुराकें)",
+      "active": "चालू आदेश",
+      "ended": "बंद / पूरे",
+      "noneActive": "कोई चालू आदेश नहीं।",
+      "stop": "बंद करें",
+      "stopTitle": "यह आदेश बंद करें",
+      "stopped": "आदेश बंद हुआ",
+      "complete": "पूरा",
+      "stopReason": "बंद: {{reason}}",
+      "changeDrug": "बदलें",
+      "dose": "खुराक",
+      "unit": "इकाई",
+      "route": "मार्ग",
+      "frequency": "कितनी बार",
+      "timing": "कब",
+      "daysLabel": "दिन",
+      "prn": "ज़रूरत पर (SOS)",
+      "instructions": "निर्देश",
+      "code": "कोड (वैकल्पिक)",
+      "vitalsOrder": "वाइटल्स आदेश",
+      "everyHours": "हर (घंटे)",
+      "priority": "प्राथमिकता",
+      "note": "नोट",
+      "everyH": "हर {{h}} घंटे",
+      "days_one": "{{count}} दिन",
+      "days_other": "{{count}} दिन",
+      "cat": {
+        "MEDICATION": "दवा",
+        "LAB": "लैब",
+        "RADIOLOGY": "रेडियोलॉजी",
+        "PROCEDURE": "प्रक्रिया",
+        "DIET": "आहार",
+        "NURSING": "नर्सिंग"
+      },
+      "titleFor": {
+        "LAB": "जाँच (जैसे CBC)",
+        "RADIOLOGY": "जाँच (जैसे छाती का एक्स-रे)",
+        "PROCEDURE": "प्रक्रिया",
+        "DIET": "आहार (जैसे नरम, डायबिटिक)",
+        "NURSING": "नर्सिंग आदेश"
+      },
+      "prio": {
+        "ROUTINE": "सामान्य",
+        "URGENT": "ज़रूरी",
+        "STAT": "तुरंत (STAT)"
+      },
+      "status": {
+        "ACTIVE": "चालू",
+        "COMPLETED": "पूरा",
+        "CANCELLED": "रद्द",
+        "DISCONTINUED": "बंद"
+      },
+      "e": {
+        "drug": "दवा चुनें",
+        "dose": "खुराक लिखें",
+        "unit": "इकाई लिखें",
+        "frequency": "ऐसे लिखें: 1-0-1, BD, TDS, Q6H, STAT या SOS",
+        "days": "केवल पूरे दिन",
+        "title": "क्या आदेश है, लिखें",
+        "everyHours": "1 से 24 घंटे"
+      }
+    },
+    "ipNotes": {
+      "new": "नया नोट",
+      "editor": "डॉक्टर नोट",
+      "typeLabel": "नोट का प्रकार",
+      "saveDraft": "ड्राफ्ट सेव करें",
+      "sign": "साइन करें",
+      "close": "बंद करें",
+      "saved": "ड्राफ्ट सेव हुआ",
+      "signed": "नोट साइन हुआ",
+      "empty": "अभी कोई डॉक्टर नोट नहीं।",
+      "addendum": "एडेंडम जोड़ें",
+      "addendumBy": "{{name}} का एडेंडम, {{time}}",
+      "referDept": "विभाग को रेफर",
+      "referDoctor": "डॉक्टर को रेफर",
+      "referTarget": "विभाग या डॉक्टर चुनें",
+      "referredTo": "{{to}} को रेफर किया",
+      "type": {
+        "PROGRESS": "प्रगति नोट",
+        "CONSULTANT_VISIT": "कंसल्टेंट विज़िट",
+        "REFERRAL": "रेफरल"
+      },
+      "status": {
+        "DRAFT": "ड्राफ्ट",
+        "SIGNED": "साइन किया"
+      },
+      "soap": {
+        "subjective": "S · मरीज़ की बात",
+        "objective": "O · जाँच",
+        "assessment": "A · आकलन",
+        "plan": "P · योजना"
+      }
+    },
+    "summary": {
+      "title": "डिस्चार्ज सारांश",
+      "notStarted": "डिस्चार्ज सारांश शुरू नहीं हुआ",
+      "notStartedText": "शुरू करने पर भर्ती से भर जाता है: निदान, नोट्स, जाँचें और चालू दवाएँ।",
+      "start": "सारांश शुरू करें",
+      "save": "सेव करें",
+      "saved": "सारांश सेव हुआ",
+      "sign": "साइन करें",
+      "signed": "सारांश साइन हुआ",
+      "adviseFirst": "अभी डिस्चार्ज की सलाह नहीं दी गई। सारांश अभी लिख सकते हैं; साइन सलाह के बाद होगा।",
+      "missing": "साइन से पहले ये भरें:",
+      "icd10": "ICD-10 कोड, जैसे J18.9",
+      "noMeds": "डिस्चार्ज की कोई दवा नहीं।",
+      "updated": "आखिरी बार {{name}} ने सेव किया, {{time}}",
+      "signedBy": "{{name}} ने साइन किया, {{time}}",
+      "print": "प्रिंट (A4)",
+      "printTitle": "डिस्चार्ज सारांश {{ipNo}}",
+      "f": {
+        "finalDiagnosis": "अंतिम निदान",
+        "icd10Code": "ICD-10",
+        "otherDiagnoses": "अन्य निदान",
+        "presentingComplaints": "भर्ती के समय शिकायतें",
+        "procedures": "प्रक्रियाएँ",
+        "investigations": "मुख्य जाँचें",
+        "hospitalCourse": "अस्पताल में इलाज",
+        "conditionAtDischarge": "डिस्चार्ज के समय हालत",
+        "medications": "डिस्चार्ज की दवाएँ",
+        "adviceEn": "सलाह (अंग्रेज़ी)",
+        "adviceHi": "सलाह (हिंदी)",
+        "followUpDate": "फॉलो-अप तारीख",
+        "followUpNote": "फॉलो-अप नोट"
+      },
+      "m": {
+        "drug": "दवा",
+        "dose": "खुराक",
+        "frequency": "कितनी बार",
+        "timing": "कब",
+        "days": "दिन",
+        "hindi": "निर्देश (हिंदी)",
+        "add": "दवा जोड़ें",
+        "remove": "दवा हटाएँ"
+      }
+    },
+    "errors": {
+      "PATIENT_MISMATCH": "गलत मरीज़: रिस्टबैंड इस मरीज़ का नहीं है। दवा न दें।",
+      "DRUG_MISMATCH": "गलत दवा: स्कैन की गई दवा आदेश वाली नहीं है। न दें।",
+      "DOSE_MISMATCH": "गलत खुराक: खुराक आदेश से अलग है।",
+      "WITNESS_INVALID": "गवाह कोई दूसरी नर्स हो, सही साइन-इन के साथ।",
+      "WITNESS_REQUIRED": "हाई रिस्क दवा: दूसरी नर्स की पुष्टि ज़रूरी है।",
+      "LATE_REASON_REQUIRED": "यह खुराक अपने समय से बाहर है: कारण लिखें।",
+      "DOSE_NOT_DUE": "यह खुराक पहले ही दर्ज है।",
+      "ORDER_NOT_ACTIVE": "यह आदेश अब चालू नहीं है।",
+      "NOT_ADMITTING_DOCTOR": "यह केवल भर्ती करने वाले डॉक्टर कर सकते हैं।",
+      "NOT_AUTHOR": "नोट केवल लिखने वाला ही बदल या साइन कर सकता है।",
+      "NOTE_LOCKED": "यह नोट साइन हो चुका है। एडेंडम जोड़ें।",
+      "TASK_NOT_OPEN": "यह काम पहले ही बंद है।",
+      "INVALID_GIVEN_TIME": "दिया गया समय पिछले 24 घंटे में होना चाहिए।"
     }
   }
 }

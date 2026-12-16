@@ -97,7 +97,7 @@ export const MENU: MenuGroup[] = [
       item('opdDesk', '/opd/desk', Stethoscope, 'clinical', 'opd.queue.call', false),
       item('ipd', '/ipd', BedDouble, 'clinical', 'ipd.view', false),
       item('emr', '/emr', FileHeart, 'clinical', 'emr.view'),
-      item('nursing', '/nursing', HeartPulse, 'clinical', 'nursing.view'),
+      item('ward', '/ward', HeartPulse, 'clinical', 'nursing.view', false),
       item('ot', '/ot', Scissors, 'clinical', 'ot.view'),
       item('icu', '/icu', Activity, 'clinical', 'icu.view'),
     ],

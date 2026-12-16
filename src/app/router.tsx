@@ -46,6 +46,8 @@ import { DischargesPage } from '@/features/ipd/DischargesPage';
 import { HousekeepingPage } from '@/features/ipd/HousekeepingPage';
 import { BedsPage, RoomsPage, WardsPage } from '@/features/ipd/MastersPages';
 import { TransfersPage } from '@/features/ipd/TransfersPage';
+import { ChartPage } from '@/features/ward/ChartPage';
+import { WardListPage } from '@/features/ward/WardListPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -93,6 +95,8 @@ export const routes: RouteObject[] = [
               guarded('ipd.view', { path: '/ipd/transfers', element: <TransfersPage /> }),
               guarded('ipd.view', { path: '/ipd/discharges', element: <DischargesPage /> }),
               guarded('ipd.bed.status', { path: '/ipd/housekeeping', element: <HousekeepingPage /> }),
+              guarded('nursing.view', { path: '/ward', element: <WardListPage /> }),
+              guarded('nursing.view', { path: '/ward/:admissionId', element: <ChartPage /> }),
               guarded('billing.view', { path: '/billing', element: <CounterPage /> }),
               guarded('billing.view', { path: '/billing/bills', element: <BillsListPage /> }),
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),

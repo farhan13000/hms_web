@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeftRight, CalendarClock, DoorOpen, LogOut, Stethoscope, UserRound } from 'lucide-react';
+import { ArrowLeftRight, CalendarClock, DoorOpen, HeartPulse, LogOut, Stethoscope, UserRound } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { toast } from 'sonner';
 import {
   adviseIpdDischarge,
@@ -122,6 +122,14 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         actions={
           live && (
             <>
+              {can('nursing.view') && (
+                <Button asChild variant="outline" className="min-h-11">
+                  <Link to={`/ward/${a.id}`}>
+                    <HeartPulse aria-hidden />
+                    {t('ipd.adm.openChart')}
+                  </Link>
+                </Button>
+              )}
               {can('ipd.edd.update') && (
                 <Button variant="outline" className="min-h-11" onClick={() => setOpen('edd')}>
                   <CalendarClock aria-hidden />
