@@ -24,44 +24,54 @@ const schema = z.object({
   reason: z.string().trim().min(3, 'emr.errors.addendumReason').max(500),
 });
 
-/** A signed note is locked; a correction is added below it as an addendum, with the reason. */
-export function AddendumDialog({
-  visitId,
-  open,
-  onOpenChange,
-  onAdded,
-}: {
-  visitId: string;
+type AddendumProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onAdded: () => void;
-}) {
+};
+
+/** A signed OPD note is locked; a correction is added below it as an addendum, with the reason. */
+export function AddendumDialog({ visitId, ...props }: AddendumProps & { visitId: string }) {
+  const add = useAddEmrNoteAddendum();
+  return (
+    <AddendumFormDialog
+      {...props}
+      save={(data) => add.mutateAsync({ visitId, data })}
+      pending={add.isPending}
+    />
+  );
+}
+
+/** The addendum box for any signed document: `save` sends it (OPD note, IP note, discharge summary). */
+export function AddendumFormDialog({
+  open,
+  onOpenChange,
+  onAdded,
+  save,
+  pending,
+}: AddendumProps & { save: (data: { text: string; reason: string }) => Promise<unknown>; pending: boolean }) {
   const { t } = useTranslation();
   const textId = useId();
   const reasonId = useId();
-  const add = useAddEmrNoteAddendum();
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { text: '', reason: '' } });
   useEffect(() => {
     if (open) form.reset({ text: '', reason: '' });
   }, [open, form]);
   const submit = form.handleSubmit((data) =>
-    add.mutate(
-      { visitId, data },
-      {
-        onSuccess: () => {
-          toast.success(t('emr.addendum.added'));
-          onOpenChange(false);
-          onAdded();
-        },
-        onError: (err) => {
-          const top = applyApiError(form, err, { fields: { text: true, reason: true } });
-          if (top) toast.error(emrError(t, err));
-        },
+    save(data).then(
+      () => {
+        toast.success(t('emr.addendum.added'));
+        onOpenChange(false);
+        onAdded();
+      },
+      (err: unknown) => {
+        const top = applyApiError(form, err, { fields: { text: true, reason: true } });
+        if (top) toast.error(emrError(t, err));
       },
     ),
   );
   return (
-    <Dialog open={open} onOpenChange={(next) => !add.isPending && onOpenChange(next)}>
+    <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <DialogContent>
         <form
           className="space-y-4"
@@ -81,16 +91,11 @@ export function AddendumDialog({
             <Textarea id={reasonId} rows={2} {...form.register('reason')} />
           </FormField>
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              disabled={add.isPending}
-            >
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
               {t('common.cancel')}
             </Button>
-            <Button type="submit" disabled={add.isPending}>
-              {add.isPending ? t('common.saving') : t('emr.addendum.add')}
+            <Button type="submit" disabled={pending}>
+              {pending ? t('common.saving') : t('emr.addendum.add')}
             </Button>
           </DialogFooter>
         </form>
