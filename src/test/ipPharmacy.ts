@@ -22,7 +22,12 @@ export const ceftriaxone = {
   barcode: '8900000000011',
 };
 
-export const ipOrder = (o: Partial<PharmacyIpOrder> & { order?: Partial<PharmacyIpOrder['order']> } = {}) => {
+/** The API sends `review: null` before verification; the generated type does not say so (a nullable $ref). */
+const NO_REVIEW = null as unknown as PharmacyIpOrder['review'];
+
+export const ipOrder = (
+  o: Omit<Partial<PharmacyIpOrder>, 'order'> & { order?: Partial<PharmacyIpOrder['order']> } = {},
+): PharmacyIpOrder => {
   const { order, ...rest } = o;
   return {
     order: {
@@ -54,17 +59,17 @@ export const ipOrder = (o: Partial<PharmacyIpOrder> & { order?: Partial<Pharmacy
     },
     patient,
     item: ceftriaxone,
-    review: null,
+    review: NO_REVIEW,
     issuedUnits: 0,
     waitingMinutes: 34,
     escalate: true,
     overTarget: true,
     afterCutoff: false,
     ...rest,
-  } satisfies PharmacyIpOrder;
+  };
 };
 
-export const verified = (o: Partial<PharmacyIpOrder> = {}) =>
+export const verified = (o: Parameters<typeof ipOrder>[0] = {}) =>
   ipOrder({
     review: {
       orderId: ORDER_ID,
