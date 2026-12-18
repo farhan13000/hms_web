@@ -29,6 +29,15 @@ import { DoctorDeskPage } from '@/features/opd/DoctorDeskPage';
 import { FrontDeskPage } from '@/features/opd/FrontDeskPage';
 import { QueueBoardPage } from '@/features/opd/QueueBoardPage';
 import { SchedulesPage } from '@/features/opd/SchedulesPage';
+import { IndentPage } from '@/features/ip-pharmacy/IndentPage';
+import { IndentsListPage } from '@/features/ip-pharmacy/IndentsListPage';
+import { OrdersPage as PharmacyOrdersPage } from '@/features/ip-pharmacy/OrdersPage';
+import { RegistersPage } from '@/features/ip-pharmacy/RegistersPage';
+import { ReturnsPage as PharmacyReturnsPage } from '@/features/ip-pharmacy/ReturnsPage';
+import { StoresPage as PharmacyStoresPage } from '@/features/ip-pharmacy/StoresPage';
+import { WardReceivePage } from '@/features/ip-pharmacy/WardReceivePage';
+import { WardStockPage } from '@/features/ip-pharmacy/WardStockPage';
+import { WorklistPage as PharmacyWorklistPage } from '@/features/ip-pharmacy/WorklistPage';
 import { H1RegisterPage } from '@/features/pharmacy/H1RegisterPage';
 import { SaleDetailPage } from '@/features/pharmacy/SaleDetailPage';
 import { SalesListPage } from '@/features/pharmacy/SalesListPage';
@@ -97,6 +106,10 @@ export const routes: RouteObject[] = [
               guarded('ipd.bed.status', { path: '/ipd/housekeeping', element: <HousekeepingPage /> }),
               guarded('nursing.view', { path: '/ward', element: <WardListPage /> }),
               guarded('nursing.view', { path: '/ward/:admissionId', element: <ChartPage /> }),
+              guarded('pharmacy.indent.receive', {
+                path: '/ward/pharmacy-receive',
+                element: <WardReceivePage />,
+              }),
               guarded('billing.view', { path: '/billing', element: <CounterPage /> }),
               guarded('billing.view', { path: '/billing/bills', element: <BillsListPage /> }),
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
@@ -106,6 +119,17 @@ export const routes: RouteObject[] = [
               guarded('pharmacy.view', { path: '/pharmacy/sales', element: <SalesListPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/sales/:id', element: <SaleDetailPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/h1-register', element: <H1RegisterPage /> }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/ip', element: <PharmacyWorklistPage /> }),
+              guarded('pharmacy.ip.view', {
+                path: '/pharmacy/ip/admissions/:admissionId',
+                element: <PharmacyOrdersPage />,
+              }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/ip/returns', element: <PharmacyReturnsPage /> }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/indents', element: <IndentsListPage /> }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/indents/:id', element: <IndentPage /> }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/ward-stock', element: <WardStockPage /> }),
+              guarded('pharmacy.ip.view', { path: '/pharmacy/stores', element: <PharmacyStoresPage /> }),
+              guarded('pharmacy.register.view', { path: '/pharmacy/registers', element: <RegistersPage /> }),
               guarded('stock.view', { path: '/stock', element: <StockPage /> }),
               guarded('stock.view', { path: '/stock/items', element: <ItemsPage /> }),
               guarded('stock.view', { path: '/stock/grns', element: <GrnListPage /> }),

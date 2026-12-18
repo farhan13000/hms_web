@@ -147,7 +147,14 @@
     "wards": "Wards",
     "rooms": "Rooms",
     "beds": "Beds",
-    "ward": "Ward / inpatients"
+    "ward": "Ward / inpatients",
+    "wardReceive": "Receive from pharmacy",
+    "ipPharmacy": "IP pharmacy",
+    "pharmacyIndents": "Issues & indents",
+    "ipReturns": "Returns from wards",
+    "wardStock": "Ward stock",
+    "pharmacyStores": "Pharmacy stores",
+    "controlledRegisters": "Drug registers"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -2473,7 +2480,8 @@
       "assessment": "Assessment",
       "orders": "Orders",
       "notes": "Doctor notes",
-      "summary": "Discharge summary"
+      "summary": "Discharge summary",
+      "pharmacy": "Pharmacy"
     },
     "list": {
       "title": "Ward / inpatients",
@@ -2930,6 +2938,467 @@
       "NOTE_LOCKED": "This note is signed. Add an addendum instead.",
       "TASK_NOT_OPEN": "This task is already closed.",
       "INVALID_GIVEN_TIME": "The time given must be within the last 24 hours."
+    }
+  },
+  "ipPharmacy": {
+    "wardLabel": "Ward",
+    "allWards": "All wards",
+    "back": "Back to the worklist",
+    "lines": "{{n}} line(s)",
+    "highRisk": "High risk",
+    "hasWarnings": "Has warnings",
+    "discrepancy": "Short delivery",
+    "prn": "when needed",
+    "days": "{{n}} days",
+    "note": "Note (optional)",
+    "issuedUnits": "{{n}} units issued so far",
+    "wait": {
+      "min": "{{m}} min",
+      "hours": "{{h}} h {{m}} min"
+    },
+    "worklist": {
+      "title": "Inpatient pharmacy",
+      "description": "STAT and new medication orders, the cart fill and deliveries to the wards. Refreshes every 5 seconds.",
+      "cutoff": "Next cart fill cut-off {{time}}",
+      "asOf": "as of {{time}}"
+    },
+    "lanes": {
+      "stat": "STAT orders",
+      "new": "New orders",
+      "issues": "Patient issues on the way",
+      "cartFill": "Cart fill",
+      "floorStock": "Floor stock and transfers",
+      "empty": "Nothing waiting"
+    },
+    "cartFill": {
+      "run": "Run cart fill",
+      "done": "Cart fill: {{created}} bag(s) made, {{already}} already done, {{skipped}} order(s) skipped"
+    },
+    "type": {
+      "PATIENT": "Patient issue",
+      "CART_FILL": "Cart fill",
+      "FLOOR_STOCK": "Floor stock",
+      "CRASH_CART": "Crash cart",
+      "TRANSFER": "Transfer"
+    },
+    "status": {
+      "RAISED": "Raised",
+      "PICKED": "Picked",
+      "CHECKED": "Checked",
+      "DISPATCHED": "Sent to ward",
+      "RECEIVED": "Received",
+      "PARTIAL": "Partly received",
+      "CANCELLED": "Cancelled"
+    },
+    "priority": {
+      "STAT": "STAT",
+      "URGENT": "Urgent",
+      "ROUTINE": "Routine"
+    },
+    "orderStatus": {
+      "ACTIVE": "Running",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "DISCONTINUED": "Stopped"
+    },
+    "review": {
+      "VERIFIED": "Verified",
+      "QUERY": "Query to doctor",
+      "none": "Not verified",
+      "needed": "Needs pharmacist verification before it can be dispensed.",
+      "verifiedBy": "Verified: {{item}}, {{units}} unit(s) per dose, by {{name}}",
+      "query": "Pharmacist asked",
+      "answer": "{{name}} answered",
+      "waiting": "Waiting for the doctor's answer."
+    },
+    "orders": {
+      "title": "Medication orders",
+      "description": "Verify each order, then tick it for an issue.",
+      "none": "No medication orders for this admission.",
+      "issues": "Issues for this patient"
+    },
+    "verify": {
+      "button": "Verify",
+      "again": "Verify again",
+      "title": "Verify {{drug}}",
+      "search": "Find the stock item",
+      "item": "Stock item to dispense",
+      "pickItem": "Choose a drug",
+      "units": "Units per dose",
+      "unitsAuto": "Automatic",
+      "done": "{{drug}} verified",
+      "e": {
+        "units": "A whole number from 1 to 100, or leave it empty"
+      }
+    },
+    "query": {
+      "button": "Ask the doctor",
+      "title": "Ask about {{drug}}",
+      "description": "Dr {{doctor}} sees the question on the patient's chart. The order cannot be issued until it is verified again.",
+      "text": "Question",
+      "send": "Send question",
+      "sent": "Question sent to the doctor",
+      "e": {
+        "text": "Write the question (at least 3 characters)"
+      }
+    },
+    "issue": {
+      "tick": "Issue",
+      "verifyFirst": "Verify first",
+      "qty": "Quantity",
+      "selected": "{{n}} order(s) ticked for an issue",
+      "send": "Make the issue",
+      "created": "Issue {{no}} made and picked (FEFO)"
+    },
+    "clear": {
+      "button": "Pharmacy clearance",
+      "done": "Pharmacy cleared for discharge",
+      "already": "The pharmacy was already cleared"
+    },
+    "indents": {
+      "title": "Issues and indents",
+      "description": "Patient issues, cart fill, floor stock, crash cart and transfers from raise to receipt.",
+      "type": "Type",
+      "status": "Status",
+      "show": "Show",
+      "openOnly": "Still open",
+      "all": "All",
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "none": "No issues or indents here.",
+      "forAdmission": "Showing one patient only.",
+      "clearFilter": "Show all patients",
+      "back": "Back to issues and indents",
+      "from": "from {{store}}",
+      "patientOrders": "Open the patient's orders",
+      "lines": "Items",
+      "history": "History",
+      "cols": {
+        "no": "No.",
+        "type": "Type",
+        "for": "For",
+        "raised": "Raised",
+        "status": "Status"
+      }
+    },
+    "cols": {
+      "drug": "Drug",
+      "qty": "Asked",
+      "batch": "Batch",
+      "expiry": "Expiry",
+      "picked": "Picked",
+      "received": "Received",
+      "checked": "Scanned"
+    },
+    "history": {
+      "raised": "Raised by",
+      "picked": "Picked by",
+      "checked": "Checked by",
+      "dispatched": "Sent by",
+      "witness": "Witness",
+      "received": "Received by"
+    },
+    "steps": {
+      "pick": "Next: pick",
+      "check": "Next: check",
+      "dispatch": "Next: send to the ward",
+      "receive": "Ward: receive",
+      "resolve": "Short delivery"
+    },
+    "pick": {
+      "hint": "The earliest-expiring batches that last the course are picked (FEFO).",
+      "button": "Pick the batches",
+      "done": "Batches picked"
+    },
+    "check": {
+      "hint": "Scan every picked batch (batch no. or drug barcode). High-risk drugs must be checked by a second pharmacist.",
+      "scan": "Scan a batch",
+      "ok": "{{drug}} batch {{batch}} matches",
+      "noMatch": "This does not match any picked batch",
+      "already": "Already scanned",
+      "progress": "{{done}} of {{total}} batches scanned",
+      "scanned": "Scanned",
+      "button": "Mark checked",
+      "done": "Checked"
+    },
+    "dispatch": {
+      "hint": "Print the labels, put them on the bag and send it.",
+      "button": "Send to ward",
+      "title": "Send {{no}}",
+      "description": "For {{to}}",
+      "confirm": "The bag leaves the pharmacy now and the stock moves.",
+      "done": "{{no}} sent to the ward"
+    },
+    "labels": {
+      "print": "Print labels",
+      "items": "{{n}} item(s)",
+      "qty": "{{n}} {{unit}}",
+      "batch": "Batch {{no}} · Exp {{exp}}"
+    },
+    "receive": {
+      "title": "Receive from pharmacy",
+      "description": "Scan the bag label, count what arrived and confirm.",
+      "hint": "Scan the bag label, change a quantity only if something is missing, then confirm.",
+      "scanBag": "Scan the bag label",
+      "bagOk": "This is the right bag",
+      "found": "{{no}} for {{for}}",
+      "notFound": "No bag on its way with this label",
+      "onTheWay": "On the way to the ward",
+      "none": "No bags on the way.",
+      "sent": "{{n}} {{unit}} sent",
+      "sentAt": "sent {{time}}",
+      "arrived": "Arrived: {{drug}}",
+      "button": "Confirm receipt",
+      "done": "{{no}} received",
+      "partial": "{{no}} received with a shortage; the pharmacy is told"
+    },
+    "resolution": {
+      "RESTOCKED": "Back on the shelf",
+      "LOST": "Write off (lost)"
+    },
+    "resolve": {
+      "hint": "Units that did not reach the ward: put them back on the shelf or write them off, with a reason.",
+      "missing": "{{n}} missing",
+      "done": "Shortage resolved",
+      "title": {
+        "RESTOCKED": "Put back on the shelf",
+        "LOST": "Write off the missing units"
+      }
+    },
+    "cancel": {
+      "button": "Cancel",
+      "title": "Cancel {{no}}",
+      "done": "Cancelled",
+      "reason": "Cancelled: {{reason}}"
+    },
+    "witness": {
+      "title": "Witness",
+      "hint": "Schedule X / NDPS: a second person signs with their own login.",
+      "username": "Witness username",
+      "password": "Witness password",
+      "required": "The witness must sign in"
+    },
+    "returnStatus": {
+      "REQUESTED": "Waiting",
+      "ACCEPTED": "Accepted",
+      "REJECTED": "Rejected"
+    },
+    "returnKind": {
+      "WARD": "Ward return",
+      "DISCHARGE": "Discharge return"
+    },
+    "condition": {
+      "RESALEABLE": "Resaleable",
+      "QUARANTINE": "Quarantine",
+      "DAMAGED": "Damaged"
+    },
+    "returns": {
+      "title": "Returns from wards",
+      "description": "Count each line and mark its condition. Accepted units are credited on the patient's bill once.",
+      "none": "No returns here.",
+      "qty": "{{n}} {{unit}} sent back",
+      "accepted": "{{n}} accepted",
+      "credit": "Credit",
+      "accept": "Accept",
+      "reject": "Reject",
+      "acceptTitle": "Accept {{no}}",
+      "acceptedQty": "Accepted: {{drug}}",
+      "condition": "Condition",
+      "creditHint": "Resaleable units go back on the shelf. Every accepted unit is credited on the patient's charge.",
+      "acceptedToast": "{{no}} accepted and credited",
+      "rejectTitle": "Reject {{no}}",
+      "rejected": "Return rejected"
+    },
+    "ward": {
+      "queries": "Pharmacist questions",
+      "pharmacistAsks": "{{name}} asks:",
+      "answer": "Your answer",
+      "answerRequired": "Write the answer (at least 3 characters)",
+      "sendAnswer": "Send answer",
+      "answered": "Answer sent to the pharmacy",
+      "issued": "Medicines issued by the pharmacy",
+      "noneIssued": "Nothing received from the pharmacy yet.",
+      "pending": "{{n}} on the way back",
+      "returnQty": "Send back: {{drug}}",
+      "returnWard": "Return to pharmacy",
+      "returnDischarge": "Discharge return",
+      "returnLines": "{{n}} line(s) go back to the pharmacy",
+      "reason": "Reason",
+      "reasonRequired": "Give a reason (at least 3 characters)",
+      "dischargeReason": "Patient discharged",
+      "send": "Send",
+      "returnSent": "Return {{no}} sent to the pharmacy",
+      "returns": "Returns",
+      "cols": {
+        "drug": "Drug",
+        "batch": "Batch",
+        "expiry": "Expiry",
+        "received": "Received",
+        "returned": "Returned",
+        "returnable": "Can return",
+        "send": "Send back"
+      }
+    },
+    "storeType": {
+      "MAIN": "Main store",
+      "IP": "IP pharmacy",
+      "WARD": "Ward floor stock",
+      "OT": "OT",
+      "ICU": "ICU",
+      "ER": "Emergency"
+    },
+    "stores": {
+      "title": "Pharmacy stores",
+      "description": "The main store and the sub-stores. Stock moves between them by transfer.",
+      "add": "Add store",
+      "none": "No stores yet.",
+      "main": "Main",
+      "saved": "Store saved",
+      "created": "Store {{name}} added",
+      "pickWard": "Choose the ward",
+      "holdsControlled": "Holds Schedule X / NDPS drugs",
+      "controlledFor": "{{store}} holds controlled drugs",
+      "activeFor": "{{store}} in use",
+      "cols": {
+        "code": "Code",
+        "name": "Name",
+        "type": "Type",
+        "ward": "Ward",
+        "controlled": "Controlled drugs",
+        "active": "In use"
+      },
+      "e": {
+        "code": "Letters, digits and - (up to 20)",
+        "name": "At least 2 characters",
+        "ward": "Choose the ward for a ward store"
+      }
+    },
+    "transfer": {
+      "button": "Transfer stock",
+      "title": "Transfer between stores",
+      "description": "Stock leaves the sending store when the bag is sent and arrives when the other store receives it.",
+      "from": "From store",
+      "to": "To store",
+      "done": "Transfer {{no}} raised",
+      "e": {
+        "stores": "Choose both stores"
+      }
+    },
+    "wardStock": {
+      "title": "Ward stock",
+      "description": "Floor stock of a ward, OT, ICU or ER: on hand against the par level, indents and use for a patient.",
+      "store": "Store",
+      "noStores": "No sub-stores yet. Add a ward store first.",
+      "fromPar": "Top up to par",
+      "newIndent": "New indent",
+      "editPar": "Edit par levels",
+      "doneEditing": "Close editing",
+      "use": "Given from floor stock",
+      "noPar": "No par levels set for this store.",
+      "recent": "Recent indents",
+      "indentRaised": "Indent {{no}} raised",
+      "search": "Search drugs",
+      "addDrug": "Add a drug",
+      "add": "Add",
+      "parFor": "Par level: {{drug}}",
+      "parHint": "Par 0 removes the drug from the list.",
+      "parSaved": "Par levels saved",
+      "priority": "Priority",
+      "qtyFor": "Quantity: {{drug}}",
+      "noLines": "Add at least one drug with a quantity",
+      "raise": "Raise indent",
+      "drug": "Drug",
+      "patient": "Given to (charged to the patient)",
+      "noPatient": "No patient (ward use)",
+      "useRequired": "Choose the drug and a quantity",
+      "record": "Record",
+      "used": "Use recorded",
+      "usedCharged": "Use recorded and charged to the patient",
+      "cols": {
+        "drug": "Drug",
+        "onHand": "On hand",
+        "par": "Par",
+        "shortfall": "To top up"
+      }
+    },
+    "registers": {
+      "title": "Controlled drug registers",
+      "description": "Every movement of Schedule H1, X and NDPS drugs with the running balance (it always equals the stock).",
+      "tab": {
+        "H1": "Schedule H1",
+        "X": "Schedule X",
+        "NDPS": "NDPS"
+      },
+      "store": "Store",
+      "allStores": "All stores",
+      "none": "No entries in these dates.",
+      "print": "Print register",
+      "printTitle": "{{type}} register {{from}} to {{to}}",
+      "witness": "Witness: {{name}}",
+      "cols": {
+        "when": "Date / time",
+        "store": "Store",
+        "drug": "Drug",
+        "batch": "Batch",
+        "movement": "Movement",
+        "patient": "Patient / ward",
+        "prescriber": "Prescriber",
+        "in": "In",
+        "out": "Out",
+        "balance": "Balance",
+        "sign": "Signed by"
+      }
+    },
+    "movement": {
+      "PURCHASE": "Purchase",
+      "PURCHASE_RETURN": "Return to supplier",
+      "SALE": "Sale",
+      "RETURN": "Returned",
+      "ADJUST": "Adjustment",
+      "EXPIRE": "Expired",
+      "ISSUE": "Issued to patient",
+      "TRANSFER_OUT": "Transfer out",
+      "TRANSFER_IN": "Transfer in",
+      "WARD_USE": "Ward use",
+      "WASTAGE": "Wastage"
+    },
+    "wastage": {
+      "button": "Record wastage",
+      "title": "Broken or spoilt controlled drug",
+      "description": "Schedule X / NDPS only, with a witness. It is written in the register.",
+      "batch": "Batch",
+      "pickBatch": "Search, then choose the batch",
+      "record": "Record wastage",
+      "required": "Choose the batch, the quantity and a reason",
+      "done": "Wastage recorded; balance now {{balance}}"
+    },
+    "errors": {
+      "BAG_MISMATCH": "This is not the bag for this delivery. Check the label.",
+      "CODE_EXISTS": "This code is already used",
+      "ITEM_REQUIRED": "Choose the stock item: the order names only the generic",
+      "SAME_PERSON": "A high-risk drug must be checked by another pharmacist",
+      "SAME_STORE": "The two stores must be different",
+      "WARD_STORE_EXISTS": "This ward already has a store",
+      "WARD_NOT_FOUND": "Ward not found",
+      "MAIN_STORE": "The main store cannot be changed this way",
+      "RX_NOT_VERIFIED": "An order is not verified yet. Verify it first.",
+      "EXPIRY_BEFORE_COURSE_END": "The stock expires before the course ends",
+      "INSUFFICIENT_STOCK": "Not enough stock",
+      "WITNESS_REQUIRED": "A witness must sign in for Schedule X / NDPS",
+      "WITNESS_INVALID": "Witness username or password is wrong, or they may not witness this",
+      "RETURN_EXCEEDS_ISSUED": "More than can be returned",
+      "CHARGE_BILLED": "The patient's bill is already made for this; ask billing for a credit note",
+      "RETURNS_PENDING": "Returns are still waiting for the pharmacy",
+      "DELIVERIES_PENDING": "Deliveries to the ward are still open",
+      "NOTHING_TO_INDENT": "Everything is at or above par",
+      "STORE_NOT_WARD": "Only a ward store can record use for a patient",
+      "ADMISSION_NOT_ACTIVE": "The patient is no longer admitted",
+      "ORDER_NOT_ACTIVE": "The order is no longer running",
+      "NOT_CONTROLLED": "Only Schedule X / NDPS drugs are recorded as wastage",
+      "INVALID_STATE": "This was changed by someone else. Reload and try again.",
+      "NO_OPEN_QUERY": "There is no open question on this order",
+      "RECEIVED_EXCEEDS_SENT": "More received than was sent",
+      "ACCEPTED_EXCEEDS_RETURNED": "More accepted than was sent back"
     }
   }
 }

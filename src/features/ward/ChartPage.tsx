@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { usePermissions } from '@/auth/usePermission';
 import { ADMISSION_TONE, elapsed, minutesSince } from '@/features/ipd/utils';
 import { cn } from '@/lib/utils';
+import { WardPharmacyTab } from '@/features/ip-pharmacy/WardPharmacyTab';
 import { AssessmentTab } from './AssessmentTab';
 import { DischargeSummaryTab } from './DischargeSummaryTab';
 import { IoTab } from './IoTab';
@@ -22,8 +23,10 @@ import { OrdersTab } from './OrdersTab';
 import { VitalsTab } from './VitalsTab';
 import { NEWS2_TONE } from './utils';
 
-export type ChartTab = 'mar' | 'vitals' | 'io' | 'nursing' | 'assessment' | 'orders' | 'notes' | 'summary';
-const TABS: { key: ChartTab; permission: string }[] = [
+export type ChartTab =
+  'mar' | 'vitals' | 'io' | 'nursing' | 'assessment' | 'orders' | 'notes' | 'summary' | 'pharmacy';
+/** A tab shows with any one of its permissions. */
+const TABS: { key: ChartTab; permission: string | string[] }[] = [
   { key: 'mar', permission: 'nursing.view' },
   { key: 'vitals', permission: 'nursing.view' },
   { key: 'io', permission: 'nursing.view' },
@@ -32,6 +35,8 @@ const TABS: { key: ChartTab; permission: string }[] = [
   { key: 'orders', permission: 'emr.view' },
   { key: 'notes', permission: 'emr.view' },
   { key: 'summary', permission: 'emr.view' },
+  // W12: pharmacist queries (doctor) and issued medicines / returns (nurse)
+  { key: 'pharmacy', permission: ['pharmacy.ip.view', 'emr.view'] },
 ];
 
 /**
@@ -61,7 +66,7 @@ function Chart({ a }: { a: IpdAdmissionDetail }) {
   const [params, setParams] = useSearchParams();
   const patient = useGetPatient(a.patient.id);
   const vitals = useNursingVitalsChart(a.id, { query: { enabled: has('nursing.view') } });
-  const tabs = TABS.filter((x) => has(x.permission));
+  const tabs = TABS.filter((x) => [x.permission].flat().some((p) => has(p)));
   const fallback: ChartTab = has('nursing.mar.administer')
     ? 'mar'
     : has('emr.write')
@@ -139,6 +144,7 @@ function Chart({ a }: { a: IpdAdmissionDetail }) {
       {tab === 'orders' && <OrdersTab admissionId={a.id} live={live} />}
       {tab === 'notes' && <IpNotesTab admissionId={a.id} live={live} />}
       {tab === 'summary' && <DischargeSummaryTab a={a} />}
+      {tab === 'pharmacy' && <WardPharmacyTab admissionId={a.id} live={live} />}
     </div>
   );
 }
