@@ -1398,7 +1398,8 @@
       "NONE": "No schedule",
       "H": "Schedule H",
       "H1": "Schedule H1",
-      "X": "Schedule X"
+      "X": "Schedule X",
+      "NDPS": "NDPS (narcotic)"
     },
     "items": {
       "search": "Search by code, name, generic name or barcode",

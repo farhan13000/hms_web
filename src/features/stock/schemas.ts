@@ -3,7 +3,7 @@ import { parseRupees } from '@/lib/rupees';
 
 // The same rules as hms-api (src/modules/stock/schemas.ts). Messages are i18n keys.
 
-export const SCHEDULES = ['NONE', 'H', 'H1', 'X'] as const;
+export const SCHEDULES = ['NONE', 'H', 'H1', 'X', 'NDPS'] as const;
 /** The GST slabs medicines and consumables fall in, in basis points (1200 = 12 %). */
 export const GST_SLABS = [0, 500, 1200, 1800, 2800] as const;
 

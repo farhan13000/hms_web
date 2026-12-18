@@ -121,7 +121,7 @@ const schemaFor = (canDiscount: boolean) =>
         z.object({
           itemId: z.string(),
           itemName: z.string(),
-          schedule: z.enum(['NONE', 'H', 'H1', 'X']),
+          schedule: z.enum(['NONE', 'H', 'H1', 'X', 'NDPS']),
           unit: z.string(),
           qty: z.string(),
           rate: z.string(),
