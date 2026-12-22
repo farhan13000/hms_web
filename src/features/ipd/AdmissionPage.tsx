@@ -1,5 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeftRight, CalendarClock, DoorOpen, HeartPulse, LogOut, Stethoscope, UserRound } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  CalendarClock,
+  DoorOpen,
+  HeartPulse,
+  LogOut,
+  ReceiptIndianRupee,
+  Stethoscope,
+  UserRound,
+} from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -103,7 +112,9 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         title={
           <span className="flex flex-wrap items-center gap-2">
             {a.patient.fullName}
-            <StatusBadge tone={ADMISSION_TONE[a.status] ?? 'neutral'}>{t(`ipd.admissionStatus.${a.status}`)}</StatusBadge>
+            <StatusBadge tone={ADMISSION_TONE[a.status] ?? 'neutral'}>
+              {t(`ipd.admissionStatus.${a.status}`)}
+            </StatusBadge>
             {away && <StatusBadge tone="warning">{t('ipd.status.TEMP_ABSENT')}</StatusBadge>}
             {a.mlc && <StatusBadge tone="danger">{t('ipd.mlc')}</StatusBadge>}
           </span>
@@ -114,7 +125,10 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
               {a.ipNo}
             </span>{' '}
             · {a.patient.uhid} ·{' '}
-            {[a.patient.gender, a.patient.ageYears != null ? t('ipd.years', { count: a.patient.ageYears }) : null]
+            {[
+              a.patient.gender,
+              a.patient.ageYears != null ? t('ipd.years', { count: a.patient.ageYears }) : null,
+            ]
               .filter(Boolean)
               .join(' / ')}
           </>
@@ -122,6 +136,14 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         actions={
           live && (
             <>
+              {can('billing.ip.view') && (
+                <Button asChild variant="outline" className="min-h-11">
+                  <Link to={`/billing/ip/${a.id}`}>
+                    <ReceiptIndianRupee aria-hidden />
+                    {t('ipd.adm.openBilling')}
+                  </Link>
+                </Button>
+              )}
               {can('nursing.view') && (
                 <Button asChild variant="outline" className="min-h-11">
                   <Link to={`/ward/${a.id}`}>
@@ -180,7 +202,11 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
                 </Button>
               )}
               {can('ipd.discharge') && (
-                <Button className="min-h-11" onClick={() => setOpen('discharge')} data-testid="discharge-open">
+                <Button
+                  className="min-h-11"
+                  onClick={() => setOpen('discharge')}
+                  data-testid="discharge-open"
+                >
                   <LogOut aria-hidden />
                   {t('ipd.adm.discharge')}
                 </Button>
@@ -196,9 +222,7 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
       />
 
       <section className="grid gap-x-6 gap-y-2 rounded-lg border p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        <Info label={t('ipd.adm.bed')}>
-          {a.bed ? `${a.bed.ward.name} · ${a.bed.code}` : '—'}
-        </Info>
+        <Info label={t('ipd.adm.bed')}>{a.bed ? `${a.bed.ward.name} · ${a.bed.code}` : '—'}</Info>
         <Info label={t('ipd.adm.doctor')}>
           {a.doctor.name} · {a.department.name}
         </Info>
@@ -280,7 +304,9 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
                 </div>
                 <TransferActions
                   transfer={tr}
-                  acceptanceRequired={wards.data?.items.find((w) => w.id === tr.toWard.id)?.acceptanceRequired}
+                  acceptanceRequired={
+                    wards.data?.items.find((w) => w.id === tr.toWard.id)?.acceptanceRequired
+                  }
                 />
               </li>
             ))}
@@ -293,12 +319,27 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         <DocumentsCard admission={a} />
       </div>
 
-      <EddDialog a={a} open={open === 'edd'} onOpenChange={close} busy={busy} onSave={(edd) =>
-        void run(() => updateIpdAdmission(a.id, { expectedDischargeDate: edd || null }), t('ipd.adm.eddSaved'))
-      } />
-      <DoctorDialog a={a} open={open === 'doctor'} onOpenChange={close} busy={busy} onSave={(doctorId, reason) =>
-        void run(() => changeIpdDoctor(a.id, { doctorId, reason }), t('ipd.adm.doctorChanged'))
-      } />
+      <EddDialog
+        a={a}
+        open={open === 'edd'}
+        onOpenChange={close}
+        busy={busy}
+        onSave={(edd) =>
+          void run(
+            () => updateIpdAdmission(a.id, { expectedDischargeDate: edd || null }),
+            t('ipd.adm.eddSaved'),
+          )
+        }
+      />
+      <DoctorDialog
+        a={a}
+        open={open === 'doctor'}
+        onOpenChange={close}
+        busy={busy}
+        onSave={(doctorId, reason) =>
+          void run(() => changeIpdDoctor(a.id, { doctorId, reason }), t('ipd.adm.doctorChanged'))
+        }
+      />
       {open === 'transfer' && (
         <TransferRequestDialog admissionId={a.id} currentBedId={a.bed?.id} open onOpenChange={close} />
       )}
@@ -312,12 +353,17 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         pending={busy}
         onConfirm={(reason) => void run(() => startIpdTempAbsence(a.id, { reason }), t('ipd.adm.awayDone'))}
       />
-      <AdviseDialog open={open === 'advise'} onOpenChange={close} busy={busy} onSave={(plannedAt) =>
-        void run(
-          () => adviseIpdDischarge(a.id, plannedAt ? { plannedAt: new Date(plannedAt).toISOString() } : {}),
-          t('ipd.adm.advised'),
-        )
-      } />
+      <AdviseDialog
+        open={open === 'advise'}
+        onOpenChange={close}
+        busy={busy}
+        onSave={(plannedAt) =>
+          void run(
+            () => adviseIpdDischarge(a.id, plannedAt ? { plannedAt: new Date(plannedAt).toISOString() } : {}),
+            t('ipd.adm.advised'),
+          )
+        }
+      />
       <ReasonDialog
         open={open === 'unadvise'}
         onOpenChange={close}
@@ -326,7 +372,9 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
         confirmLabel={t('ipd.adm.cancelAdvice')}
         minLength={3}
         pending={busy}
-        onConfirm={(reason) => void run(() => cancelIpdDischargeAdvice(a.id, { reason }), t('ipd.adm.adviceCancelled'))}
+        onConfirm={(reason) =>
+          void run(() => cancelIpdDischargeAdvice(a.id, { reason }), t('ipd.adm.adviceCancelled'))
+        }
       />
       <ReasonDialog
         open={open === 'cancel'}
@@ -385,7 +433,9 @@ function Checklist({
             <div className="min-w-0 flex-1">
               <p className="font-medium">
                 {t(`ipd.checklist.${c.item}`)}
-                {!c.mandatory && <span className="text-xs text-muted-foreground"> · {t('ipd.checklist.optional')}</span>}
+                {!c.mandatory && (
+                  <span className="text-xs text-muted-foreground"> · {t('ipd.checklist.optional')}</span>
+                )}
               </p>
               {c.doneBy && (
                 <p className="text-xs text-muted-foreground">
@@ -393,14 +443,22 @@ function Checklist({
                 </p>
               )}
             </div>
-            <StatusBadge tone={CHECK_TONE[c.status] ?? 'neutral'}>{t(`ipd.checkStatus.${c.status}`)}</StatusBadge>
+            <StatusBadge tone={CHECK_TONE[c.status] ?? 'neutral'}>
+              {t(`ipd.checkStatus.${c.status}`)}
+            </StatusBadge>
             {canClear && c.status === 'PENDING' && (
               <>
                 <Button size="sm" className="min-h-11" disabled={busy} onClick={() => onClear(c, 'DONE')}>
                   {t('ipd.checklist.done')}
                 </Button>
                 {!c.mandatory && (
-                  <Button size="sm" variant="outline" className="min-h-11" disabled={busy} onClick={() => onClear(c, 'NA')}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="min-h-11"
+                    disabled={busy}
+                    onClick={() => onClear(c, 'NA')}
+                  >
                     {t('ipd.checklist.na')}
                   </Button>
                 )}
@@ -445,7 +503,13 @@ function EddDialog({
           </DialogHeader>
           <Field>
             <FieldLabel htmlFor={`${id}-edd`}>{t('ipd.adm.eddLabel')}</FieldLabel>
-            <Input id={`${id}-edd`} type="date" className="h-11" value={edd} onChange={(e) => setEdd(e.target.value)} />
+            <Input
+              id={`${id}-edd`}
+              type="date"
+              className="h-11"
+              value={edd}
+              onChange={(e) => setEdd(e.target.value)}
+            />
           </Field>
           <DialogFooter>
             <Button type="button" variant="outline" className="min-h-11" onClick={() => onOpenChange(false)}>
@@ -505,7 +569,12 @@ function DoctorDialog({
           />
           <Field>
             <FieldLabel htmlFor={`${id}-reason`}>{t('ipd.adm.reason')}</FieldLabel>
-            <Textarea id={`${id}-reason`} rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Textarea
+              id={`${id}-reason`}
+              rows={2}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+            />
           </Field>
           <DialogFooter>
             <Button type="button" variant="outline" className="min-h-11" onClick={() => onOpenChange(false)}>

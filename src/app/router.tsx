@@ -14,6 +14,10 @@ import { BillDetailPage } from '@/features/billing/BillDetailPage';
 import { BillsListPage } from '@/features/billing/BillsListPage';
 import { CounterPage } from '@/features/billing/CounterPage';
 import { ShiftPage } from '@/features/billing/ShiftPage';
+import { AccountPage } from '@/features/ip-billing/AccountPage';
+import { AccountsPage } from '@/features/ip-billing/AccountsPage';
+import { CompaniesPage } from '@/features/ip-billing/CompaniesPage';
+import { MastersPage as IpBillingMastersPage } from '@/features/ip-billing/MastersPage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
@@ -115,6 +119,14 @@ export const routes: RouteObject[] = [
               guarded('billing.view', { path: '/billing/bills/:id', element: <BillDetailPage /> }),
               guarded('billing.collect', { path: '/billing/shift', element: <ShiftPage /> }),
               guarded('billing.discount.approve', { path: '/billing/approvals', element: <ApprovalsPage /> }),
+              guarded('billing.ip.view', { path: '/billing/ip', element: <AccountsPage /> }),
+              guarded('billing.ip.view', { path: '/billing/ip/masters', element: <IpBillingMastersPage /> }),
+              guarded('billing.ip.view', {
+                path: '/billing/ip/accounts/:accountId',
+                element: <AccountPage />,
+              }),
+              guarded('billing.ip.view', { path: '/billing/ip/:admissionId', element: <AccountPage /> }),
+              guarded('billing.ip.view', { path: '/billing/companies', element: <CompaniesPage /> }),
               guarded('pharmacy.sell', { path: '/pharmacy', element: <PharmacyCounterPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/sales', element: <SalesListPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/sales/:id', element: <SaleDetailPage /> }),

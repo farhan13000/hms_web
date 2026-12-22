@@ -154,7 +154,10 @@
     "ipReturns": "Returns from wards",
     "wardStock": "Ward stock",
     "pharmacyStores": "Pharmacy stores",
-    "controlledRegisters": "Drug registers"
+    "controlledRegisters": "Drug registers",
+    "ipBilling": "IP billing",
+    "companies": "Companies",
+    "ipBillingMasters": "Tariffs & packages"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -1361,7 +1364,8 @@
       "rejectDiscount": "Reject this discount?",
       "sameUser": "You asked for this; someone else must decide.",
       "overLimit": "This is above your approval limit.",
-      "alreadyDecided": "Someone already decided this."
+      "alreadyDecided": "Someone already decided this.",
+      "openAccount": "Open the account"
     },
     "audit": {
       "title": "History",
@@ -2209,7 +2213,8 @@
       "cancelReason": "Cancelled because",
       "timeline": "Beds so far",
       "now": "now",
-      "openChart": "Open chart"
+      "openChart": "Open chart",
+      "openBilling": "Billing"
     },
     "moveReason": {
       "ADMIT": "Admitted",
@@ -3399,6 +3404,265 @@
       "NO_OPEN_QUERY": "There is no open question on this order",
       "RECEIVED_EXCEEDS_SENT": "More received than was sent",
       "ACCEPTED_EXCEEDS_RETURNED": "More accepted than was sent back"
+    }
+  },
+  "ipBilling": {
+    "unknownPatient": "Patient",
+    "admitted": "Admitted {{date}}",
+    "discharged": "Discharged {{date}}",
+    "inactive": "Inactive",
+    "close": "Close",
+    "status": {
+      "OPEN": "Open",
+      "FINALISED": "Finalised",
+      "SETTLED": "Settled"
+    },
+    "kind": {
+      "IP": "Patient bill",
+      "CORPORATE": "Company bill"
+    },
+    "group": {
+      "IPD_DAILY": "Room & nursing",
+      "IPD_VISIT": "Doctor visits",
+      "PHARMACY_IP": "Medicines",
+      "PACKAGE": "Package",
+      "IP_MANUAL": "Services added at the desk",
+      "EMR_IP": "Procedures & orders",
+      "LAB": "Laboratory",
+      "RADIOLOGY": "Radiology"
+    },
+    "bed": {
+      "GENERAL": "General",
+      "SEMI_PRIVATE": "Semi-private",
+      "PRIVATE": "Private",
+      "DELUXE": "Deluxe",
+      "SUITE": "Suite",
+      "ICU": "ICU",
+      "HDU": "HDU",
+      "NICU": "NICU",
+      "ISOLATION": "Isolation",
+      "DAYCARE": "Day care"
+    },
+    "checklist": {
+      "DISCHARGE_ADVISED": "Discharge advised by the doctor",
+      "PHARMACY": "Pharmacy returns done",
+      "DAILY_CHARGES": "Room & nursing days charged",
+      "BILL_MADE": "Final bill made and up to date",
+      "DISCOUNT_DECIDED": "No discount waiting for approval"
+    },
+    "summary": {
+      "title": "Account summary",
+      "charges": "Charges",
+      "packageIncluded": "In package",
+      "gst": "GST",
+      "billable": "Bill so far",
+      "companyShare": "Company pays",
+      "patientShare": "Patient pays",
+      "deposits": "Deposits",
+      "depositsLeft": "Left:",
+      "balance_due": "Balance due",
+      "balance_refund": "To refund",
+      "balance_nil": "Balance"
+    },
+    "tabs": {
+      "department": "By department",
+      "day": "By day",
+      "money": "Deposits & refunds",
+      "bills_one": "Bills ({{count}})",
+      "bills_other": "Bills ({{count}})"
+    },
+    "interim": "Interim bill",
+    "noCharges": "No charges yet.",
+    "noDeposits": "No deposits or refunds yet.",
+    "noBills": "No bills yet. Make the bill at discharge.",
+    "deposits": "Deposits",
+    "refunds": "Refunds",
+    "bills": "Bills",
+    "draftNo": "Draft",
+    "net": "Net",
+    "due": "Due",
+    "billed": "Billed",
+    "inPackage": "{{n}} in package",
+    "companyPays": "company pays",
+    "cancelCharge": "Cancel charge {{name}}",
+    "cancelTitle": "Cancel “{{name}}”?",
+    "cancelConfirm": "Cancel charge",
+    "cancelled": "Charge cancelled",
+    "draftWillGo": "The draft bill will be cancelled; make the bill again afterwards.",
+    "deposit": {
+      "open": "Take deposit",
+      "title": "Take a deposit",
+      "description": "Refundable advance on this stay. The cashier's shift must be open.",
+      "amount": "Amount",
+      "save": "Save deposit",
+      "saved": "Deposit saved: receipt {{no}}"
+    },
+    "charge": {
+      "open": "Add charge",
+      "title": "Add a service to the bill",
+      "qty": "Quantity",
+      "note": "Note (optional)",
+      "save": "Add",
+      "saved": "{{name}} added",
+      "change": "Change",
+      "errors": {
+        "qty": "Enter a whole number from 1",
+        "service": "Choose a service first"
+      }
+    },
+    "package": {
+      "open": "Package",
+      "title": "Package",
+      "label": "Package",
+      "none": "No package",
+      "saved": "Package saved",
+      "badge": "Package: {{name}}"
+    },
+    "payer": {
+      "open": "Company",
+      "title": "Company (corporate patient)",
+      "label": "Company that pays",
+      "none": "Patient pays (no company)",
+      "saved": "Company saved",
+      "badge": "Company: {{name}}"
+    },
+    "refund": {
+      "open": "Refund deposit",
+      "title": "Refund the deposit left",
+      "left": "Left of the deposits:",
+      "amount": "Amount",
+      "reason": "Reason",
+      "defaultReason": "Excess deposit after the final bill",
+      "save": "Ask for refund",
+      "asked": "Refund asked; it is approved and paid out like any refund",
+      "errors": {
+        "tooMuch": "More than is left of the deposits"
+      }
+    },
+    "finalise": {
+      "open": "Finalise bill",
+      "title": "Finalise the bill?",
+      "description": "The bill gets its number and can no longer change; deposits are set against it.",
+      "save": "Finalise",
+      "saved": "Bill finalised",
+      "settled": "Bill finalised and settled from the deposits",
+      "reason": "Reason for going past the credit limit",
+      "overLimit": "The company bill is over its credit limit. Give a reason to go on.",
+      "overLimitAsk": "The company bill is over its credit limit. Ask a user who may approve credit."
+    },
+    "reopen": {
+      "open": "Reopen",
+      "title": "Reopen the account?",
+      "description": "The final bill is cancelled with a credit note and the discharge clearance for billing is undone.",
+      "confirm": "Reopen",
+      "done": "Account reopened"
+    },
+    "discharge": {
+      "title": "Discharge billing",
+      "ok": "Done",
+      "open": "Open",
+      "drafts": "Draft bills",
+      "make": "Make bill",
+      "remake": "Make bill again",
+      "made": "Draft bill ready",
+      "override": "Credit limit passed:",
+      "collect": "Collect",
+      "clear": "Clear for discharge",
+      "cleared": "Billing cleared for discharge",
+      "settledNote": "Billing is cleared: the patient may go."
+    },
+    "desk": {
+      "title": "Inpatient billing",
+      "description": "Running bills of admitted patients, deposits and discharge bills.",
+      "search": "Search",
+      "searchHint": "Name, UHID, IP no. or bed",
+      "status": "Status",
+      "all": "All",
+      "none": "No accounts found."
+    },
+    "companies": {
+      "title": "Companies",
+      "description": "Companies that pay for their staff on credit, and what they owe.",
+      "add": "Add company",
+      "editTitle": "Edit company",
+      "edit": "Edit {{name}}",
+      "none": "No companies yet.",
+      "code": "Code",
+      "name": "Name",
+      "gstin": "GSTIN (optional)",
+      "limit": "Credit limit",
+      "creditDays": "Credit days",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "active": "Active",
+      "saved": "Saved",
+      "outstanding": "Outstanding:",
+      "nothingDue": "Nothing due.",
+      "dueBy": "due {{date}}",
+      "overdue": "Overdue",
+      "errors": {
+        "code": "2–20 letters, digits or -",
+        "name": "Enter a name",
+        "gstin": "15 letters / digits",
+        "days": "Enter days (0–999)",
+        "taken": "This code is already used"
+      }
+    },
+    "masters": {
+      "title": "Tariffs & packages",
+      "description": "Inpatient rates by bed category and company, and treatment packages.",
+      "tariffs": "Tariffs",
+      "packages": "Packages",
+      "tariffHint": "The most specific valid row wins (service + bed category + company); otherwise the service's list rate.",
+      "addTariff": "Add tariff",
+      "addPackage": "Add package",
+      "noTariffs": "No tariffs yet.",
+      "noPackages": "No packages yet.",
+      "anyBed": "Any bed",
+      "anyPayer": "Any payer",
+      "open": "open",
+      "deactivate": "Deactivate",
+      "bedCategory": "Bed category",
+      "company": "Company",
+      "rate": "Rate",
+      "listRate": "List rate",
+      "from": "From",
+      "to": "To (optional)",
+      "saved": "Saved",
+      "price": "Package price",
+      "stayDays": "Stay (days)",
+      "stay_one": "{{count}} day",
+      "stay_other": "{{count}} days",
+      "inclusions_one": "{{count}} item covered",
+      "inclusions_other": "{{count}} items covered",
+      "roomAndNursing": "Covers room & nursing days of the stay",
+      "covers": "Services covered",
+      "anyUnits": "any",
+      "unitsFor": "Units covered for {{name}}",
+      "removeInclusion": "Remove {{name}}",
+      "errors": {
+        "date": "Enter a date",
+        "dates": "The end is before the start",
+        "days": "Enter days (1–999)"
+      }
+    },
+    "errors": {
+      "reasonMin": "Write a reason (at least 3 characters)",
+      "ACCOUNT_NOT_OPEN": "The account is finalised; reopen it to change it.",
+      "BILL_OUT_OF_DATE": "Charges changed after the bill was made: make the bill again.",
+      "BALANCE_DUE": "The patient still has money due on the bill.",
+      "CHARGE_NOT_OPEN": "This charge is already on a bill or cancelled. Reload.",
+      "CHARGE_NOT_REVERSIBLE": "This charge cannot be cancelled here (e.g. medicines: return them to the pharmacy).",
+      "CASH_LIMIT_269ST": "Cash of ₹2 lakh or more is not allowed (Income Tax 269ST). Use another mode.",
+      "EMPTY_BILL": "The stay has no charges to bill.",
+      "DISCHARGE_CHECKLIST_PENDING": "Some checklist items are still open (marked in red).",
+      "CREDIT_LIMIT": "The company bill is over its credit limit.",
+      "INPATIENT_BILL": "Inpatient bills are changed from the patient account.",
+      "REFUND_EXCEEDS_PAID": "More than is left of the deposits.",
+      "IP_ACCOUNT_NOT_FOUND": "Account not found.",
+      "ADMISSION_CANCELLED": "The admission was cancelled.",
+      "CODE_TAKEN": "This code is already used.",
+      "INVALID_DATES": "The end is before the start."
     }
   }
 }

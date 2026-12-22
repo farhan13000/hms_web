@@ -10,7 +10,7 @@ import { printPdf } from './utils';
  * Prints a PDF the API made (receipt on the paper set in billing.receiptPaperSize, bill on A4). The API owns the
  * layout so a reprint is always the same document.
  */
-function PrintPdfButton({
+export function PrintPdfButton({
   load,
   title,
   label,

@@ -202,10 +202,14 @@ export function Refunds({
                   {r.decidedById && ` · ${t('billing.refund.decidedBy', { name: name(r.decidedById) })}`}
                 </p>
                 <Link
-                  to={`/billing/bills/${r.invoiceId}`}
+                  to={
+                    r.invoiceId
+                      ? `/billing/bills/${r.invoiceId}`
+                      : `/billing/ip/accounts/${r.accountId ?? ''}`
+                  }
                   className="text-sm text-billing underline-offset-4 hover:underline"
                 >
-                  {t('billing.approvals.openBill')}
+                  {r.invoiceId ? t('billing.approvals.openBill') : t('billing.approvals.openAccount')}
                 </Link>
               </div>
               <RefundActions
