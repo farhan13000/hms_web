@@ -157,7 +157,9 @@
     "controlledRegisters": "Drug registers",
     "ipBilling": "IP billing",
     "companies": "Companies",
-    "ipBillingMasters": "Tariffs & packages"
+    "ipBillingMasters": "Tariffs & packages",
+    "insuranceClaims": "Insurance claims",
+    "insuranceAgeing": "Receivables ageing"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -2214,7 +2216,8 @@
       "timeline": "Beds so far",
       "now": "now",
       "openChart": "Open chart",
-      "openBilling": "Billing"
+      "openBilling": "Billing",
+      "openInsurance": "Insurance"
     },
     "moveReason": {
       "ADMIT": "Admitted",
@@ -3448,7 +3451,8 @@
       "PHARMACY": "Pharmacy returns done",
       "DAILY_CHARGES": "Room & nursing days charged",
       "BILL_MADE": "Final bill made and up to date",
-      "DISCOUNT_DECIDED": "No discount waiting for approval"
+      "DISCOUNT_DECIDED": "No discount waiting for approval",
+      "INSURANCE_APPROVAL": "Insurance approval received"
     },
     "summary": {
       "title": "Account summary",
@@ -3462,7 +3466,9 @@
       "depositsLeft": "Left:",
       "balance_due": "Balance due",
       "balance_refund": "To refund",
-      "balance_nil": "Balance"
+      "balance_nil": "Balance",
+      "insuranceShare": "Insurance pays",
+      "hospitalAbsorbs": "Hospital carries:"
     },
     "tabs": {
       "department": "By department",
@@ -3662,7 +3668,379 @@
       "IP_ACCOUNT_NOT_FOUND": "Account not found.",
       "ADMISSION_CANCELLED": "The admission was cancelled.",
       "CODE_TAKEN": "This code is already used.",
-      "INVALID_DATES": "The end is before the start."
+      "INVALID_DATES": "The end is before the start.",
+      "PREAUTH_NOT_APPROVED": "The insurer has not approved the stay yet (pre-authorisation).",
+      "SCHEME_PACKAGE_REQUIRED": "This scheme pays by package: set the package first.",
+      "CLAIM_SUBMITTED": "The claim is already with the payer: settle, reject or write it off before reopening.",
+      "PAYER_CONFLICT": "This stay is billed to insurance: remove the policy before adding a company.",
+      "PACKAGE_PAYER_MISMATCH": "This package is for another insurer or scheme."
+    },
+    "insurance": {
+      "open": "Insurance",
+      "enhancementDue": "The bill has reached 85 % of the insurer's approval: the insurance desk should ask for an enhancement.",
+      "badge": "Insured: {{name}}"
+    }
+  },
+  "insurance": {
+    "tabs": {
+      "label": "Insurance screens",
+      "board": "Pre-auth board",
+      "claims": "Claims",
+      "ageing": "Ageing",
+      "payers": "Payers"
+    },
+    "inactive": "Inactive",
+    "note": "Note (optional)",
+    "reason": "Reason",
+    "timeline": "History",
+    "payerType": {
+      "INSURER": "Insurer",
+      "TPA": "TPA",
+      "PMJAY": "PM-JAY",
+      "CGHS": "CGHS",
+      "ECHS": "ECHS",
+      "STATE_SCHEME": "State scheme"
+    },
+    "channel": {
+      "NHCX": "NHCX",
+      "TMS": "PM-JAY TMS",
+      "PORTAL": "Payer portal",
+      "EMAIL": "Email"
+    },
+    "bedCategory": {
+      "GENERAL": "General",
+      "SEMI_PRIVATE": "Semi-private",
+      "PRIVATE": "Private",
+      "DELUXE": "Deluxe",
+      "SUITE": "Suite",
+      "ICU": "ICU"
+    },
+    "preauthStatus": {
+      "DRAFT": "Draft",
+      "SENT": "Sent",
+      "QUERY": "Query",
+      "APPROVED": "Approved",
+      "ENHANCEMENT_SENT": "Enhancement sent",
+      "FINAL_SENT": "Final auth sent",
+      "FINAL_APPROVED": "Final approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "claimStatus": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Submitted",
+      "QUERY": "Query",
+      "SETTLED": "Settled",
+      "SHORT_PAID": "Short paid",
+      "REJECTED": "Rejected",
+      "APPEALED": "Appealed",
+      "WRITTEN_OFF": "Written off",
+      "RECOVERED": "Moved to patient",
+      "CANCELLED": "Cancelled"
+    },
+    "docKind": {
+      "ID_PROOF": "ID proof",
+      "POLICY_CARD": "Policy / e-card",
+      "PRESCRIPTION": "Doctor's advice",
+      "INVESTIGATIONS": "Investigation reports",
+      "DISCHARGE_SUMMARY": "Discharge summary",
+      "OT_NOTES": "OT notes",
+      "APPROVAL_LETTER": "Approval letter",
+      "OTHER": "Other",
+      "FINAL_BILL": "Final bill"
+    },
+    "board": {
+      "title": "Pre-auth board",
+      "description": "Every pre-authorisation waiting on the payer or the desk. Queries and final authorisation at discharge come first.",
+      "search": "Search patient, UHID, payer or reference",
+      "payer": "Payer",
+      "allPayers": "All payers",
+      "none": "No pre-authorisations waiting.",
+      "hours_one": "{{count}} h waiting",
+      "hours_other": "{{count}} h waiting"
+    },
+    "estimate": {
+      "open": "Estimate",
+      "title": "Insurance estimate",
+      "description": "For the admission desk: what the patient pays when the room is above the policy's cap.",
+      "work": "Work it out",
+      "category": "Room category",
+      "roomRate": "Room rent per day",
+      "days": "Days",
+      "associated": "Nursing, visits, procedures",
+      "associatedHint": "Cut in proportion when the room is above the cap",
+      "other": "Medicines, tests, the rest",
+      "otherHint": "Never cut",
+      "insurerPays": "Insurer pays",
+      "result": "Estimate",
+      "errors": {
+        "fill": "Enter the room rent, days (1 or more) and valid amounts."
+      }
+    },
+    "case": {
+      "openAccount": "Patient account"
+    },
+    "policy": {
+      "title": "Policy",
+      "add": "Add policy",
+      "change": "Change policy",
+      "remove": "Remove policy",
+      "removeTitle": "Remove the policy?",
+      "removeText": "The stay will be billed to the patient. You can add the policy again later.",
+      "removed": "Policy removed.",
+      "saved": "Policy saved.",
+      "none": "No insurance on this stay.",
+      "companyPays": "Billed to {{name}} (company). Remove the company first to add insurance.",
+      "payer": "Insurer / scheme",
+      "tpa": "TPA",
+      "noTpa": "No TPA",
+      "pickPayer": "Choose insurer or scheme",
+      "policyNo": "Policy / card no.",
+      "memberId": "Member ID",
+      "holder": "Policy holder",
+      "valid": "Valid",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "mode": "Type",
+      "cashless": "Cashless",
+      "reimbursement": "Reimbursement (patient pays, claims later)",
+      "cashlessLabel": "Cashless (the insurer pays the hospital)",
+      "sumInsured": "Sum insured",
+      "noLimit": "No limit given",
+      "blankNoLimit": "Leave empty when there is no limit",
+      "roomCap": "Room rent cap",
+      "roomCapPerDay": "Room rent cap per day",
+      "blankNoCap": "Leave empty when there is no cap",
+      "noCap": "No cap",
+      "perDay": "per day",
+      "proportionate": "proportionate deduction",
+      "proportionateLabel": "Proportionate deduction when the room is above the cap",
+      "copay": "Co-pay",
+      "copayPct": "Co-pay %",
+      "exclusions": "Exclusions",
+      "exclusionsCount_one": "{{count}} item not paid",
+      "exclusionsCount_other": "{{count}} items not paid",
+      "notes": "Eligibility notes",
+      "notesHint": "Waiting periods, sub-limits, what the insurer said",
+      "errors": {
+        "payer": "Choose the insurer or scheme.",
+        "policyNo": "Enter the policy or card number."
+      }
+    },
+    "split": {
+      "title": "Who pays what",
+      "billable": "Bill so far",
+      "excluded": "Not covered by the policy",
+      "roomDifference": "Room above the cap",
+      "proportionate": "Proportionate deduction (insurer pays {{pct}} %)",
+      "copay": "Co-pay",
+      "overLimit": "Above the approval / sum insured",
+      "package": "Scheme package",
+      "insurer": "{{name}} pays",
+      "hospital": "Hospital carries (above the package)",
+      "patient": "Patient pays",
+      "enhancementDue": "The bill has reached 85 % of the approved amount: send an enhancement request.",
+      "reimbursement": "Reimbursement policy: the patient pays the hospital and claims from the insurer.",
+      "approved": "Approved so far: {{amount}}.",
+      "notApproved": "No approval yet: the insurer's share is an estimate."
+    },
+    "preauth": {
+      "title": "Pre-authorisation",
+      "start": "Start pre-auth",
+      "started": "Pre-auth started.",
+      "none": "No pre-authorisation yet.",
+      "estimate": "Estimate",
+      "approved": "Approved",
+      "approvedTotal": "Total approved so far",
+      "amountAsked": "Amount asked for (optional)",
+      "diagnosis": "Diagnosis / procedure",
+      "icd10": "ICD-10 code",
+      "procedure": "Procedure",
+      "payerRef": "Payer reference",
+      "payerRefHint": "TPA / TMS / NHCX number, as the payer gave it",
+      "missing": "Missing:",
+      "moved": "Done: {{status}}.",
+      "older_one": "{{count}} earlier request",
+      "older_other": "{{count}} earlier requests",
+      "action": {
+        "submit": "Send to payer",
+        "query": "Record query",
+        "reply": "Reply to query",
+        "approve": "Record approval",
+        "enhance": "Ask for enhancement",
+        "final": "Ask for final auth",
+        "reject": "Record rejection",
+        "cancel": "Cancel pre-auth"
+      },
+      "actionHint": {
+        "submit": "Send the request on the payer's portal, then note their reference here.",
+        "query": "The payer asked a question: write what they asked.",
+        "reply": "You answered the payer's question.",
+        "approve": "Enter the total the payer has approved so far.",
+        "enhance": "The bill is going above the approval: ask the payer for more.",
+        "final": "At discharge: ask the payer for the final authorisation.",
+        "reject": "The payer rejected the request: write their reason.",
+        "cancel": "Stop this request: write why."
+      },
+      "errors": {
+        "icd10": "An ICD-10 code like K35.8."
+      }
+    },
+    "doc": {
+      "title": "Documents",
+      "checklist": "Documents the payer asks for",
+      "none": "No documents uploaded yet.",
+      "kind": "Document",
+      "file": "File (PDF, JPEG or PNG, up to 5 MB)",
+      "upload": "Upload",
+      "uploaded": "{{kind}} uploaded.",
+      "badType": "Upload a PDF, JPEG or PNG file.",
+      "tooBig": "The file is larger than 5 MB."
+    },
+    "claim": {
+      "title": "Claims",
+      "noneYet": "The claim is made when the final bill is finalised.",
+      "expected": "Expected",
+      "absorbed": "Hospital carries",
+      "settled": "Settled",
+      "tds": "TDS",
+      "writtenOff": "Written off",
+      "recovered": "Moved to patient",
+      "outstanding": "Outstanding",
+      "money": "Claim amounts",
+      "history": "History",
+      "openCase": "Insurance case",
+      "payerRef": "Payer's claim reference",
+      "moved": "Done: {{status}}.",
+      "writeOff": "Write off",
+      "writeOffText": "Write off {{amount}} the payer did not pay. The claim closes.",
+      "writtenOffDone": "Written off.",
+      "recover": "Move to patient",
+      "recoverText": "The patient will owe {{amount}} on their bill.",
+      "recoveredDone": "Moved to the patient's bill.",
+      "action": {
+        "submit": "Submit claim",
+        "query": "Record query",
+        "reply": "Reply to query",
+        "reject": "Record denial",
+        "appeal": "Appeal"
+      },
+      "actionHint": {
+        "submit": "Every document in the pack must be uploaded. Note the payer's claim number.",
+        "query": "The payer asked a question: write what they asked.",
+        "reply": "You answered the payer's question.",
+        "reject": "The payer denied the claim: write their reason.",
+        "appeal": "Ask the payer to review the short payment or denial."
+      }
+    },
+    "claims": {
+      "title": "Claims",
+      "description": "Claims to send and money still owed by payers.",
+      "search": "Search claim no., patient, bill or reference",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "openOnly": "Still owed only",
+      "none": "No claims.",
+      "late": "Late",
+      "sendBy": "Send by {{date}}",
+      "sentOn": "Sent {{date}}"
+    },
+    "pack": {
+      "title": "Claim pack",
+      "finalBill": "Final bill (PDF)",
+      "missing": "not uploaded",
+      "uploadFirst": "Upload the missing documents in the",
+      "complete": "The pack is complete."
+    },
+    "settle": {
+      "open": "Record settlement",
+      "title": "Settlements",
+      "none": "No money received yet.",
+      "description": "Still owed: {{amount}}.",
+      "save": "Save settlement",
+      "saved": "Settlement saved.",
+      "utr": "UTR / bank reference",
+      "paidOn": "Paid on",
+      "gross": "Gross settled",
+      "tds": "TDS",
+      "net": "Net",
+      "netIs": "Net to the bank:",
+      "deductions": "Deductions by the payer",
+      "deductionReason": "Reason",
+      "deductionAmount": "Amount",
+      "addDeduction": "Add deduction",
+      "removeDeduction": "Remove deduction",
+      "final": "Final payment: the payer will pay nothing more",
+      "errors": {
+        "utr": "Enter the UTR (at least 4 characters).",
+        "date": "Enter the date.",
+        "reason": "Write the reason.",
+        "tds": "TDS cannot be more than the gross."
+      }
+    },
+    "ageing": {
+      "title": "Receivables ageing",
+      "description": "What payers owe, by age.",
+      "asOf": "As on {{date}}",
+      "none": "Nothing owed by payers.",
+      "payer": "Payer",
+      "days": "{{range}} days",
+      "total": "Total",
+      "kind": {
+        "CLAIM_one": "{{count}} claim",
+        "CLAIM_other": "{{count}} claims",
+        "CORPORATE_one": "{{count}} company bill",
+        "CORPORATE_other": "{{count}} company bills"
+      }
+    },
+    "payers": {
+      "title": "Insurers, TPAs and schemes",
+      "description": "Who pays for insured patients, how claims go to them and what documents they ask for.",
+      "add": "Add payer",
+      "edit": "Change {{name}}",
+      "editTitle": "Change payer",
+      "saved": "Payer saved.",
+      "none": "No payers yet.",
+      "code": "Code",
+      "name": "Name",
+      "type": "Type",
+      "channel": "Claims go by",
+      "claimDays": "Days to send the claim",
+      "claimDaysShort_one": "claim within {{count}} day",
+      "claimDaysShort_other": "claim within {{count}} days",
+      "tds": "Usual TDS %",
+      "tdsShort": "TDS {{pct}} %",
+      "preauthDocs": "Documents for pre-auth",
+      "claimDocs": "Documents for the claim",
+      "docsHint": "Separate with commas, e.g. ID proof, policy card",
+      "active": "In use",
+      "errors": {
+        "code": "Letters, digits, _ and - (up to 30).",
+        "name": "Enter the name.",
+        "days": "Enter days from 1 to 365."
+      }
+    },
+    "errors": {
+      "percent": "A percentage from 0 to 100.",
+      "CODE_TAKEN": "This code is already used.",
+      "PAYER_NOT_FOUND": "Choose an active insurer or scheme.",
+      "TPA_NOT_FOUND": "Choose an active TPA.",
+      "PAYER_CONFLICT": "This stay is billed to a company: remove the company first.",
+      "ACCOUNT_NOT_OPEN": "The account is finalised: reopen it to change insurance.",
+      "NO_POLICY": "Record the policy first.",
+      "PREAUTH_EXISTS": "This stay already has a pre-auth: ask for an enhancement instead.",
+      "PREAUTH_LIVE": "Cancel the pre-auth before removing the policy.",
+      "PREAUTH_DOCS_MISSING": "Upload these documents first:",
+      "PREAUTH_STEP_NOT_ALLOWED": "This step is not possible now. Reload.",
+      "CLAIM_DOCS_MISSING": "Upload these documents first:",
+      "CLAIM_STEP_NOT_ALLOWED": "This step is not possible now. Reload.",
+      "SETTLEMENT_MISMATCH": "The amounts do not add up: the deductions are more than what is left unpaid.",
+      "SETTLEMENT_EXCEEDS_CLAIM": "More than is still owed on the claim.",
+      "DUPLICATE_UTR": "This UTR is already recorded on this claim.",
+      "SCHEME_NO_PATIENT_CHARGE": "Scheme patients are never charged: write the shortfall off.",
+      "INVOICE_NOT_FINAL": "The bill of this claim is not final.",
+      "FILE_TYPE_NOT_ALLOWED": "Upload a PDF, JPEG or PNG file.",
+      "FILE_EMPTY": "The file is empty."
     }
   }
 }
