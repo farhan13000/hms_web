@@ -15,6 +15,8 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
   customer: null,
   patient: { id: PATIENT_ID, uhid: 'UHID/2026-27/000123-6', fullName: 'Ramesh Kumar' },
   visitId: null,
+  admissionId: null,
+  corporate: null,
   payerType: null,
   totals: {
     gross: 50_000,
@@ -54,6 +56,8 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
       gstRateBp: 0,
       gst: 0,
       amount: 50_000,
+      packageIncluded: false,
+      listAmount: null,
     },
   ],
   payments: [],
@@ -65,8 +69,10 @@ let receipt = 0;
 export const makePayment = (o: Partial<BillingPayment> = {}): BillingPayment => ({
   id: `0190a0b0-0000-7000-8000-0000000001${String(++receipt).padStart(2, '0')}`,
   receiptNo: `RC/26-27/${String(receipt).padStart(7, '0')}`,
+  kind: 'PAYMENT',
   invoiceId: INVOICE_ID,
   invoiceNo: 'OP/26-27/0000001',
+  accountId: null,
   patientId: PATIENT_ID,
   mode: 'CASH',
   amount: 50_000,
