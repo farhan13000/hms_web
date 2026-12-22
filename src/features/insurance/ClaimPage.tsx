@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { Banknote, FolderOpen, Plus, Send, Trash2, Undo2, XCircle } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -447,6 +447,12 @@ export function SettlementDialog({ claim, onClose }: { claim: InsuranceClaim; on
     },
   });
   const { errors } = form.formState;
+  // the payer list may arrive after the form opens: fill its usual TDS then, unless the desk already typed one
+  useEffect(() => {
+    if (tdsBp > 0 && !form.getFieldState('tds').isDirty) {
+      form.setValue('tds', paiseToInput(tdsOn(parseRupees(form.getValues('gross')) ?? 0, tdsBp)));
+    }
+  }, [tdsBp, form]);
   const deductions = useFieldArray({ control: form.control, name: 'deductions' });
   const watched = useWatch({ control: form.control, name: ['gross', 'tds'] });
   const net = netOf({ gross: watched[0], tds: watched[1] });
