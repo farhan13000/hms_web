@@ -28,6 +28,7 @@ export const makeInvoice = (o: Partial<BillingInvoice> = {}): BillingInvoice => 
     paid: 0,
     refunded: 0,
     credited: 0,
+    payerShare: 0,
     due: 50_000,
   },
   finalizedAt: '2026-12-13T05:00:00.000Z',
