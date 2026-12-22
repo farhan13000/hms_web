@@ -21,6 +21,7 @@ import {
   ChartColumn,
   ClipboardCheck,
   FileHeart,
+  FileStack,
   Fingerprint,
   GitMerge,
   FlaskConical,
@@ -169,7 +170,9 @@ export const MENU: MenuGroup[] = [
       item('ipBilling', '/billing/ip', BedSingle, 'billing', 'billing.ip.view', false),
       item('companies', '/billing/companies', Building2, 'billing', 'billing.ip.view', false),
       item('ipBillingMasters', '/billing/ip/masters', Tags, 'billing', 'billing.ip.view', false),
-      item('insurance', '/insurance', ShieldCheck, 'billing', 'insurance.view'),
+      item('insurance', '/billing/insurance', ShieldCheck, 'billing', 'insurance.view', false),
+      item('insuranceClaims', '/billing/insurance/claims', FileStack, 'billing', 'insurance.view', false),
+      item('insuranceAgeing', '/billing/insurance/ageing', CalendarClock, 'billing', 'insurance.view', false),
     ],
   },
   {

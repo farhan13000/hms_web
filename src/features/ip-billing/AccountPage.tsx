@@ -6,6 +6,7 @@ import {
   PiggyBank,
   Printer,
   ReceiptIndianRupee,
+  ShieldCheck,
   Undo2,
   Wallet,
   X,
@@ -128,6 +129,14 @@ function Account({ account }: { account: BillingIpAccount }) {
                 </Button>
               </>
             )}
+            {has('insurance.view') && (
+              <Button asChild variant="outline" className="min-h-11">
+                <Link to={`/billing/insurance/cases/${account.id}`}>
+                  <ShieldCheck aria-hidden />
+                  {t('ipBilling.insurance.open')}
+                </Link>
+              </Button>
+            )}
             <PrintPdfButton
               load={() => getBillingIpInterimBillPdf(account.id)}
               title={account.admission.ipNo}
@@ -137,8 +146,19 @@ function Account({ account }: { account: BillingIpAccount }) {
         }
       />
 
-      {(account.corporate || account.package) && (
+      {account.insurance?.enhancementDue && (
+        <p role="alert" className="rounded-md border border-amber-400 bg-amber-50 p-2 text-sm text-amber-900">
+          {t('ipBilling.insurance.enhancementDue')}
+        </p>
+      )}
+
+      {(account.corporate || account.package || account.insurance) && (
         <p className="flex flex-wrap gap-2 text-sm">
+          {account.insurance && (
+            <StatusBadge tone="info">
+              {t('ipBilling.insurance.badge', { name: account.insurance.payer.name })}
+            </StatusBadge>
+          )}
           {account.corporate && (
             <StatusBadge tone="info">
               {t('ipBilling.payer.badge', { name: account.corporate.name })}
@@ -237,6 +257,14 @@ function Summary({ account }: { account: BillingIpAccount }) {
       <Figure label={t('ipBilling.summary.gst')} paise={s.gst} />
       <Figure label={t('ipBilling.summary.billable')} paise={s.billable} strong />
       {s.companyShare > 0 && <Figure label={t('ipBilling.summary.companyShare')} paise={s.companyShare} />}
+      {s.insuranceShare > 0 && (
+        <Figure
+          label={t('ipBilling.summary.insuranceShare')}
+          paise={s.insuranceShare}
+          hint={s.hospitalAbsorbs > 0 ? t('ipBilling.summary.hospitalAbsorbs') : undefined}
+          hintPaise={s.hospitalAbsorbs > 0 ? s.hospitalAbsorbs : undefined}
+        />
+      )}
       <Figure label={t('ipBilling.summary.patientShare')} paise={s.patientShare} />
       <Figure
         label={t('ipBilling.summary.deposits')}

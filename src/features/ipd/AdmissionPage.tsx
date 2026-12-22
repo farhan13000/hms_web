@@ -6,6 +6,7 @@ import {
   HeartPulse,
   LogOut,
   ReceiptIndianRupee,
+  ShieldCheck,
   Stethoscope,
   UserRound,
 } from 'lucide-react';
@@ -141,6 +142,14 @@ function AdmissionView({ a }: { a: IpdAdmissionDetail }) {
                   <Link to={`/billing/ip/${a.id}`}>
                     <ReceiptIndianRupee aria-hidden />
                     {t('ipd.adm.openBilling')}
+                  </Link>
+                </Button>
+              )}
+              {can('insurance.view') && (
+                <Button asChild variant="outline" className="min-h-11">
+                  <Link to={`/billing/insurance/admissions/${a.id}`}>
+                    <ShieldCheck aria-hidden />
+                    {t('ipd.adm.openInsurance')}
                   </Link>
                 </Button>
               )}

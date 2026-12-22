@@ -18,6 +18,12 @@ import { AccountPage } from '@/features/ip-billing/AccountPage';
 import { AccountsPage } from '@/features/ip-billing/AccountsPage';
 import { CompaniesPage } from '@/features/ip-billing/CompaniesPage';
 import { MastersPage as IpBillingMastersPage } from '@/features/ip-billing/MastersPage';
+import { AgeingPage } from '@/features/insurance/AgeingPage';
+import { BoardPage as InsuranceBoardPage } from '@/features/insurance/BoardPage';
+import { CasePage as InsuranceCasePage } from '@/features/insurance/CasePage';
+import { ClaimPage } from '@/features/insurance/ClaimPage';
+import { ClaimsPage } from '@/features/insurance/ClaimsPage';
+import { PayersPage } from '@/features/insurance/PayersPage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
@@ -127,6 +133,19 @@ export const routes: RouteObject[] = [
               }),
               guarded('billing.ip.view', { path: '/billing/ip/:admissionId', element: <AccountPage /> }),
               guarded('billing.ip.view', { path: '/billing/companies', element: <CompaniesPage /> }),
+              guarded('insurance.view', { path: '/billing/insurance', element: <InsuranceBoardPage /> }),
+              guarded('insurance.view', { path: '/billing/insurance/claims', element: <ClaimsPage /> }),
+              guarded('insurance.view', { path: '/billing/insurance/claims/:id', element: <ClaimPage /> }),
+              guarded('insurance.view', { path: '/billing/insurance/ageing', element: <AgeingPage /> }),
+              guarded('insurance.view', { path: '/billing/insurance/payers', element: <PayersPage /> }),
+              guarded('insurance.view', {
+                path: '/billing/insurance/cases/:accountId',
+                element: <InsuranceCasePage />,
+              }),
+              guarded('insurance.view', {
+                path: '/billing/insurance/admissions/:admissionId',
+                element: <InsuranceCasePage />,
+              }),
               guarded('pharmacy.sell', { path: '/pharmacy', element: <PharmacyCounterPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/sales', element: <SalesListPage /> }),
               guarded('pharmacy.view', { path: '/pharmacy/sales/:id', element: <SaleDetailPage /> }),
