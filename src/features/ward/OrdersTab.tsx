@@ -23,6 +23,7 @@ import { FormField } from '@/features/admin/masters/fields';
 import { DrugSearch } from '@/features/emr/DrugSearch';
 import { Chips } from '@/features/emr/RxGrid';
 import { ROUTES, TIMINGS } from '@/features/emr/consult';
+import { LabCatalogPicker } from '@/features/lab/DoctorLab';
 import { NativeSelect } from '@/features/patients/fields';
 import { applyApiError } from '@/lib/form-errors';
 import { formatDateTime } from '@/lib/format';
@@ -216,6 +217,11 @@ function OrderForm({ admissionId, onPlaced }: { admissionId: string; onPlaced: (
   const category = useWatch({ control: form.control, name: 'category' });
   const drugName = useWatch({ control: form.control, name: 'drugName' });
   const vitals = useWatch({ control: form.control, name: 'vitals' });
+  const code = useWatch({ control: form.control, name: 'code' });
+  const labCodes = (code ?? '')
+    .split(/[,\s]+/)
+    .map((c) => c.trim().toUpperCase())
+    .filter(Boolean);
   const errors = form.formState.errors;
   const reg = form.register;
   const err = (k: keyof OrderValues) => errors[k] as FieldError | undefined;
@@ -365,10 +371,30 @@ function OrderForm({ admissionId, onPlaced }: { admissionId: string; onPlaced: (
                 </div>
               )}
             </div>
+          ) : category === 'LAB' ? (
+            <FormField id={`${id}-code`} label={t('ward.orders.code')} hint={t('lab.doctor.codesHint')}>
+              <Input id={`${id}-code`} className="h-11 font-mono" {...reg('code')} />
+            </FormField>
           ) : (
             <FormField id={`${id}-code`} label={t('ward.orders.code')}>
               <Input id={`${id}-code`} className="h-11 font-mono" {...reg('code')} />
             </FormField>
+          )}
+          {category === 'LAB' && (
+            <div className="sm:col-span-2">
+              <FormField id={`${id}-labpick`} label={t('lab.doctor.addTest')}>
+                <LabCatalogPicker
+                  id={`${id}-labpick`}
+                  picked={labCodes}
+                  onPick={(c) => {
+                    // the API reads a LAB order's code as a list of lab test / panel codes
+                    form.setValue('code', [...labCodes, c.code].join(', '), { shouldDirty: true });
+                    const title = form.getValues('title').trim();
+                    form.setValue('title', title ? `${title}, ${c.name}` : c.name, { shouldValidate: true });
+                  }}
+                />
+              </FormField>
+            </div>
           )}
         </div>
       )}

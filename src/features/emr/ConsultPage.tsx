@@ -44,6 +44,7 @@ import {
   type PaperSize,
   type RxLine,
 } from './consult';
+import { LabTestsSection } from '@/features/lab/DoctorLab';
 import { NoteSection } from './NoteSection';
 import { PastVisits } from './PastVisits';
 import { RxGrid } from './RxGrid';
@@ -93,6 +94,7 @@ function Consult({ summary, reload }: { summary: EmrVisitSummary; reload: () => 
   const canSignPerm = usePermission('emr.sign');
   const canConsult = usePermission('opd.consult');
   const canCall = usePermission('opd.queue.call');
+  const canOrderLab = usePermission('lab.order');
   const noteReadOnly = noShow || noteSigned || !canWrite;
   const rxReadOnly = noShow || rxSigned || !canPrescribe;
   const canSign = summary.canSign && canSignPerm && !noShow;
@@ -516,6 +518,7 @@ function Consult({ summary, reload }: { summary: EmrVisitSummary; reload: () => 
           {rxSigned && prescription?.rxNo && (
             <p className="text-sm text-muted-foreground">{t('emr.rxNo', { no: prescription.rxNo })}</p>
           )}
+          <LabTestsSection patientId={visit.patient.id} visitId={visitId} canOrder={canOrderLab && !noShow} />
         </div>
       </div>
 

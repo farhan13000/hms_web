@@ -13,6 +13,7 @@ import { usePermissions } from '@/auth/usePermission';
 import { ADMISSION_TONE, elapsed, minutesSince } from '@/features/ipd/utils';
 import { cn } from '@/lib/utils';
 import { WardPharmacyTab } from '@/features/ip-pharmacy/WardPharmacyTab';
+import { LabTab } from '@/features/lab/DoctorLab';
 import { AssessmentTab } from './AssessmentTab';
 import { DischargeSummaryTab } from './DischargeSummaryTab';
 import { IoTab } from './IoTab';
@@ -24,7 +25,7 @@ import { VitalsTab } from './VitalsTab';
 import { NEWS2_TONE } from './utils';
 
 export type ChartTab =
-  'mar' | 'vitals' | 'io' | 'nursing' | 'assessment' | 'orders' | 'notes' | 'summary' | 'pharmacy';
+  'mar' | 'vitals' | 'io' | 'nursing' | 'assessment' | 'orders' | 'lab' | 'notes' | 'summary' | 'pharmacy';
 /** A tab shows with any one of its permissions. */
 const TABS: { key: ChartTab; permission: string | string[] }[] = [
   { key: 'mar', permission: 'nursing.view' },
@@ -33,6 +34,8 @@ const TABS: { key: ChartTab; permission: string | string[] }[] = [
   { key: 'nursing', permission: 'nursing.view' },
   { key: 'assessment', permission: 'nursing.view' },
   { key: 'orders', permission: 'emr.view' },
+  // W15: the stay's lab orders, results and reports
+  { key: 'lab', permission: 'lab.view' },
   { key: 'notes', permission: 'emr.view' },
   { key: 'summary', permission: 'emr.view' },
   // W12: pharmacist queries (doctor) and issued medicines / returns (nurse)
@@ -142,6 +145,7 @@ function Chart({ a }: { a: IpdAdmissionDetail }) {
       {tab === 'nursing' && <NursingTab admissionId={a.id} live={live} />}
       {tab === 'assessment' && <AssessmentTab admissionId={a.id} live={live} />}
       {tab === 'orders' && <OrdersTab admissionId={a.id} live={live} />}
+      {tab === 'lab' && <LabTab admissionId={a.id} />}
       {tab === 'notes' && <IpNotesTab admissionId={a.id} live={live} />}
       {tab === 'summary' && <DischargeSummaryTab a={a} />}
       {tab === 'pharmacy' && <WardPharmacyTab admissionId={a.id} live={live} />}
