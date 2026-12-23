@@ -24,6 +24,14 @@ import { CasePage as InsuranceCasePage } from '@/features/insurance/CasePage';
 import { ClaimPage } from '@/features/insurance/ClaimPage';
 import { ClaimsPage } from '@/features/insurance/ClaimsPage';
 import { PayersPage } from '@/features/insurance/PayersPage';
+import { AuthorisePage as LabAuthorisePage } from '@/features/lab/AuthorisePage';
+import { BenchPage as LabBenchPage } from '@/features/lab/BenchPage';
+import { CollectionPage as LabCollectionPage } from '@/features/lab/CollectionPage';
+import { HomePage as LabHomePage } from '@/features/lab/HomePage';
+import { MastersPage as LabMastersPage } from '@/features/lab/MastersPage';
+import { OrderPage as LabOrderPage } from '@/features/lab/OrderPage';
+import { QcPage as LabQcPage } from '@/features/lab/QcPage';
+import { ReceivePage as LabReceivePage } from '@/features/lab/ReceivePage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
@@ -161,6 +169,14 @@ export const routes: RouteObject[] = [
               guarded('pharmacy.ip.view', { path: '/pharmacy/ward-stock', element: <WardStockPage /> }),
               guarded('pharmacy.ip.view', { path: '/pharmacy/stores', element: <PharmacyStoresPage /> }),
               guarded('pharmacy.register.view', { path: '/pharmacy/registers', element: <RegistersPage /> }),
+              guarded('lab.view', { path: '/lab', element: <LabHomePage /> }),
+              guarded('lab.sample.collect', { path: '/lab/collection', element: <LabCollectionPage /> }),
+              guarded('lab.sample.receive', { path: '/lab/receive', element: <LabReceivePage /> }),
+              guarded('lab.view', { path: '/lab/bench', element: <LabBenchPage /> }),
+              guarded('lab.result.authorise', { path: '/lab/authorise', element: <LabAuthorisePage /> }),
+              guarded('lab.view', { path: '/lab/orders/:id', element: <LabOrderPage /> }),
+              guarded('lab.view', { path: '/lab/qc', element: <LabQcPage /> }),
+              guarded('lab.master.manage', { path: '/lab/masters', element: <LabMastersPage /> }),
               guarded('stock.view', { path: '/stock', element: <StockPage /> }),
               guarded('stock.view', { path: '/stock/items', element: <ItemsPage /> }),
               guarded('stock.view', { path: '/stock/grns', element: <GrnListPage /> }),

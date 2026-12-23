@@ -122,7 +122,7 @@ export const MENU: MenuGroup[] = [
     key: 'diagnostics',
     labelKey: 'menu.groups.diagnostics',
     items: [
-      item('lab', '/lab', FlaskConical, 'clinical', 'lab.view'),
+      item('lab', '/lab', FlaskConical, 'clinical', 'lab.view', false),
       item('radiology', '/radiology', ScanLine, 'clinical', 'radiology.view'),
     ],
   },
