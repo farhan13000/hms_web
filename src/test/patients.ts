@@ -40,6 +40,7 @@ export const makePatient = (o: Partial<Patient> = {}): Patient => ({
   emergencyContactMobile: null,
   abhaNumber: null,
   isMlc: false,
+  isUnknown: false,
   photoFileKey: null,
   profileComplete: false,
   registrationSource: 'COUNTER',
