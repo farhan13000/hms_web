@@ -115,7 +115,7 @@ export const MENU: MenuGroup[] = [
         false,
       ),
       item('ot', '/ot', Scissors, 'clinical', 'ot.view', false),
-      item('icu', '/icu', Activity, 'clinical', 'icu.view'),
+      item('icu', '/icu', Activity, 'clinical', 'icu.view', false),
     ],
   },
   {

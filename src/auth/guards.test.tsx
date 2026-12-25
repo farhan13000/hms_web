@@ -44,10 +44,10 @@ describe('app load and route guards', () => {
   });
 
   it('a module that is not built yet shows "Coming soon" with its name', async () => {
-    signInAs({ permissions: ['icu.view'] });
+    signInAs({ permissions: ['radiology.view'] });
     mockApi(health);
-    renderRoute('/icu');
-    expect(await screen.findByRole('heading', { name: 'ICU' })).toBeInTheDocument();
+    renderRoute('/radiology');
+    expect(await screen.findByRole('heading', { name: 'Radiology' })).toBeInTheDocument();
     expect(screen.getByText('Coming soon')).toBeInTheDocument();
   });
 

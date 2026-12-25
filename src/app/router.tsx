@@ -39,6 +39,10 @@ import { CodePage, CodesListPage } from '@/features/er/CodePages';
 import { MlcListPage, MlcPage } from '@/features/er/MlcPages';
 import { RegisterPage as ErRegisterPage } from '@/features/er/RegisterPage';
 import { VisitPage as ErVisitPage } from '@/features/er/VisitPage';
+import { AlarmsPage as IcuAlarmsPage } from '@/features/icu/Alarms';
+import { BoardPage as IcuBoardPage } from '@/features/icu/BoardPage';
+import { ReportPage as IcuReportPage } from '@/features/icu/ReportPage';
+import { StayPage as IcuStayPage } from '@/features/icu/StayPage';
 import { CasePage as OtCasePage } from '@/features/ot/CasePage';
 import { MastersPage as OtMastersPage } from '@/features/ot/MastersPage';
 import { NewCasePage as OtNewCasePage } from '@/features/ot/NewCasePage';
@@ -193,6 +197,10 @@ export const routes: RouteObject[] = [
               guarded('ot.view', { path: '/ot/cases/:id', element: <OtCasePage /> }),
               guarded('ot.view', { path: '/ot/pacu', element: <OtPacuPage /> }),
               guarded('ot.master.manage', { path: '/ot/masters', element: <OtMastersPage /> }),
+              guarded('icu.view', { path: '/icu', element: <IcuBoardPage /> }),
+              guarded('icu.view', { path: '/icu/alarms', element: <IcuAlarmsPage /> }),
+              guarded('icu.view', { path: '/icu/stays/:id', element: <IcuStayPage /> }),
+              guarded('icu.view', { path: '/icu/reports/bundles', element: <IcuReportPage /> }),
               guarded('lab.view', { path: '/lab', element: <LabHomePage /> }),
               guarded('lab.sample.collect', { path: '/lab/collection', element: <LabCollectionPage /> }),
               guarded('lab.sample.receive', { path: '/lab/receive', element: <LabReceivePage /> }),
