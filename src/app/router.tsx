@@ -76,11 +76,13 @@ import { SaleDetailPage } from '@/features/pharmacy/SaleDetailPage';
 import { SalesListPage } from '@/features/pharmacy/SalesListPage';
 import { PharmacyCounterPage } from '@/features/pharmacy/CounterPage';
 import { GrnPage as MatGrnPage } from '@/features/materials/GrnPage';
+import { ConsumePage, IndentNewPage, IndentPage as MatIndentPage, IndentsPage as MatIndentsPage } from '@/features/materials/IndentsPage';
 import { InboxPage as MatInboxPage } from '@/features/materials/InboxPage';
 import { InvoiceNewPage, InvoicePage, InvoicesPage } from '@/features/materials/InvoicesPage';
 import { ItemsPage as MatItemsPage } from '@/features/materials/ItemsPage';
 import { PoPage } from '@/features/materials/PoPage';
 import { PoNewPage, PosPage } from '@/features/materials/PosPage';
+import { ReorderPage } from '@/features/materials/ReorderPage';
 import { RequisitionPage } from '@/features/materials/RequisitionPage';
 import { RequisitionsPage } from '@/features/materials/RequisitionsPage';
 import { RfqPage } from '@/features/materials/RfqPage';
@@ -239,6 +241,11 @@ export const routes: RouteObject[] = [
               guarded('procurement.invoice.manage', { path: '/procurement/pos/:id/invoice', element: <InvoiceNewPage /> }),
               guarded('procurement.view', { path: '/procurement/invoices', element: <InvoicesPage /> }),
               guarded('procurement.view', { path: '/procurement/invoices/:id', element: <InvoicePage /> }),
+              guarded('procurement.view', { path: '/procurement/indents', element: <MatIndentsPage /> }),
+              guarded('procurement.indent.create', { path: '/procurement/indents/new', element: <IndentNewPage /> }),
+              guarded('procurement.view', { path: '/procurement/indents/:id', element: <MatIndentPage /> }),
+              guarded('procurement.consume', { path: '/procurement/consume', element: <ConsumePage /> }),
+              guarded('procurement.reports', { path: '/procurement/reorder', element: <ReorderPage /> }),
               guarded('procurement.view', { path: '/procurement/vendors', element: <VendorsPage /> }),
               guarded('procurement.view', { path: '/procurement/items', element: <MatItemsPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),

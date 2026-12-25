@@ -6150,7 +6150,9 @@
       "acceptedOver": "Accepted cannot be more than received",
       "rejectReason": "Choose why some were rejected",
       "serials": "Enter one serial number for each accepted piece",
-      "utr": "Enter the bank UTR (at least 6 characters)"
+      "utr": "Enter the bank UTR (at least 6 characters)",
+      "store": "Choose a store",
+      "code": "2 to 20 letters, digits or dashes"
     },
     "items": {
       "title": "Items",
@@ -6443,6 +6445,62 @@
       "INVOICE_NOT_APPROVED": "Approve the bill before paying.",
       "QTY_BELOW_RECEIVED": "Quantity cannot go below what is received.",
       "LINE_HAS_RECEIPTS": "A line with receipts cannot be removed."
+    },
+    "indent": {
+      "title": "Sub-store indents",
+      "text": "Departments ask the main store for items; the store approves, issues, and the department receives.",
+      "new": "Raise indent",
+      "newText": "Choose your department store and the items needed.",
+      "empty": "No indents.",
+      "no": "Indent no.",
+      "store": "Department store",
+      "allStores": "All stores",
+      "lines": "Lines",
+      "note": "Note",
+      "submit": "Send indent",
+      "titleOne": "Indent {{no}}",
+      "asked": "Asked",
+      "approvedQty": "Approved",
+      "issued": "Issued",
+      "backorder": "Back-order",
+      "issue": "Issue from main store",
+      "issuedToast": "Items issued (earliest expiry first)",
+      "issues": "Issues",
+      "receive": "Receive",
+      "gotOnly": "only {{qty}} received",
+      "rejectTitle": "Reject indent {{no}}",
+      "rejected": "Indent rejected",
+      "approved": "Indent approved",
+      "approveTitle": "Approve indent {{no}}",
+      "askedN": "asked {{qty}}",
+      "approvedOf": "Approved quantity of {{name}}",
+      "receiveTitle": "Receive {{no}}",
+      "sentN": "sent {{qty}}",
+      "receivedToast": "Receipt recorded"
+    },
+    "store": {
+      "add": "Add department store",
+      "added": "Department store added",
+      "department": "Department"
+    },
+    "consume": {
+      "title": "Record consumption",
+      "text": "What a department store used up. Earliest expiry batches are taken first.",
+      "submit": "Save consumption",
+      "saved": "Consumption saved"
+    },
+    "reorder": {
+      "title": "Reorder",
+      "text": "Items at or below their reorder level, after stock on order and on open requisitions.",
+      "run": "Make requisition",
+      "made": "Requisition made with {{lines}} lines ({{urgent}} urgent):",
+      "mainStore": "Main store",
+      "empty": "Nothing needs reordering.",
+      "onHand": "On hand",
+      "onOrder": "On order",
+      "onPr": "On requisition",
+      "suggest": "Suggested",
+      "belowSafety": "below safety stock"
     }
   }
 }

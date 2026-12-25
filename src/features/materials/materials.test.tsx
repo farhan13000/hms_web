@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { mockApi, problem } from '@/test/api-mock';
 import { signInAs } from '@/test/auth';
-import { INV_ID, makeInvoice, makePo, makePr, makeRfq, ME, OTHER, PO_ID, RFQ_ID, VENDOR } from '@/test/materials';
+import { INDENT_ID, INV_ID, makeIndent, makeInvoice, makePo, makePr, makeRfq, ME, OTHER, PO_ID, RFQ_ID, VENDOR } from '@/test/materials';
 import { renderRoute } from '@/test/render';
 import { canDecide, myApprovalLevel, splitSerials } from './utils';
 
@@ -152,5 +152,42 @@ describe('vendor bill', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Approve with reason' }));
     await waitFor(() => expect(calls.some((c) => c.url === `/materials/invoices/${INV_ID}/approve`)).toBe(true));
     expect(calls.find((c) => c.url === `/materials/invoices/${INV_ID}/approve`)!.data).toEqual({ overrideReason: 'Freight agreed by phone' });
+  });
+});
+
+describe('sub-store indent', () => {
+  it('approves with a cut quantity', async () => {
+    signInAs({ id: ME, permissions: ['procurement.view', 'procurement.indent.approve'] });
+    const calls = mockApi({
+      [`GET /materials/indents/${INDENT_ID}`]: { status: 200, data: makeIndent() },
+      [`POST /materials/indents/${INDENT_ID}/approve`]: { status: 200, data: makeIndent({ status: 'APPROVED' }) },
+    });
+    renderRoute(`/procurement/indents/${INDENT_ID}`);
+    await userEvent.click(await screen.findByRole('button', { name: 'Approve' }));
+    const dialog = await screen.findByRole('dialog');
+    const qty = within(dialog).getByLabelText('Approved quantity of Surgical gloves 7.5');
+    await userEvent.clear(qty);
+    await userEvent.type(qty, '30');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Approve' }));
+    await waitFor(() => expect(calls.some((c) => c.url === `/materials/indents/${INDENT_ID}/approve`)).toBe(true));
+    expect(calls.find((c) => c.url === `/materials/indents/${INDENT_ID}/approve`)!.data).toEqual({ decision: 'APPROVE', lines: [{ lineId: 'il1', approvedQty: 30 }] });
+  });
+});
+
+describe('reorder', () => {
+  it('lists items below level and turns them into a requisition', async () => {
+    signInAs({ id: ME, permissions: ['procurement.view', 'procurement.reports', 'procurement.pr.create'] });
+    mockApi({
+      'GET /materials/stores': { status: 200, data: [] },
+      'GET /materials/reorder': {
+        status: 200,
+        data: [{ item: { id: 'i1', code: 'SUR-0001', name: 'Surgical gloves 7.5', unit: 'PAIR', category: 'SURGICAL', ved: 'V' }, onHand: 5, onOrder: 0, onOpenPr: 0, reorderLevel: 50, maxLevel: 200, safetyStock: 20, suggestQty: 195, urgent: true }],
+      },
+      'POST /materials/reorder/run': { status: 201, data: { pr: makePr({ id: 'auto', prNo: 'PR-AUTO-1', source: 'AUTO_REORDER' }), lines: 1, urgent: 1 } },
+    });
+    renderRoute('/procurement/reorder');
+    expect(await screen.findByText('below safety stock')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Make requisition' }));
+    expect(await screen.findByRole('link', { name: 'PR-AUTO-1' })).toBeInTheDocument();
   });
 });

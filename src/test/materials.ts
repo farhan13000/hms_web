@@ -1,4 +1,4 @@
-import type { PurchaseOrder, PurchaseRequisition, Rfq, VendorInvoice } from '@/api/generated/model';
+import type { MaterialsIndent, PurchaseOrder, PurchaseRequisition, Rfq, VendorInvoice } from '@/api/generated/model';
 
 export const ME = '0190a0b0-0000-7000-8000-000000000001';
 export const OTHER = '0190a0b0-0000-7000-8000-0000000000aa';
@@ -122,5 +122,25 @@ export const makeInvoice = (o: Partial<VendorInvoice> = {}): VendorInvoice => ({
   lines: [
     { id: 'il1', poLineId: 'pl1', item: ITEM, qty: 100, rate: 48_00, gstRateBp: 1200, amount: 5_376_00, poRate: 45_00, poGstRateBp: 1200, result: 'RATE_DIFF', detail: 'Billed ₹48.00, PO ₹45.00' },
   ],
+  ...o,
+});
+
+export const INDENT_ID = '0190a0b0-0000-7000-8000-00000000a101';
+
+export const makeIndent = (o: Partial<MaterialsIndent> = {}): MaterialsIndent => ({
+  id: INDENT_ID,
+  indentNo: 'IND-2026-0001',
+  toStore: { id: 'ot', name: 'OT store' },
+  fromStore: { id: 's1', name: 'Central store' },
+  urgency: 'ROUTINE',
+  status: 'RAISED',
+  note: null,
+  raisedBy: { id: OTHER, name: 'Sister Mary' },
+  approvedBy: null,
+  approvedAt: null,
+  rejectReason: null,
+  createdAt: '2026-12-24T04:00:00.000Z',
+  lines: [{ id: 'il1', item: { ...ITEM }, qty: 50, approvedQty: null, issuedQty: 0, receivedQty: 0, backorder: 0 }],
+  issues: [],
   ...o,
 });
