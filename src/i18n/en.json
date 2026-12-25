@@ -5605,5 +5605,402 @@
       "THEATRE_NO_STORE": "This theatre has no OT store set.",
       "FILE_EMPTY": "The file is empty."
     }
+  },
+  "icu": {
+    "tabs": {
+      "label": "ICU screens",
+      "board": "Board",
+      "alarms": "Alarms",
+      "report": "Bundle report"
+    },
+    "day": "Day {{n}}",
+    "codeStatus": {
+      "FULL": "Full code",
+      "DNR": "DNR",
+      "LIMITED": "Limited"
+    },
+    "phase": {
+      "ADMITTED": "Admitted",
+      "ON_SUPPORT": "On support",
+      "WEANING": "Weaning",
+      "STEP_DOWN_READY": "Ready for step-down"
+    },
+    "outcome": {
+      "STEP_DOWN": "Step-down to ward",
+      "TRANSFER": "Transfer out",
+      "DIED": "Died",
+      "LAMA": "LAMA"
+    },
+    "priority": {
+      "WARNING": "Warning",
+      "CRISIS": "Crisis"
+    },
+    "device": {
+      "VENTILATOR": "Ventilator",
+      "CVC": "Central line",
+      "FOLEY": "Urinary catheter",
+      "ART_LINE": "Arterial line"
+    },
+    "source": {
+      "MANUAL": "Typed",
+      "DEVICE": "Device"
+    },
+    "group": {
+      "VITALS": "Vitals",
+      "VENT": "Ventilator",
+      "NEURO": "Neuro",
+      "OTHER": "Other"
+    },
+    "bedStatus": {
+      "AVAILABLE": "Free",
+      "RESERVED": "Reserved",
+      "OCCUPIED": "Occupied",
+      "CLEANING": "Cleaning",
+      "BLOCKED": "Blocked",
+      "TEMP_ABSENT": "Patient away"
+    },
+    "param": {
+      "HR": "Heart rate",
+      "SBP": "Systolic BP",
+      "DBP": "Diastolic BP",
+      "MAP": "MAP",
+      "RR": "Resp. rate",
+      "SPO2": "SpO₂",
+      "TEMP": "Temperature",
+      "CVP": "CVP",
+      "ETCO2": "EtCO₂",
+      "GLUCOSE": "Glucose",
+      "VENT_MODE": "Vent mode",
+      "FIO2": "FiO₂",
+      "PEEP": "PEEP",
+      "VT": "Tidal volume",
+      "RR_SET": "Set rate",
+      "PIP": "Peak pressure",
+      "PS": "Pressure support",
+      "GCS_E": "GCS eyes",
+      "GCS_V": "GCS verbal",
+      "GCS_M": "GCS motor",
+      "RASS": "RASS",
+      "CPOT": "CPOT pain",
+      "PUPILS": "Pupils"
+    },
+    "support": {
+      "ventilated": "On ventilator",
+      "vent": "Vent",
+      "pressors": "On pressors",
+      "pressorsShort": "Pressors"
+    },
+    "board": {
+      "title": "ICU board",
+      "description": "Beds of the ICUs; a bed with an alarm is red and comes first.",
+      "tv": "TV mode",
+      "exitTv": "Leave TV mode",
+      "ward": "ICU ward",
+      "allWards": "All ICU wards",
+      "summary": "ICU summary",
+      "count": {
+        "occupied": "Occupied",
+        "ventilated": "Ventilated",
+        "onPressors": "On pressors",
+        "openAlarms": "Open alarms",
+        "bundlesDue": "Bundles due"
+      },
+      "emptyTitle": "No ICU beds",
+      "emptyText": "Add an IPD ward of type ICU, NICU or HDU with beds.",
+      "start": "Start ICU stay",
+      "alarms_one": "{{count}} alarm",
+      "alarms_other": "{{count}} alarms",
+      "bundlesDue_one": "{{count}} bundle due",
+      "bundlesDue_other": "{{count}} bundles due",
+      "goalsDone": "Goals done",
+      "goalsDue": "Goals not done"
+    },
+    "alarms": {
+      "title": "ICU alarms",
+      "description": "Open alarms, crisis first. Not acknowledged in 60 s: the in-charge is told; in 3 min: the resident.",
+      "reading": "{{param}} {{value}} ({{direction}} {{limit}})",
+      "LOW": "below",
+      "HIGH": "above",
+      "level": {
+        "0": "Nurse told",
+        "1": "In-charge told",
+        "2": "Resident told"
+      },
+      "ack": "Acknowledge",
+      "ackTitle": "Acknowledge alarm",
+      "note": "Note (what was done)",
+      "acked": "Alarm acknowledged",
+      "ackedBy": "Acknowledged by {{name}} at {{at}}",
+      "emptyTitle": "No open alarms",
+      "emptyText": "All alarms are acknowledged."
+    },
+    "start": {
+      "title": "Start ICU stay",
+      "weight": "Weight (kg)",
+      "codeStatus": "Code status",
+      "diagnosis": "Diagnosis",
+      "apache": "APACHE II (optional)",
+      "submit": "Start stay",
+      "done": "ICU stay started",
+      "errors": {
+        "weight": "Weight is 0.3-400 kg.",
+        "apache": "APACHE II is a whole number 0-71."
+      }
+    },
+    "stay": {
+      "title": "ICU stay",
+      "edit": "Edit stay",
+      "saved": "Stay saved",
+      "noWeight": "not set",
+      "weightForDose": "Set the weight to see drip doses in mcg/kg/min.",
+      "day": "ICU day",
+      "weight": "Weight",
+      "phase": "Phase",
+      "sofa": "SOFA",
+      "apache": "APACHE II",
+      "admitted": "Admitted",
+      "closed": "{{outcome}} · {{at}}",
+      "tabs": {
+        "flowsheet": "Flowsheet",
+        "trends": "Trends",
+        "support": "Devices & drips",
+        "rounds": "Rounds",
+        "family": "Family",
+        "transfer": "Transfer out"
+      }
+    },
+    "flow": {
+      "title": "Hourly flowsheet",
+      "window": "Time window",
+      "windows": {
+        "24": "24 hours",
+        "72": "3 days",
+        "168": "7 days"
+      },
+      "param": "Parameter",
+      "now": "This hour",
+      "gcs": "GCS total",
+      "io": {
+        "in": "Intake (ml)",
+        "out": "Output (ml)",
+        "title": "Intake and output",
+        "intakeMl": "Intake",
+        "outputMl": "Output",
+        "urineMl": "Urine",
+        "balanceMl": "Balance"
+      },
+      "save": "Save values",
+      "keys": "Enter: next box · Ctrl+Enter: save all",
+      "nothing": "Type at least one value.",
+      "saved_one": "{{count}} value saved",
+      "saved_other": "{{count}} values saved",
+      "fixRows": "Some values are not valid: see the red rows.",
+      "alarm": "{{priority}} alarm: {{param}} {{value}}",
+      "drips": "Drips",
+      "verify": "Verify",
+      "verified": "Value verified",
+      "verifiedBy": "Verified by {{name}} at {{at}}",
+      "correct": "Correct",
+      "newValue": "New value",
+      "corrected": "Value corrected",
+      "deviceReadonly": "Device value: cannot be changed.",
+      "artefact": "Mark artefact",
+      "artefactTitle": "{{param}}: mark as artefact",
+      "artefactText": "A wrong reading (lead off, moving patient). It stays on record but leaves the chart.",
+      "artefactDone": "Marked as artefact",
+      "artefactReason": "Artefact: {{reason}}"
+    },
+    "trends": {
+      "charts": "Show charts",
+      "table": "Show table",
+      "none": "No values in this window.",
+      "time": "Time",
+      "value": "Value"
+    },
+    "devices": {
+      "title": "Devices",
+      "kind": "Device",
+      "site": "Site",
+      "add": "Add device",
+      "added": "Device added",
+      "remove": "Remove",
+      "removeTitle": "Remove this device now?",
+      "removed": "Device removed",
+      "none": "No devices.",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "drips": {
+      "title": "Drips",
+      "drug": "Drug",
+      "concentration": "Strength (mcg/ml)",
+      "rate": "Rate (ml/h)",
+      "start": "Start drip",
+      "started": "Drip started",
+      "dose": "Dose: {{dose}} mcg/kg/min",
+      "none": "No drips.",
+      "errors": {
+        "fields": "Enter the drug, its strength and the rate."
+      },
+      "newRate": "New rate for {{drug}} (ml/h)",
+      "changeRate": "Change rate",
+      "rateChanged": "Rate changed",
+      "stop": "Stop",
+      "stopped": "Drip stopped",
+      "stoppedAt": "stopped {{at}}"
+    },
+    "sofa": {
+      "title": "SOFA (last 24 h)",
+      "short": "SOFA",
+      "save": "Save score",
+      "saved": "SOFA saved",
+      "partial": "(not all parts scored)",
+      "parts": "SOFA parts",
+      "missing": "missing",
+      "missingHelp": "Not scored (no data): {{parts}}.",
+      "history": "Saved scores",
+      "part": {
+        "respiration": "Respiration",
+        "coagulation": "Coagulation",
+        "liver": "Liver",
+        "cardiovascular": "Cardiovascular",
+        "cns": "Brain (GCS)",
+        "renal": "Kidney"
+      }
+    },
+    "goals": {
+      "title": "Daily goals",
+      "targets": "Targets for today",
+      "save": "Save goals",
+      "saved": "Goals saved",
+      "savedBy": "Saved by {{name}} at {{at}}",
+      "item": {
+        "painSedation": "Pain and sedation",
+        "ventilation": "Ventilation",
+        "fluids": "Fluids",
+        "nutrition": "Nutrition",
+        "mobility": "Mobility",
+        "lines": "Lines",
+        "prophylaxis": "Prophylaxis",
+        "glucose": "Glucose",
+        "family": "Family"
+      }
+    },
+    "bundles": {
+      "title": "Bundles",
+      "none": "No bundle due today (no ventilator, central line or catheter in).",
+      "due": "Due",
+      "compliant": "Compliant",
+      "notCompliant": "Not compliant",
+      "save": "Save bundle",
+      "saved": "{{bundle}} bundle saved",
+      "answerAll": "Answer every item.",
+      "willComply": "Will be compliant",
+      "willNotComply": "Will not be compliant",
+      "name": {
+        "VAP": "VAP (ventilator)",
+        "CLABSI": "CLABSI (central line)",
+        "CAUTI": "CAUTI (catheter)"
+      },
+      "item": {
+        "headElevated": "Head up 30-45°",
+        "sedationHold": "Daily sedation hold",
+        "sbtConsidered": "Breathing trial considered",
+        "oralCare": "Oral care",
+        "ulcerProphylaxis": "Ulcer prophylaxis",
+        "dvtProphylaxis": "DVT prophylaxis",
+        "cuffPressure": "Cuff pressure checked",
+        "lineNeeded": "Line still needed",
+        "dressingIntact": "Dressing intact",
+        "hubScrubbed": "Hubs scrubbed",
+        "tubingChanged": "Tubing changed on time",
+        "catheterNeeded": "Catheter still needed",
+        "closedDrainage": "Closed drainage",
+        "bagBelowBladder": "Bag below bladder",
+        "perinealCare": "Perineal care"
+      },
+      "answer": {
+        "yes": "Yes",
+        "no": "No",
+        "na": "N/A"
+      }
+    },
+    "family": {
+      "title": "Family updates",
+      "text": "Update for the family (plain words)",
+      "send": "Send to the registered mobile",
+      "add": "Add update",
+      "saved": "Update saved",
+      "none": "No updates yet.",
+      "sentTo": "sent to {{to}}",
+      "notSent": "not sent",
+      "errors": {
+        "short": "Write at least 5 characters."
+      }
+    },
+    "transfer": {
+      "title": "Transfer out",
+      "outcome": "Outcome",
+      "criteria": "Transfer criteria",
+      "toWard": "Step-down ward",
+      "chooseWard": "Choose a ward",
+      "note": "Note (optional)",
+      "reason": "What happened",
+      "submit": "Close ICU stay",
+      "done": "ICU stay closed",
+      "requested": "Ward transfer asked of IPD.",
+      "noAccess": "Only the intensivist can transfer a patient out.",
+      "errors": {
+        "ward": "Choose the step-down ward.",
+        "handover": "Write the handover situation.",
+        "reason": "Write what happened."
+      },
+      "criterion": {
+        "haemodynamicallyStable": "Haemodynamically stable",
+        "respiratoryStable": "Breathing stable",
+        "noIcuMonitoring": "No ICU monitoring needed",
+        "neuroStable": "Neurologically stable",
+        "receivingAccepted": "Receiving unit accepted"
+      },
+      "sbar": {
+        "situation": "Situation",
+        "background": "Background",
+        "assessment": "Assessment",
+        "recommendation": "Recommendation"
+      }
+    },
+    "report": {
+      "title": "Bundle compliance",
+      "description": "Compliant bundle checks out of the device days (infection control).",
+      "from": "From",
+      "to": "To",
+      "badRange": "`From` must be on or before `To`.",
+      "emptyTitle": "No ICU stays in this period",
+      "emptyText": "Choose other dates.",
+      "days": "{{patient}} patient days · {{vent}} ventilator days",
+      "cols": {
+        "bundle": "Bundle",
+        "deviceDays": "Device days",
+        "checks": "Checks",
+        "compliant": "Compliant",
+        "pct": "Compliance"
+      }
+    },
+    "errors": {
+      "NOT_IN_ICU_BED": "The patient is not in an ICU bed: transfer them to the ICU first.",
+      "STAY_EXISTS": "This admission already has an open ICU stay.",
+      "ADMISSION_NOT_ACTIVE": "The admission is not active.",
+      "ADMISSION_NOT_FOUND": "Admission not found.",
+      "VERSION_CONFLICT": "Someone changed this stay meanwhile: reload and try again.",
+      "STAY_CLOSED": "This ICU stay is closed.",
+      "DEVICE_VALUE_READONLY": "Device values cannot be changed: mark it as an artefact.",
+      "VALUE_ARTEFACT": "This value is marked as an artefact.",
+      "DEVICE_IN": "That device is already in: remove it first.",
+      "DEVICE_REMOVED": "This device is already out.",
+      "INFUSION_STOPPED": "This drip is stopped.",
+      "ALARM_ACKED": "This alarm is already acknowledged.",
+      "TRANSFER_CRITERIA": "Tick every transfer criterion (unmet ones are in red).",
+      "ICU_STAY_NOT_FOUND": "ICU stay not found."
+    }
   }
 }

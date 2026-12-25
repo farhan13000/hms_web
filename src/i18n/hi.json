@@ -5605,5 +5605,402 @@
       "THEATRE_NO_STORE": "इस थिएटर का OT स्टोर सेट नहीं है।",
       "FILE_EMPTY": "फ़ाइल खाली है।"
     }
+  },
+  "icu": {
+    "tabs": {
+      "label": "ICU स्क्रीन",
+      "board": "बोर्ड",
+      "alarms": "अलार्म",
+      "report": "बंडल रिपोर्ट"
+    },
+    "day": "दिन {{n}}",
+    "codeStatus": {
+      "FULL": "फुल कोड",
+      "DNR": "DNR",
+      "LIMITED": "सीमित"
+    },
+    "phase": {
+      "ADMITTED": "भर्ती",
+      "ON_SUPPORT": "सपोर्ट पर",
+      "WEANING": "वीनिंग",
+      "STEP_DOWN_READY": "स्टेप-डाउन के लिए तैयार"
+    },
+    "outcome": {
+      "STEP_DOWN": "वार्ड में स्टेप-डाउन",
+      "TRANSFER": "बाहर ट्रांसफर",
+      "DIED": "मृत्यु",
+      "LAMA": "LAMA"
+    },
+    "priority": {
+      "WARNING": "चेतावनी",
+      "CRISIS": "संकट"
+    },
+    "device": {
+      "VENTILATOR": "वेंटिलेटर",
+      "CVC": "सेंट्रल लाइन",
+      "FOLEY": "यूरिनरी कैथेटर",
+      "ART_LINE": "आर्टेरियल लाइन"
+    },
+    "source": {
+      "MANUAL": "टाइप किया",
+      "DEVICE": "डिवाइस"
+    },
+    "group": {
+      "VITALS": "वाइटल्स",
+      "VENT": "वेंटिलेटर",
+      "NEURO": "न्यूरो",
+      "OTHER": "अन्य"
+    },
+    "bedStatus": {
+      "AVAILABLE": "खाली",
+      "RESERVED": "आरक्षित",
+      "OCCUPIED": "भरा",
+      "CLEANING": "सफ़ाई",
+      "BLOCKED": "बंद",
+      "TEMP_ABSENT": "मरीज़ बाहर"
+    },
+    "param": {
+      "HR": "हृदय गति",
+      "SBP": "सिस्टोलिक BP",
+      "DBP": "डायस्टोलिक BP",
+      "MAP": "MAP",
+      "RR": "साँस दर",
+      "SPO2": "SpO₂",
+      "TEMP": "तापमान",
+      "CVP": "CVP",
+      "ETCO2": "EtCO₂",
+      "GLUCOSE": "ग्लूकोज़",
+      "VENT_MODE": "वेंट मोड",
+      "FIO2": "FiO₂",
+      "PEEP": "PEEP",
+      "VT": "टाइडल वॉल्यूम",
+      "RR_SET": "सेट दर",
+      "PIP": "पीक प्रेशर",
+      "PS": "प्रेशर सपोर्ट",
+      "GCS_E": "GCS आँखें",
+      "GCS_V": "GCS बोली",
+      "GCS_M": "GCS मोटर",
+      "RASS": "RASS",
+      "CPOT": "CPOT दर्द",
+      "PUPILS": "पुतलियाँ"
+    },
+    "support": {
+      "ventilated": "वेंटिलेटर पर",
+      "vent": "वेंट",
+      "pressors": "प्रेसर पर",
+      "pressorsShort": "प्रेसर"
+    },
+    "board": {
+      "title": "ICU बोर्ड",
+      "description": "ICU के बेड; अलार्म वाला बेड लाल और सबसे ऊपर।",
+      "tv": "TV मोड",
+      "exitTv": "TV मोड बंद करें",
+      "ward": "ICU वार्ड",
+      "allWards": "सभी ICU वार्ड",
+      "summary": "ICU सारांश",
+      "count": {
+        "occupied": "भरे",
+        "ventilated": "वेंटिलेटर पर",
+        "onPressors": "प्रेसर पर",
+        "openAlarms": "खुले अलार्म",
+        "bundlesDue": "बाकी बंडल"
+      },
+      "emptyTitle": "कोई ICU बेड नहीं",
+      "emptyText": "ICU, NICU या HDU प्रकार का IPD वार्ड बेड के साथ जोड़ें।",
+      "start": "ICU स्टे शुरू करें",
+      "alarms_one": "{{count}} अलार्म",
+      "alarms_other": "{{count}} अलार्म",
+      "bundlesDue_one": "{{count}} बंडल बाकी",
+      "bundlesDue_other": "{{count}} बंडल बाकी",
+      "goalsDone": "लक्ष्य हो गए",
+      "goalsDue": "लक्ष्य बाकी"
+    },
+    "alarms": {
+      "title": "ICU अलार्म",
+      "description": "खुले अलार्म, संकट पहले। 60 सेकंड में स्वीकार न हो तो इन-चार्ज को; 3 मिनट में रेज़िडेंट को।",
+      "reading": "{{param}} {{value}} ({{limit}} से {{direction}})",
+      "LOW": "कम",
+      "HIGH": "ज़्यादा",
+      "level": {
+        "0": "नर्स को बताया",
+        "1": "इन-चार्ज को बताया",
+        "2": "रेज़िडेंट को बताया"
+      },
+      "ack": "स्वीकार करें",
+      "ackTitle": "अलार्म स्वीकार करें",
+      "note": "नोट (क्या किया)",
+      "acked": "अलार्म स्वीकार हुआ",
+      "ackedBy": "{{name}} ने {{at}} पर स्वीकार किया",
+      "emptyTitle": "कोई खुला अलार्म नहीं",
+      "emptyText": "सभी अलार्म स्वीकार हो चुके हैं।"
+    },
+    "start": {
+      "title": "ICU स्टे शुरू करें",
+      "weight": "वज़न (kg)",
+      "codeStatus": "कोड स्टेटस",
+      "diagnosis": "निदान",
+      "apache": "APACHE II (वैकल्पिक)",
+      "submit": "स्टे शुरू करें",
+      "done": "ICU स्टे शुरू हुआ",
+      "errors": {
+        "weight": "वज़न 0.3-400 kg हो।",
+        "apache": "APACHE II 0-71 की पूरी संख्या हो।"
+      }
+    },
+    "stay": {
+      "title": "ICU स्टे",
+      "edit": "स्टे बदलें",
+      "saved": "स्टे सेव हुआ",
+      "noWeight": "सेट नहीं",
+      "weightForDose": "ड्रिप की खुराक mcg/kg/min में देखने के लिए वज़न डालें।",
+      "day": "ICU दिन",
+      "weight": "वज़न",
+      "phase": "चरण",
+      "sofa": "SOFA",
+      "apache": "APACHE II",
+      "admitted": "भर्ती",
+      "closed": "{{outcome}} · {{at}}",
+      "tabs": {
+        "flowsheet": "फ़्लोशीट",
+        "trends": "ट्रेंड",
+        "support": "डिवाइस और ड्रिप",
+        "rounds": "राउंड",
+        "family": "परिवार",
+        "transfer": "बाहर ट्रांसफर"
+      }
+    },
+    "flow": {
+      "title": "घंटेवार फ़्लोशीट",
+      "window": "समय अवधि",
+      "windows": {
+        "24": "24 घंटे",
+        "72": "3 दिन",
+        "168": "7 दिन"
+      },
+      "param": "पैरामीटर",
+      "now": "यह घंटा",
+      "gcs": "GCS कुल",
+      "io": {
+        "in": "इनटेक (ml)",
+        "out": "आउटपुट (ml)",
+        "title": "इनटेक और आउटपुट",
+        "intakeMl": "इनटेक",
+        "outputMl": "आउटपुट",
+        "urineMl": "पेशाब",
+        "balanceMl": "बैलेंस"
+      },
+      "save": "मान सेव करें",
+      "keys": "Enter: अगला बॉक्स · Ctrl+Enter: सब सेव",
+      "nothing": "कम से कम एक मान लिखें।",
+      "saved_one": "{{count}} मान सेव हुआ",
+      "saved_other": "{{count}} मान सेव हुए",
+      "fixRows": "कुछ मान सही नहीं: लाल पंक्तियाँ देखें।",
+      "alarm": "{{priority}} अलार्म: {{param}} {{value}}",
+      "drips": "ड्रिप",
+      "verify": "जाँचें",
+      "verified": "मान जाँचा गया",
+      "verifiedBy": "{{name}} ने {{at}} पर जाँचा",
+      "correct": "सुधारें",
+      "newValue": "नया मान",
+      "corrected": "मान सुधारा गया",
+      "deviceReadonly": "डिवाइस का मान: बदला नहीं जा सकता।",
+      "artefact": "आर्टिफ़ैक्ट चिह्नित करें",
+      "artefactTitle": "{{param}}: आर्टिफ़ैक्ट चिह्नित करें",
+      "artefactText": "गलत रीडिंग (लीड हटी, मरीज़ हिला)। रिकॉर्ड में रहेगी पर चार्ट से हटेगी।",
+      "artefactDone": "आर्टिफ़ैक्ट चिह्नित हुआ",
+      "artefactReason": "आर्टिफ़ैक्ट: {{reason}}"
+    },
+    "trends": {
+      "charts": "चार्ट दिखाएँ",
+      "table": "तालिका दिखाएँ",
+      "none": "इस अवधि में कोई मान नहीं।",
+      "time": "समय",
+      "value": "मान"
+    },
+    "devices": {
+      "title": "डिवाइस",
+      "kind": "डिवाइस",
+      "site": "जगह",
+      "add": "डिवाइस जोड़ें",
+      "added": "डिवाइस जोड़ा",
+      "remove": "हटाएँ",
+      "removeTitle": "यह डिवाइस अभी हटाएँ?",
+      "removed": "डिवाइस हटाया",
+      "none": "कोई डिवाइस नहीं।",
+      "days_one": "{{count}} दिन",
+      "days_other": "{{count}} दिन"
+    },
+    "drips": {
+      "title": "ड्रिप",
+      "drug": "दवा",
+      "concentration": "ताक़त (mcg/ml)",
+      "rate": "दर (ml/h)",
+      "start": "ड्रिप शुरू करें",
+      "started": "ड्रिप शुरू हुई",
+      "dose": "खुराक: {{dose}} mcg/kg/min",
+      "none": "कोई ड्रिप नहीं।",
+      "errors": {
+        "fields": "दवा, उसकी ताक़त और दर लिखें।"
+      },
+      "newRate": "{{drug}} की नई दर (ml/h)",
+      "changeRate": "दर बदलें",
+      "rateChanged": "दर बदली",
+      "stop": "बंद करें",
+      "stopped": "ड्रिप बंद हुई",
+      "stoppedAt": "{{at}} पर बंद"
+    },
+    "sofa": {
+      "title": "SOFA (पिछले 24 घंटे)",
+      "short": "SOFA",
+      "save": "स्कोर सेव करें",
+      "saved": "SOFA सेव हुआ",
+      "partial": "(सभी हिस्से नहीं गिने)",
+      "parts": "SOFA हिस्से",
+      "missing": "नहीं है",
+      "missingHelp": "नहीं गिना (डेटा नहीं): {{parts}}।",
+      "history": "सेव किए स्कोर",
+      "part": {
+        "respiration": "साँस",
+        "coagulation": "थक्का",
+        "liver": "लिवर",
+        "cardiovascular": "हृदय-रक्त",
+        "cns": "दिमाग़ (GCS)",
+        "renal": "किडनी"
+      }
+    },
+    "goals": {
+      "title": "दैनिक लक्ष्य",
+      "targets": "आज के लक्ष्य",
+      "save": "लक्ष्य सेव करें",
+      "saved": "लक्ष्य सेव हुए",
+      "savedBy": "{{name}} ने {{at}} पर सेव किया",
+      "item": {
+        "painSedation": "दर्द और बेहोशी",
+        "ventilation": "वेंटिलेशन",
+        "fluids": "तरल",
+        "nutrition": "पोषण",
+        "mobility": "चलना-फिरना",
+        "lines": "लाइनें",
+        "prophylaxis": "रोकथाम",
+        "glucose": "ग्लूकोज़",
+        "family": "परिवार"
+      }
+    },
+    "bundles": {
+      "title": "बंडल",
+      "none": "आज कोई बंडल बाकी नहीं (वेंटिलेटर, सेंट्रल लाइन या कैथेटर नहीं)।",
+      "due": "बाकी",
+      "compliant": "पालन हुआ",
+      "notCompliant": "पालन नहीं",
+      "save": "बंडल सेव करें",
+      "saved": "{{bundle}} बंडल सेव हुआ",
+      "answerAll": "हर आइटम का जवाब दें।",
+      "willComply": "पालन होगा",
+      "willNotComply": "पालन नहीं होगा",
+      "name": {
+        "VAP": "VAP (वेंटिलेटर)",
+        "CLABSI": "CLABSI (सेंट्रल लाइन)",
+        "CAUTI": "CAUTI (कैथेटर)"
+      },
+      "item": {
+        "headElevated": "सिर 30-45° ऊपर",
+        "sedationHold": "रोज़ बेहोशी रोकना",
+        "sbtConsidered": "साँस ट्रायल पर विचार",
+        "oralCare": "मुँह की देखभाल",
+        "ulcerProphylaxis": "अल्सर रोकथाम",
+        "dvtProphylaxis": "DVT रोकथाम",
+        "cuffPressure": "कफ़ प्रेशर जाँचा",
+        "lineNeeded": "लाइन अभी ज़रूरी",
+        "dressingIntact": "ड्रेसिंग ठीक",
+        "hubScrubbed": "हब साफ़ किए",
+        "tubingChanged": "ट्यूबिंग समय पर बदली",
+        "catheterNeeded": "कैथेटर अभी ज़रूरी",
+        "closedDrainage": "बंद ड्रेनेज",
+        "bagBelowBladder": "बैग मूत्राशय से नीचे",
+        "perinealCare": "पेरिनियल देखभाल"
+      },
+      "answer": {
+        "yes": "हाँ",
+        "no": "नहीं",
+        "na": "लागू नहीं"
+      }
+    },
+    "family": {
+      "title": "परिवार अपडेट",
+      "text": "परिवार के लिए अपडेट (सरल शब्दों में)",
+      "send": "पंजीकृत मोबाइल पर भेजें",
+      "add": "अपडेट जोड़ें",
+      "saved": "अपडेट सेव हुआ",
+      "none": "अभी कोई अपडेट नहीं।",
+      "sentTo": "{{to}} पर भेजा",
+      "notSent": "नहीं भेजा",
+      "errors": {
+        "short": "कम से कम 5 अक्षर लिखें।"
+      }
+    },
+    "transfer": {
+      "title": "बाहर ट्रांसफर",
+      "outcome": "परिणाम",
+      "criteria": "ट्रांसफर मापदंड",
+      "toWard": "स्टेप-डाउन वार्ड",
+      "chooseWard": "वार्ड चुनें",
+      "note": "नोट (वैकल्पिक)",
+      "reason": "क्या हुआ",
+      "submit": "ICU स्टे बंद करें",
+      "done": "ICU स्टे बंद हुआ",
+      "requested": "IPD से वार्ड ट्रांसफर माँगा गया।",
+      "noAccess": "केवल इंटेंसिविस्ट मरीज़ को बाहर ट्रांसफर कर सकते हैं।",
+      "errors": {
+        "ward": "स्टेप-डाउन वार्ड चुनें।",
+        "handover": "हैंडओवर की स्थिति लिखें।",
+        "reason": "क्या हुआ लिखें।"
+      },
+      "criterion": {
+        "haemodynamicallyStable": "हृदय-रक्त स्थिर",
+        "respiratoryStable": "साँस स्थिर",
+        "noIcuMonitoring": "ICU निगरानी की ज़रूरत नहीं",
+        "neuroStable": "न्यूरो स्थिर",
+        "receivingAccepted": "आने वाली यूनिट ने स्वीकार किया"
+      },
+      "sbar": {
+        "situation": "स्थिति",
+        "background": "पृष्ठभूमि",
+        "assessment": "आकलन",
+        "recommendation": "सुझाव"
+      }
+    },
+    "report": {
+      "title": "बंडल पालन",
+      "description": "डिवाइस दिनों में से पालन वाले बंडल चेक (संक्रमण नियंत्रण)।",
+      "from": "से",
+      "to": "तक",
+      "badRange": "`से` की तारीख `तक` से पहले या बराबर हो।",
+      "emptyTitle": "इस अवधि में कोई ICU स्टे नहीं",
+      "emptyText": "दूसरी तारीखें चुनें।",
+      "days": "{{patient}} मरीज़ दिन · {{vent}} वेंटिलेटर दिन",
+      "cols": {
+        "bundle": "बंडल",
+        "deviceDays": "डिवाइस दिन",
+        "checks": "चेक",
+        "compliant": "पालन",
+        "pct": "पालन %"
+      }
+    },
+    "errors": {
+      "NOT_IN_ICU_BED": "मरीज़ ICU बेड में नहीं है: पहले ICU में ट्रांसफर करें।",
+      "STAY_EXISTS": "इस भर्ती का ICU स्टे पहले से खुला है।",
+      "ADMISSION_NOT_ACTIVE": "भर्ती सक्रिय नहीं है।",
+      "ADMISSION_NOT_FOUND": "भर्ती नहीं मिली।",
+      "VERSION_CONFLICT": "इस बीच किसी ने स्टे बदला: दोबारा लोड करके कोशिश करें।",
+      "STAY_CLOSED": "यह ICU स्टे बंद है।",
+      "DEVICE_VALUE_READONLY": "डिवाइस के मान नहीं बदलते: आर्टिफ़ैक्ट चिह्नित करें।",
+      "VALUE_ARTEFACT": "यह मान आर्टिफ़ैक्ट चिह्नित है।",
+      "DEVICE_IN": "वह डिवाइस पहले से लगा है: पहले हटाएँ।",
+      "DEVICE_REMOVED": "यह डिवाइस पहले ही हट चुका है।",
+      "INFUSION_STOPPED": "यह ड्रिप बंद है।",
+      "ALARM_ACKED": "यह अलार्म पहले ही स्वीकार हो चुका है।",
+      "TRANSFER_CRITERIA": "हर ट्रांसफर मापदंड पर टिक करें (बाकी लाल में हैं)।",
+      "ICU_STAY_NOT_FOUND": "ICU स्टे नहीं मिला।"
+    }
   }
 }
