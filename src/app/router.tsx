@@ -75,6 +75,17 @@ import { H1RegisterPage } from '@/features/pharmacy/H1RegisterPage';
 import { SaleDetailPage } from '@/features/pharmacy/SaleDetailPage';
 import { SalesListPage } from '@/features/pharmacy/SalesListPage';
 import { PharmacyCounterPage } from '@/features/pharmacy/CounterPage';
+import { GrnPage as MatGrnPage } from '@/features/materials/GrnPage';
+import { InboxPage as MatInboxPage } from '@/features/materials/InboxPage';
+import { InvoiceNewPage, InvoicePage, InvoicesPage } from '@/features/materials/InvoicesPage';
+import { ItemsPage as MatItemsPage } from '@/features/materials/ItemsPage';
+import { PoPage } from '@/features/materials/PoPage';
+import { PoNewPage, PosPage } from '@/features/materials/PosPage';
+import { RequisitionPage } from '@/features/materials/RequisitionPage';
+import { RequisitionsPage } from '@/features/materials/RequisitionsPage';
+import { RfqPage } from '@/features/materials/RfqPage';
+import { RfqNewPage, RfqsPage } from '@/features/materials/RfqsPage';
+import { VendorsPage } from '@/features/materials/VendorsPage';
 import { GrnListPage } from '@/features/stock/GrnListPage';
 import { GrnPage } from '@/features/stock/GrnPage';
 import { ItemsPage } from '@/features/stock/ItemsPage';
@@ -215,6 +226,21 @@ export const routes: RouteObject[] = [
               guarded('stock.receive', { path: '/stock/grns/new', element: <GrnPage /> }),
               guarded('stock.view', { path: '/stock/grns/:id', element: <GrnPage /> }),
               guarded('stock.view', { path: '/stock/suppliers', element: <SuppliersPage /> }),
+              guarded('procurement.view', { path: '/procurement', element: <MatInboxPage /> }),
+              guarded('procurement.view', { path: '/procurement/requisitions', element: <RequisitionsPage /> }),
+              guarded('procurement.view', { path: '/procurement/requisitions/:id', element: <RequisitionPage /> }),
+              guarded('procurement.view', { path: '/procurement/rfqs', element: <RfqsPage /> }),
+              guarded('procurement.rfq.manage', { path: '/procurement/rfqs/new', element: <RfqNewPage /> }),
+              guarded('procurement.view', { path: '/procurement/rfqs/:id', element: <RfqPage /> }),
+              guarded('procurement.view', { path: '/procurement/pos', element: <PosPage /> }),
+              guarded('procurement.po.create', { path: '/procurement/pos/new', element: <PoNewPage /> }),
+              guarded('procurement.view', { path: '/procurement/pos/:id', element: <PoPage /> }),
+              guarded('procurement.grn.create', { path: '/procurement/pos/:id/grn', element: <MatGrnPage /> }),
+              guarded('procurement.invoice.manage', { path: '/procurement/pos/:id/invoice', element: <InvoiceNewPage /> }),
+              guarded('procurement.view', { path: '/procurement/invoices', element: <InvoicesPage /> }),
+              guarded('procurement.view', { path: '/procurement/invoices/:id', element: <InvoicePage /> }),
+              guarded('procurement.view', { path: '/procurement/vendors', element: <VendorsPage /> }),
+              guarded('procurement.view', { path: '/procurement/items', element: <MatItemsPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

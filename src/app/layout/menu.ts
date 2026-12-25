@@ -179,7 +179,7 @@ export const MENU: MenuGroup[] = [
     key: 'backOffice',
     labelKey: 'menu.groups.backOffice',
     items: [
-      item('procurement', '/procurement', Truck, 'admin', 'procurement.view'),
+      item('procurement', '/procurement', Truck, 'admin', 'procurement.view', false),
       item('assets', '/assets', Wrench, 'admin', 'assets.view'),
       item('hr', '/hr', Users, 'admin', 'hr.view'),
       item('payroll', '/payroll', Wallet, 'admin', 'payroll.view'),
