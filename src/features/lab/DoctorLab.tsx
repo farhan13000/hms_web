@@ -129,7 +129,7 @@ function PickedChips({ items, onRemove }: { items: LabCatalogItem[]; onRemove: (
 /**
  * The OPD consult's "Lab tests" section (spec M06 W0): pick tests or panels, set the priority and a clinical note,
  * order them for this visit (the charges go to the billing counter); below, this visit's lab orders with their
- * results and signed reports.
+ * results and signed reports. Without an OPD visit (the ER, W17) the orders are the patient's and start at STAT.
  */
 export function LabTestsSection({
   patientId,
@@ -137,24 +137,25 @@ export function LabTestsSection({
   canOrder,
 }: {
   patientId: string;
-  visitId: string;
+  visitId?: string;
   canOrder: boolean;
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const id = useId();
   const canView = usePermission('lab.view');
-  const orders = useListLabOrders({ visitId }, { query: { enabled: canView } });
+  const orders = useListLabOrders(visitId ? { visitId } : { patientId }, { query: { enabled: canView } });
+  const startPriority: CreateLabOrderBodyPriority = visitId ? 'ROUTINE' : 'STAT';
   const create = useCreateLabOrder();
   const [picked, setPicked] = useState<LabCatalogItem[]>([]);
-  const [priority, setPriority] = useState<CreateLabOrderBodyPriority>('ROUTINE');
+  const [priority, setPriority] = useState<CreateLabOrderBodyPriority>(startPriority);
   const [info, setInfo] = useState('');
   const order = () =>
     create.mutate(
       {
         data: {
           patientId,
-          visitId,
+          ...(visitId ? { visitId } : {}),
           priority,
           clinicalInfo: info.trim(),
           codes: picked.map((p) => p.code),
@@ -165,7 +166,7 @@ export function LabTestsSection({
           toast.success(t('lab.doctor.ordered', { no: o.orderNo }));
           setPicked([]);
           setInfo('');
-          setPriority('ROUTINE');
+          setPriority(startPriority);
           void invalidateLab(queryClient);
         },
         onError: (e) => toast.error(labErrorText(t, e)),
