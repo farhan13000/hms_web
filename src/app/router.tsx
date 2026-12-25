@@ -9,6 +9,12 @@ import { PayerTypesPage, ServiceCategoriesPage } from '@/features/admin/masters/
 import { NumberingPage } from '@/features/admin/numbering/NumberingPage';
 import { SettingsPage } from '@/features/admin/settings/SettingsPage';
 import { UsersPage } from '@/features/admin/users/UsersPage';
+import { AssetPage } from '@/features/assets/AssetPage';
+import { AssetNewPage, AssetsPage } from '@/features/assets/AssetsPage';
+import { PpmPage } from '@/features/assets/PpmPage';
+import { ReportPage as AssetReportPage } from '@/features/assets/ReportPage';
+import { TicketsPage as AssetTicketsPage } from '@/features/assets/TicketsPage';
+import { UptimePage } from '@/features/assets/UptimePage';
 import { ApprovalsPage } from '@/features/billing/ApprovalsPage';
 import { BillDetailPage } from '@/features/billing/BillDetailPage';
 import { BillsListPage } from '@/features/billing/BillsListPage';
@@ -248,6 +254,13 @@ export const routes: RouteObject[] = [
               guarded('procurement.reports', { path: '/procurement/reorder', element: <ReorderPage /> }),
               guarded('procurement.view', { path: '/procurement/vendors', element: <VendorsPage /> }),
               guarded('procurement.view', { path: '/procurement/items', element: <MatItemsPage /> }),
+              guarded('assets.view', { path: '/assets', element: <AssetsPage /> }),
+              guarded('assets.manage', { path: '/assets/new', element: <AssetNewPage /> }),
+              guarded('assets.view', { path: '/assets/tickets', element: <AssetTicketsPage /> }),
+              guarded('assets.view', { path: '/assets/ppm', element: <PpmPage /> }),
+              guarded('assets.view', { path: '/assets/uptime', element: <UptimePage /> }),
+              guarded('assets.ticket', { path: '/assets/report', element: <AssetReportPage /> }),
+              guarded('assets.view', { path: '/assets/:id', element: <AssetPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

@@ -41,6 +41,7 @@ import {
   ShieldCheck,
   Siren,
   SlidersHorizontal,
+  TriangleAlert,
   Tablets,
   Stethoscope,
   Tags,
@@ -180,7 +181,8 @@ export const MENU: MenuGroup[] = [
     labelKey: 'menu.groups.backOffice',
     items: [
       item('procurement', '/procurement', Truck, 'admin', 'procurement.view', false),
-      item('assets', '/assets', Wrench, 'admin', 'assets.view'),
+      item('assets', '/assets', Wrench, 'admin', 'assets.view', false),
+      item('assetReport', '/assets/report', TriangleAlert, 'admin', 'assets.ticket', false),
       item('hr', '/hr', Users, 'admin', 'hr.view'),
       item('payroll', '/payroll', Wallet, 'admin', 'payroll.view'),
     ],

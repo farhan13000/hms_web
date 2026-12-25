@@ -159,7 +159,8 @@
     "companies": "Companies",
     "ipBillingMasters": "Tariffs & packages",
     "insuranceClaims": "Insurance claims",
-    "insuranceAgeing": "Receivables ageing"
+    "insuranceAgeing": "Receivables ageing",
+    "assetReport": "Report equipment fault"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",
@@ -6501,6 +6502,211 @@
       "onPr": "On requisition",
       "suggest": "Suggested",
       "belowSafety": "below safety stock"
+    }
+  },
+  "assets": {
+    "tabs": {
+      "label": "Equipment sections",
+      "register": "Register",
+      "tickets": "Jobs",
+      "ppm": "PPM calendar",
+      "uptime": "Uptime",
+      "report": "Report a fault"
+    },
+    "status": {
+      "IN_SERVICE": "In service",
+      "DOWN": "Down",
+      "UNDER_REPAIR": "Under repair",
+      "ON_LOAN": "On loan",
+      "CONDEMNED": "Condemned",
+      "DISPOSED": "Disposed",
+      "OPEN": "Open",
+      "IN_PROGRESS": "In progress",
+      "RESOLVED": "Resolved",
+      "CANCELLED": "Cancelled"
+    },
+    "criticality": {
+      "CRITICAL": "Critical",
+      "HIGH": "High",
+      "NORMAL": "Normal"
+    },
+    "priority": {
+      "P1": "P1 · now",
+      "P2": "P2 · today",
+      "P3": "P3 · planned"
+    },
+    "type": {
+      "BREAKDOWN": "Breakdown",
+      "PPM": "Preventive maintenance",
+      "CALIBRATION": "Calibration"
+    },
+    "cover": {
+      "WARRANTY": "Warranty",
+      "AMC": "AMC",
+      "CMC": "CMC",
+      "NONE": "No cover"
+    },
+    "f": {
+      "tag": "Tag",
+      "name": "Device name",
+      "assetType": "Type",
+      "assetTypeHint": "In capitals, e.g. VENTILATOR, INFUSION_PUMP",
+      "make": "Make",
+      "model": "Model",
+      "serialNo": "Serial no.",
+      "location": "Location",
+      "criticality": "Criticality",
+      "cost": "Cost",
+      "installedOn": "Installed on",
+      "warrantyTo": "Warranty until"
+    },
+    "register": {
+      "title": "Equipment register",
+      "text": "Every biomedical device with its tag, cover and next PPM. Tick rows to print QR labels.",
+      "add": "Add device",
+      "addText": "Critical devices should have both a PPM and a calibration plan.",
+      "search": "Search name, tag or serial",
+      "overdueOnly": "PPM overdue only",
+      "empty": "No devices.",
+      "pickAll": "Pick all on this page",
+      "pick": "Pick {{tag}}",
+      "nextDue": "Next PPM",
+      "overdue": "overdue",
+      "labelsTitle": "QR labels",
+      "printLabels_one": "Print {{count}} QR label",
+      "printLabels_other": "Print {{count}} QR labels",
+      "picked_one": "{{count}} picked (up to {{max}}).",
+      "picked_other": "{{count}} picked (up to {{max}}).",
+      "clearPicked": "Clear",
+      "save": "Save device"
+    },
+    "plan": {
+      "ppm": "Preventive maintenance plan",
+      "cal": "Calibration plan",
+      "months": "Every (months)",
+      "nextDue": "Next due",
+      "checklist": "Checklist",
+      "checklistHint": "One check per line.",
+      "every": "Every",
+      "lastDone": "Last done",
+      "monthsN_one": "{{count}} month",
+      "monthsN_other": "{{count}} months"
+    },
+    "asset": {
+      "printLabel": "Print QR label",
+      "cover": "Repair cover today",
+      "uptime": "Uptime, last 12 months",
+      "down": "down {{time}}",
+      "condemnBy": "Condemnation proposed by {{name}}",
+      "condemnApproved": "approved by {{name}}",
+      "disposedRef": "disposed, ref {{ref}}",
+      "condemn": "Propose condemnation",
+      "condemnTitle": "Condemn {{tag}}: why is it beyond economic repair?",
+      "proposed": "Condemnation proposed",
+      "approveCondemn": "Approve condemnation",
+      "condemned": "Device condemned",
+      "dispose": "Record disposal",
+      "disposeTitle": "Disposal of {{tag}}: buy-back / e-waste reference",
+      "disposed": "Disposal recorded",
+      "plans": "Maintenance plans",
+      "addPlan": "Add plan",
+      "noPlans": "No plans yet.",
+      "planSaved": "Plan saved",
+      "pausePlan": "Pause",
+      "resumePlan": "Resume",
+      "openTickets": "Open jobs",
+      "noTickets": "No open jobs."
+    },
+    "tickets": {
+      "title": "Maintenance jobs",
+      "text": "Breakdowns, PPM and calibration jobs for biomedical engineering, most urgent first.",
+      "openOnly": "Open jobs",
+      "type": "Type",
+      "empty": "No jobs.",
+      "no": "Job no.",
+      "asset": "Device",
+      "what": "Problem / work",
+      "when": "Reported",
+      "dueOn": "Due",
+      "deviceDown": "Device down",
+      "respondBy": "Respond by",
+      "respond": "Take job",
+      "responded": "Job taken",
+      "respondTitle": "Take job {{no}}",
+      "vendorCall": "Vendor service call no.",
+      "vendorCallHint": "If the vendor is called under AMC / CMC.",
+      "resolve": "Close job",
+      "resolved": "Job closed",
+      "resolveTitle": "Close job {{no}}",
+      "resolution": "What was done",
+      "doneOn": "Done on",
+      "parts": "Parts used",
+      "certificate": "Calibration certificate no.",
+      "cancelTitle": "Cancel job {{no}}",
+      "cancelConfirm": "Cancel job",
+      "cancelled": "Job cancelled"
+    },
+    "report": {
+      "page": "Report a fault",
+      "text": "Scan the QR label on the device or type its tag, then say what is wrong.",
+      "scan": "Scan QR or type tag",
+      "raise": "Report fault",
+      "raised": "Fault reported to biomedical engineering",
+      "title": "Fault on {{name}} ({{tag}})",
+      "symptom": "What is wrong?",
+      "deviceDown": "The device cannot be used now"
+    },
+    "ppm": {
+      "title": "PPM calendar",
+      "text": "Preventive maintenance and calibration due this month. Red is overdue; ✓ means a job is open.",
+      "generate_one": "Make {{count}} job",
+      "generate_other": "Make {{count}} jobs",
+      "made_one": "{{count}} job made",
+      "made_other": "{{count}} jobs made",
+      "prev": "Previous month",
+      "next": "Next month",
+      "caption": "PPM due in {{month}}",
+      "empty": "Nothing due this month.",
+      "legend": "Click a device to open it.",
+      "short": {
+        "PPM": "PPM",
+        "CALIBRATION": "Cal"
+      }
+    },
+    "uptime": {
+      "title": "Uptime report",
+      "text": "How long each device was usable, breakdowns and mean time to repair (MTTR).",
+      "from": "From",
+      "to": "To",
+      "badRange": "\"From\" must be on or before \"To\".",
+      "empty": "No devices in this view.",
+      "downtime": "Down time",
+      "sum": {
+        "assets": "Devices",
+        "uptime": "Uptime",
+        "breakdowns": "Breakdowns",
+        "mttr": "MTTR",
+        "ppm": "PPM done on time"
+      }
+    },
+    "validation": {
+      "type": "Capitals, digits or underscore, e.g. VENTILATOR",
+      "plan": "Enter months 1 to 60 and a due date",
+      "months": "Enter 1 to 60",
+      "resolution": "Write what was done (at least 5 letters)",
+      "symptom": "Describe the fault (at least 5 letters)"
+    },
+    "errors": {
+      "ASSET_NOT_FOUND": "No device with this tag.",
+      "ASSET_RETIRED": "This device is condemned or disposed.",
+      "ASSET_ON_LOAN": "This device is on loan.",
+      "SERIAL_EXISTS": "A device with this serial number already exists.",
+      "PPM_PLAN_REQUIRED": "A critical device needs a PPM plan.",
+      "TICKET_CLOSED": "This job is already closed.",
+      "TICKET_NOT_OPEN": "This job is not open.",
+      "NOT_PROPOSED": "Condemnation has not been proposed.",
+      "NOT_CONDEMNED": "Condemn the device before disposal.",
+      "MAKER_CHECKER": "The person who proposed it cannot approve it."
     }
   }
 }

@@ -159,7 +159,8 @@
     "companies": "कंपनियाँ",
     "ipBillingMasters": "टैरिफ़ व पैकेज",
     "insuranceClaims": "बीमा क्लेम",
-    "insuranceAgeing": "बकाया अवधि"
+    "insuranceAgeing": "बकाया अवधि",
+    "assetReport": "उपकरण ख़राबी बताएँ"
   },
   "dashboard": {
     "welcome": "स्वागत है, {{name}}",
@@ -6501,6 +6502,211 @@
       "onPr": "माँग पत्र में",
       "suggest": "सुझाव",
       "belowSafety": "सुरक्षा स्टॉक से नीचे"
+    }
+  },
+  "assets": {
+    "tabs": {
+      "label": "उपकरण के हिस्से",
+      "register": "रजिस्टर",
+      "tickets": "काम",
+      "ppm": "PPM कैलेंडर",
+      "uptime": "चालू समय",
+      "report": "ख़राबी बताएँ"
+    },
+    "status": {
+      "IN_SERVICE": "चालू",
+      "DOWN": "बंद / ख़राब",
+      "UNDER_REPAIR": "मरम्मत में",
+      "ON_LOAN": "उधार पर",
+      "CONDEMNED": "नाकारा घोषित",
+      "DISPOSED": "निपटाया गया",
+      "OPEN": "खुला",
+      "IN_PROGRESS": "काम चल रहा",
+      "RESOLVED": "ठीक हुआ",
+      "CANCELLED": "रद्द"
+    },
+    "criticality": {
+      "CRITICAL": "अति महत्वपूर्ण",
+      "HIGH": "ऊँची",
+      "NORMAL": "सामान्य"
+    },
+    "priority": {
+      "P1": "P1 · तुरंत",
+      "P2": "P2 · आज",
+      "P3": "P3 · योजना से"
+    },
+    "type": {
+      "BREAKDOWN": "ख़राबी",
+      "PPM": "निवारक रखरखाव",
+      "CALIBRATION": "कैलिब्रेशन"
+    },
+    "cover": {
+      "WARRANTY": "वारंटी",
+      "AMC": "AMC",
+      "CMC": "CMC",
+      "NONE": "कोई कवर नहीं"
+    },
+    "f": {
+      "tag": "टैग",
+      "name": "उपकरण का नाम",
+      "assetType": "प्रकार",
+      "assetTypeHint": "बड़े अक्षरों में, जैसे VENTILATOR, INFUSION_PUMP",
+      "make": "कंपनी",
+      "model": "मॉडल",
+      "serialNo": "सीरियल नं.",
+      "location": "जगह",
+      "criticality": "महत्व",
+      "cost": "क़ीमत",
+      "installedOn": "लगाने की तारीख़",
+      "warrantyTo": "वारंटी कब तक"
+    },
+    "register": {
+      "title": "उपकरण रजिस्टर",
+      "text": "हर बायोमेडिकल उपकरण, उसका टैग, कवर और अगला PPM। QR लेबल छापने के लिए पंक्तियाँ चुनें।",
+      "add": "उपकरण जोड़ें",
+      "addText": "अति महत्वपूर्ण उपकरणों के PPM और कैलिब्रेशन दोनों प्लान होने चाहिए।",
+      "search": "नाम, टैग या सीरियल खोजें",
+      "overdueOnly": "सिर्फ़ देर वाले PPM",
+      "empty": "कोई उपकरण नहीं।",
+      "pickAll": "इस पेज के सब चुनें",
+      "pick": "{{tag}} चुनें",
+      "nextDue": "अगला PPM",
+      "overdue": "देर",
+      "labelsTitle": "QR लेबल",
+      "printLabels_one": "{{count}} QR लेबल छापें",
+      "printLabels_other": "{{count}} QR लेबल छापें",
+      "picked_one": "{{count}} चुना (अधिकतम {{max}})।",
+      "picked_other": "{{count}} चुने (अधिकतम {{max}})।",
+      "clearPicked": "हटाएँ",
+      "save": "उपकरण सहेजें"
+    },
+    "plan": {
+      "ppm": "निवारक रखरखाव प्लान",
+      "cal": "कैलिब्रेशन प्लान",
+      "months": "हर (महीने)",
+      "nextDue": "अगली तारीख़",
+      "checklist": "जाँच सूची",
+      "checklistHint": "हर लाइन में एक जाँच।",
+      "every": "हर",
+      "lastDone": "पिछली बार",
+      "monthsN_one": "{{count}} महीना",
+      "monthsN_other": "{{count}} महीने"
+    },
+    "asset": {
+      "printLabel": "QR लेबल छापें",
+      "cover": "आज मरम्मत कवर",
+      "uptime": "चालू समय, पिछले 12 महीने",
+      "down": "{{time}} बंद",
+      "condemnBy": "{{name}} ने नाकारा घोषित करने का प्रस्ताव दिया",
+      "condemnApproved": "{{name}} ने मंज़ूर किया",
+      "disposedRef": "निपटाया, संदर्भ {{ref}}",
+      "condemn": "नाकारा घोषित करने का प्रस्ताव",
+      "condemnTitle": "{{tag}} नाकारा: मरम्मत क्यों फ़ायदेमंद नहीं?",
+      "proposed": "प्रस्ताव भेजा",
+      "approveCondemn": "नाकारा घोषित करना मंज़ूर करें",
+      "condemned": "उपकरण नाकारा घोषित",
+      "dispose": "निपटान दर्ज करें",
+      "disposeTitle": "{{tag}} का निपटान: बाय-बैक / ई-वेस्ट संदर्भ",
+      "disposed": "निपटान दर्ज",
+      "plans": "रखरखाव प्लान",
+      "addPlan": "प्लान जोड़ें",
+      "noPlans": "अभी कोई प्लान नहीं।",
+      "planSaved": "प्लान सहेजा",
+      "pausePlan": "रोकें",
+      "resumePlan": "फिर शुरू करें",
+      "openTickets": "खुले काम",
+      "noTickets": "कोई खुला काम नहीं।"
+    },
+    "tickets": {
+      "title": "रखरखाव के काम",
+      "text": "बायोमेडिकल इंजीनियरिंग के लिए ख़राबी, PPM और कैलिब्रेशन के काम, सबसे ज़रूरी पहले।",
+      "openOnly": "खुले काम",
+      "type": "प्रकार",
+      "empty": "कोई काम नहीं।",
+      "no": "काम नं.",
+      "asset": "उपकरण",
+      "what": "समस्या / काम",
+      "when": "कब बताया",
+      "dueOn": "तारीख़",
+      "deviceDown": "उपकरण बंद",
+      "respondBy": "जवाब तक",
+      "respond": "काम लें",
+      "responded": "काम लिया",
+      "respondTitle": "काम {{no}} लें",
+      "vendorCall": "वेंडर सर्विस कॉल नं.",
+      "vendorCallHint": "अगर AMC / CMC में वेंडर को बुलाया।",
+      "resolve": "काम बंद करें",
+      "resolved": "काम बंद",
+      "resolveTitle": "काम {{no}} बंद करें",
+      "resolution": "क्या किया",
+      "doneOn": "कब किया",
+      "parts": "लगे पुर्ज़े",
+      "certificate": "कैलिब्रेशन प्रमाणपत्र नं.",
+      "cancelTitle": "काम {{no}} रद्द करें",
+      "cancelConfirm": "काम रद्द करें",
+      "cancelled": "काम रद्द"
+    },
+    "report": {
+      "page": "ख़राबी बताएँ",
+      "text": "उपकरण का QR लेबल स्कैन करें या टैग लिखें, फिर बताएँ क्या ख़राब है।",
+      "scan": "QR स्कैन करें या टैग लिखें",
+      "raise": "ख़राबी बताएँ",
+      "raised": "बायोमेडिकल इंजीनियरिंग को ख़राबी बताई गई",
+      "title": "{{name}} ({{tag}}) में ख़राबी",
+      "symptom": "क्या ख़राब है?",
+      "deviceDown": "उपकरण अभी इस्तेमाल नहीं हो सकता"
+    },
+    "ppm": {
+      "title": "PPM कैलेंडर",
+      "text": "इस महीने के निवारक रखरखाव और कैलिब्रेशन। लाल = देर; ✓ = काम खुला है।",
+      "generate_one": "{{count}} काम बनाएँ",
+      "generate_other": "{{count}} काम बनाएँ",
+      "made_one": "{{count}} काम बना",
+      "made_other": "{{count}} काम बने",
+      "prev": "पिछला महीना",
+      "next": "अगला महीना",
+      "caption": "{{month}} में PPM",
+      "empty": "इस महीने कुछ बाक़ी नहीं।",
+      "legend": "उपकरण खोलने के लिए क्लिक करें।",
+      "short": {
+        "PPM": "PPM",
+        "CALIBRATION": "कैलि."
+      }
+    },
+    "uptime": {
+      "title": "चालू समय रिपोर्ट",
+      "text": "हर उपकरण कितनी देर चालू रहा, ख़राबियाँ और मरम्मत का औसत समय (MTTR)।",
+      "from": "से",
+      "to": "तक",
+      "badRange": "\"से\" तारीख़ \"तक\" से पहले या बराबर हो।",
+      "empty": "इसमें कोई उपकरण नहीं।",
+      "downtime": "बंद समय",
+      "sum": {
+        "assets": "उपकरण",
+        "uptime": "चालू समय",
+        "breakdowns": "ख़राबियाँ",
+        "mttr": "MTTR",
+        "ppm": "समय पर PPM"
+      }
+    },
+    "validation": {
+      "type": "बड़े अक्षर, अंक या अंडरस्कोर, जैसे VENTILATOR",
+      "plan": "1 से 60 महीने और तारीख़ लिखें",
+      "months": "1 से 60 लिखें",
+      "resolution": "क्या किया लिखें (कम से कम 5 अक्षर)",
+      "symptom": "ख़राबी बताएँ (कम से कम 5 अक्षर)"
+    },
+    "errors": {
+      "ASSET_NOT_FOUND": "इस टैग का कोई उपकरण नहीं।",
+      "ASSET_RETIRED": "यह उपकरण नाकारा या निपटाया जा चुका है।",
+      "ASSET_ON_LOAN": "यह उपकरण उधार पर है।",
+      "SERIAL_EXISTS": "इस सीरियल नंबर का उपकरण पहले से है।",
+      "PPM_PLAN_REQUIRED": "अति महत्वपूर्ण उपकरण का PPM प्लान ज़रूरी है।",
+      "TICKET_CLOSED": "यह काम पहले ही बंद है।",
+      "TICKET_NOT_OPEN": "यह काम खुला नहीं है।",
+      "NOT_PROPOSED": "नाकारा घोषित करने का प्रस्ताव नहीं है।",
+      "NOT_CONDEMNED": "निपटान से पहले उपकरण नाकारा घोषित करें।",
+      "MAKER_CHECKER": "जिसने प्रस्ताव दिया, वह मंज़ूर नहीं कर सकता।"
     }
   }
 }
