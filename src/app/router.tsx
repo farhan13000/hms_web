@@ -33,6 +33,12 @@ import { OrderPage as LabOrderPage } from '@/features/lab/OrderPage';
 import { QcPage as LabQcPage } from '@/features/lab/QcPage';
 import { ReceivePage as LabReceivePage } from '@/features/lab/ReceivePage';
 import { ChangePasswordPage } from '@/features/auth/pages/ChangePasswordPage';
+import { BaysPage as ErBaysPage } from '@/features/er/BaysPage';
+import { BoardPage as ErBoardPage } from '@/features/er/BoardPage';
+import { CodePage, CodesListPage } from '@/features/er/CodePages';
+import { MlcListPage, MlcPage } from '@/features/er/MlcPages';
+import { RegisterPage as ErRegisterPage } from '@/features/er/RegisterPage';
+import { VisitPage as ErVisitPage } from '@/features/er/VisitPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
 import { PatientProfilePage } from '@/features/patients/PatientProfilePage';
@@ -169,6 +175,14 @@ export const routes: RouteObject[] = [
               guarded('pharmacy.ip.view', { path: '/pharmacy/ward-stock', element: <WardStockPage /> }),
               guarded('pharmacy.ip.view', { path: '/pharmacy/stores', element: <PharmacyStoresPage /> }),
               guarded('pharmacy.register.view', { path: '/pharmacy/registers', element: <RegistersPage /> }),
+              guarded('er.view', { path: '/er', element: <ErBoardPage /> }),
+              guarded('er.register', { path: '/er/register', element: <ErRegisterPage /> }),
+              guarded('er.view', { path: '/er/visits/:id', element: <ErVisitPage /> }),
+              guarded('er.mlc', { path: '/er/mlc', element: <MlcListPage /> }),
+              guarded('er.mlc', { path: '/er/mlc/:id', element: <MlcPage /> }),
+              guarded('er.view', { path: '/er/codes', element: <CodesListPage /> }),
+              guarded('er.view', { path: '/er/codes/:id', element: <CodePage /> }),
+              guarded('er.master.manage', { path: '/er/bays', element: <ErBaysPage /> }),
               guarded('lab.view', { path: '/lab', element: <LabHomePage /> }),
               guarded('lab.sample.collect', { path: '/lab/collection', element: <LabCollectionPage /> }),
               guarded('lab.sample.receive', { path: '/lab/receive', element: <LabReceivePage /> }),

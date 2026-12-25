@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
 import { LanguageToggle } from '@/components/hms/LanguageToggle';
+import { ActivateCodeButton } from '@/features/er/ActivateCode';
 import { GlobalPatientSearch } from '@/features/patients/GlobalPatientSearch';
 import { Separator } from '@/components/ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
@@ -24,6 +25,7 @@ export function AppShell() {
           <Separator orientation="vertical" className="h-6" />
           <span className="hidden truncate font-semibold md:inline">{hospitalName ?? t('app.fullName')}</span>
           <GlobalPatientSearch />
+          <ActivateCodeButton compact />
           <div className="hidden sm:block">
             <LanguageToggle />
           </div>

@@ -95,7 +95,7 @@ export const MENU: MenuGroup[] = [
       item('mergePatients', '/patients/merge', GitMerge, 'access', 'patient.merge', false),
       item('opd', '/opd', CalendarCheck, 'access', 'opd.view', false),
       item('opdBoard', '/opd/board', Columns3, 'access', 'opd.queue.view', false),
-      item('emergency', '/emergency', Siren, 'clinical', 'er.view'),
+      item('emergency', '/er', Siren, 'clinical', 'er.view', false),
     ],
   },
   {
