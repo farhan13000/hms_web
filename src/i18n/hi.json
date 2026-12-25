@@ -5058,5 +5058,552 @@
         "name": "नाम भरें।"
       }
     }
+  },
+  "ot": {
+    "tabs": {
+      "label": "OT स्क्रीन",
+      "schedule": "शेड्यूल",
+      "request": "नया अनुरोध",
+      "pacu": "रिकवरी (PACU)",
+      "masters": "मास्टर्स"
+    },
+    "status": {
+      "REQUESTED": "अनुरोधित",
+      "SCHEDULED": "शेड्यूल्ड",
+      "PRE_OP_READY": "प्री-ऑप तैयार",
+      "IN_OT": "OT में",
+      "PACU": "रिकवरी में",
+      "DONE": "पूर्ण",
+      "POSTPONED": "स्थगित",
+      "CANCELLED": "रद्द"
+    },
+    "priority": {
+      "EMERGENCY": "आपातकालीन",
+      "URGENT": "तत्काल",
+      "ELECTIVE": "नियोजित"
+    },
+    "side": {
+      "L": "बायाँ",
+      "R": "दायाँ",
+      "BILATERAL": "दोनों तरफ़",
+      "NA": "लागू नहीं"
+    },
+    "anaesthesia": {
+      "GA": "जनरल (GA)",
+      "SA": "स्पाइनल (SA)",
+      "EPIDURAL": "एपिड्यूरल",
+      "BLOCK": "नर्व ब्लॉक",
+      "LA": "लोकल (LA)",
+      "MAC": "सिडेशन (MAC)"
+    },
+    "schedule": {
+      "title": "OT शेड्यूल",
+      "description": "आधे घंटे के हिसाब से थिएटर; बुक, स्थगित या खोलने के लिए केस पर क्लिक करें।",
+      "request": "सर्जरी का अनुरोध",
+      "prevDay": "पिछला दिन",
+      "nextDay": "अगला दिन",
+      "date": "तारीख़",
+      "today": "आज",
+      "calendar": "थिएटर कैलेंडर",
+      "emergency": "आपातकालीन",
+      "noTheatres": "अभी कोई थिएटर नहीं",
+      "noTheatresText": "OT मास्टर्स में थिएटर जोड़ें।",
+      "delayed": "{{m}} मिनट देर",
+      "notReady": "तैयार नहीं",
+      "waiting": "प्रतीक्षा सूची",
+      "waitingCount_one": "प्रतीक्षा सूची ({{count}})",
+      "waitingCount_other": "प्रतीक्षा सूची ({{count}})",
+      "noWaiting": "कोई प्रतीक्षा में नहीं।",
+      "openCase": "केस खोलें",
+      "slot": "थिएटर स्लॉट",
+      "theatre": "थिएटर",
+      "start": "शुरू",
+      "minutes": "मिनट",
+      "book": "स्लॉट बुक करें",
+      "postpone": "स्थगित करें",
+      "cancel": "केस रद्द करें",
+      "postponeTitle": "यह केस स्थगित करें?",
+      "cancelTitle": "यह केस रद्द करें?",
+      "scheduled": "{{no}} बुक हुआ",
+      "postponed": "केस स्थगित",
+      "cancelled": "केस रद्द",
+      "errors": {
+        "slot": "थिएटर, शुरू का समय और कम से कम 5 मिनट चुनें।"
+      }
+    },
+    "readiness": {
+      "title": "तैयारी",
+      "ready": "OT के लिए तैयार",
+      "notReady": "अभी तैयार नहीं"
+    },
+    "request": {
+      "title": "सर्जरी का अनुरोध",
+      "description": "भर्ती मरीज़ के लिए; OT समन्वयक स्लॉट बुक करेगा।",
+      "patient": "भर्ती मरीज़",
+      "change": "बदलें",
+      "findHint": "नाम, UHID या IP नंबर",
+      "admissions": "भर्ती मरीज़",
+      "noAdmissions": "कोई भर्ती मरीज़ नहीं मिला।",
+      "procedure": "प्रोसीजर",
+      "side": "तरफ़",
+      "procedureDetail": "प्रोसीजर विवरण",
+      "diagnosis": "निदान",
+      "surgeon": "सर्जन",
+      "assistant": "सहायक",
+      "anaesthetist": "एनेस्थेटिस्ट",
+      "laterAnaesthetist": "बाद में तय करें",
+      "anaesthesiaType": "एनेस्थीसिया",
+      "priority": "प्राथमिकता",
+      "minutes": "अनुमानित मिनट",
+      "requirements": "विशेष ज़रूरतें",
+      "requirementsHint": "C-आर्म, ब्लड यूनिट, विशेष उपकरण…",
+      "save": "अनुरोध भेजें",
+      "done": "केस {{no}} का अनुरोध हुआ",
+      "errors": {
+        "admission": "भर्ती मरीज़ चुनें।",
+        "procedure": "प्रोसीजर चुनें।",
+        "side": "इस प्रोसीजर के लिए तरफ़ ज़रूरी है।",
+        "surgeon": "सर्जन चुनें।",
+        "minutes": "कम से कम 5 मिनट।"
+      }
+    },
+    "case": {
+      "surgeon": "सर्जन: {{name}}",
+      "anaesthetist": "एनेस्थेटिस्ट: {{name}}",
+      "theatre": "{{theatre}}, {{at}}",
+      "notScheduled": "अभी स्लॉट नहीं",
+      "diagnosis": "निदान: {{text}}",
+      "override": "आपातकालीन छूट: {{reason}} ({{by}} द्वारा)",
+      "missing": "बाकी: {{items}}",
+      "tabs": {
+        "preop": "प्री-ऑप",
+        "who": "WHO चेकलिस्ट",
+        "anaesthesia": "एनेस्थीसिया",
+        "nursing": "गिनती और नोट्स",
+        "implants": "इम्प्लांट और कंज़्यूमेबल"
+      }
+    },
+    "times": {
+      "title": "समय",
+      "IN_OT": "OT में",
+      "INDUCTION": "इंडक्शन",
+      "INCISION": "चीरा",
+      "CLOSURE": "क्लोज़र",
+      "OUT": "OT से बाहर",
+      "saved": "{{event}} दर्ज हुआ",
+      "block": {
+        "recorded": "पहले से दर्ज",
+        "inOtFirst": "मरीज़ अभी OT में नहीं है",
+        "notReady": "OT के लिए तैयार नहीं",
+        "signInFirst": "पहले साइन-इन करें",
+        "timeOutFirst": "चीरा टाइम-आउट के बाद ही",
+        "incisionFirst": "पहले चीरा दर्ज करें",
+        "signOutFirst": "पहले साइन-आउट करें"
+      }
+    },
+    "check": {
+      "done": "{{item}}: हो गया",
+      "na": "{{item}}: लागू नहीं",
+      "naShort": "लागू नहीं"
+    },
+    "pac": {
+      "title": "प्री-एनेस्थेटिक जाँच (PAC)",
+      "asa": "ASA ग्रेड",
+      "asaEmergency": "आपातकालीन (E)",
+      "mallampati": "मलमपति",
+      "difficultAirway": "कठिन एयरवे",
+      "mouthOpening": "मुँह खुलना",
+      "neckMovement": "गर्दन की गति",
+      "comorbidities": "सह-रोग",
+      "comorbiditiesHint": "कॉमा से अलग, जैसे डायबिटीज़, हाई BP",
+      "investigations": "जाँचें",
+      "plan": "एनेस्थीसिया योजना",
+      "fitnessLabel": "फ़िटनेस",
+      "validTill": "मान्य तक",
+      "by": "किसने किया",
+      "none": "अभी PAC नहीं।",
+      "record": "PAC दर्ज करें",
+      "redo": "नया PAC दर्ज करें",
+      "save": "PAC सहेजें",
+      "saved": "PAC सहेजा गया",
+      "fitness": {
+        "FIT": "फ़िट",
+        "FIT_WITH_RISK": "जोखिम के साथ फ़िट",
+        "UNFIT": "अनफ़िट"
+      },
+      "errors": {
+        "required": "ASA, मलमपति और फ़िटनेस ज़रूरी हैं।"
+      }
+    },
+    "preop": {
+      "title": "वार्ड प्री-ऑप चेकलिस्ट",
+      "complete": "पूर्ण",
+      "incomplete": "अधूरी",
+      "npoSince": "कब से कुछ नहीं खाया-पिया",
+      "problems": "अभी बाकी",
+      "by": "आख़िरी बार {{name}} ने सहेजा, {{at}}",
+      "save": "चेकलिस्ट सहेजें",
+      "saved": "प्री-ऑप चेकलिस्ट सहेजी गई",
+      "items": {
+        "identityBandOn": "पहचान बैंड लगा है",
+        "surgeryConsent": "सर्जरी सहमति पर हस्ताक्षर",
+        "anaesthesiaConsent": "एनेस्थीसिया सहमति पर हस्ताक्षर",
+        "bloodConsent": "ब्लड सहमति पर हस्ताक्षर",
+        "siteMarked": "साइट मार्क की गई",
+        "bloodArranged": "ब्लड की व्यवस्था",
+        "investigationsReviewed": "जाँचें देखी गईं",
+        "jewelleryRemoved": "गहने और डेंचर उतारे गए"
+      }
+    },
+    "who": {
+      "stage": {
+        "SIGN_IN": "साइन-इन",
+        "TIME_OUT": "टाइम-आउट",
+        "SIGN_OUT": "साइन-आउट"
+      },
+      "hint": {
+        "SIGN_IN": "इंडक्शन से पहले। रिस्टबैंड स्कैन करें; इससे मरीज़ OT में दर्ज होता है।",
+        "TIME_OUT": "त्वचा पर चीरे से पहले, पूरी टीम के साथ।",
+        "SIGN_OUT": "मरीज़ के OT से जाने से पहले।"
+      },
+      "complete": {
+        "SIGN_IN": "साइन-इन पूरा करें",
+        "TIME_OUT": "टाइम-आउट पूरा करें",
+        "SIGN_OUT": "साइन-आउट पूरा करें"
+      },
+      "items": {
+        "SIGN_IN": {
+          "identityConfirmed": "मरीज़ की पहचान पक्की",
+          "siteConfirmed": "साइट पक्की",
+          "procedureConfirmed": "प्रोसीजर पक्का",
+          "consentConfirmed": "सहमति पक्की",
+          "siteMarked": "साइट मार्क की गई",
+          "anaesthesiaMachineChecked": "एनेस्थीसिया मशीन जाँची गई",
+          "pulseOximeterOn": "पल्स ऑक्सीमीटर चालू और ठीक",
+          "allergyReviewed": "एलर्जी देखी गई",
+          "airwayRiskReviewed": "एयरवे / एस्पिरेशन जोखिम देखा गया",
+          "bloodLossRiskReviewed": "रक्तस्राव का जोखिम देखा गया"
+        },
+        "TIME_OUT": {
+          "teamIntroduced": "टीम ने नाम और भूमिका बताई",
+          "identityConfirmed": "मरीज़ की पहचान पक्की",
+          "siteConfirmed": "साइट पक्की",
+          "procedureConfirmed": "प्रोसीजर पक्का",
+          "antibioticGiven": "पिछले 60 मिनट में एंटीबायोटिक दी गई",
+          "criticalEventsDiscussed": "गंभीर घटनाओं पर चर्चा",
+          "sterilityConfirmed": "स्टेरिलिटी पक्की",
+          "imagingDisplayed": "ज़रूरी इमेजिंग दिखाई गई"
+        },
+        "SIGN_OUT": {
+          "procedureRecorded": "प्रोसीजर का नाम दर्ज",
+          "countsCorrect": "उपकरण, स्वैब और सुई की गिनती सही",
+          "specimenLabelled": "नमूनों पर लेबल",
+          "equipmentProblemsAddressed": "उपकरण की समस्याएँ सुलझाई गईं",
+          "recoveryConcernsReviewed": "रिकवरी की चिंताएँ देखी गईं"
+        }
+      },
+      "completedBy": "{{name}} ने पूरा किया, {{at}}",
+      "teamList": "टीम: {{team}}",
+      "scan": "मरीज़ का रिस्टबैंड स्कैन करें",
+      "scanHint": "UHID या IP नंबर",
+      "scanOk": "{{name}} से मेल खाता है",
+      "scanWrong": "यह मरीज़ नहीं है। रुकें और पहचान जाँचें।",
+      "antibioticAt": "एंटीबायोटिक कब दी",
+      "now": "अभी",
+      "team": "टीम",
+      "memberName": "टीम सदस्य {{n}} का नाम",
+      "memberRole": "टीम सदस्य {{n}} की भूमिका",
+      "removeMember": "टीम सदस्य {{n}} हटाएँ",
+      "addMember": "टीम सदस्य जोड़ें",
+      "roles": {
+        "surgeon": "सर्जन",
+        "anaesthetist": "एनेस्थेटिस्ट",
+        "nurse": "स्क्रब नर्स"
+      },
+      "emergencyReason": "आपातकालीन कारण (तैयार न होने पर भी आगे बढ़ें)",
+      "notReady": "तैयार नहीं: {{items}}",
+      "noSlot": "इस केस का अभी थिएटर स्लॉट नहीं है।",
+      "signOutLocked": "साइन-आउट बंद है",
+      "blockers": "क्या बाकी है",
+      "closureFirst": "क्लोज़र का समय दर्ज करें।",
+      "saved": "{{stage}} पूरा",
+      "errors": {
+        "unanswered_one": "{{count}} आइटम का जवाब नहीं दिया गया।",
+        "unanswered_other": "{{count}} आइटम का जवाब नहीं दिया गया।",
+        "team": "कम से कम एक टीम सदस्य जोड़ें।",
+        "scan": "पहले रिस्टबैंड स्कैन करें।",
+        "antibiotic": "एंटीबायोटिक कब दी गई?",
+        "override": "आपातकालीन कारण लिखें।"
+      }
+    },
+    "addenda": {
+      "title": "परिशिष्ट",
+      "item": "{{name}}, {{at}}:",
+      "add": "परिशिष्ट जोड़ें",
+      "save": "जोड़ें",
+      "saved": "परिशिष्ट जोड़ा गया"
+    },
+    "anaes": {
+      "title": "एनेस्थीसिया रिकॉर्ड",
+      "signedBy": "{{name}} ने हस्ताक्षर किए, {{at}}",
+      "sign": "रिकॉर्ड पर हस्ताक्षर",
+      "empty": "अभी कोई एंट्री नहीं।",
+      "add": "रिकॉर्ड में जोड़ें",
+      "quick": "आम दवाएँ (एक टैप)",
+      "drugGiven": "{{drug}} दर्ज हुई",
+      "added": "एंट्री जोड़ी गई",
+      "entryKind": "एंट्री",
+      "addEntry": "एंट्री जोड़ें",
+      "signTitle": "एनेस्थीसिया रिकॉर्ड पर हस्ताक्षर करें?",
+      "signText": "हस्ताक्षर के बाद बदलाव केवल परिशिष्ट से।",
+      "signed": "एनेस्थीसिया रिकॉर्ड पर हस्ताक्षर हुए",
+      "kind": {
+        "DRUG": "दवा",
+        "VITALS": "वाइटल्स",
+        "AIRWAY": "एयरवे",
+        "FLUID": "फ़्लूइड",
+        "BLOOD": "ब्लड",
+        "LOSS": "हानि",
+        "EVENT": "घटना"
+      },
+      "f": {
+        "drug": "दवा",
+        "dose": "खुराक",
+        "unit": "इकाई",
+        "route": "मार्ग",
+        "hr": "नाड़ी",
+        "sbp": "सिस्टोलिक BP",
+        "dbp": "डायस्टोलिक BP",
+        "spo2": "SpO2",
+        "etco2": "EtCO2",
+        "temp": "तापमान",
+        "device": "उपकरण",
+        "size": "साइज़",
+        "grade": "ग्रेड",
+        "name": "नाम",
+        "volumeMl": "मात्रा (ml)",
+        "lossKind": "हानि (ब्लड, यूरिन…)",
+        "event": "घटना",
+        "action": "की गई कार्रवाई"
+      },
+      "errors": {
+        "drug": "दवा, खुराक, इकाई और मार्ग ज़रूरी हैं।",
+        "vitals": "कम से कम एक वाइटल भरें।",
+        "airway": "एयरवे उपकरण भरें।",
+        "volume": "नाम और मात्रा ज़रूरी हैं।",
+        "event": "घटना लिखें।"
+      }
+    },
+    "counts": {
+      "title": "गिनती",
+      "kind": "प्रकार",
+      "item": "आइटम",
+      "start": "शुरू",
+      "added": "जोड़ा",
+      "final": "अंतिम",
+      "kindN": "पंक्ति {{n}} प्रकार",
+      "itemN": "पंक्ति {{n}} आइटम",
+      "startN": "पंक्ति {{n}} शुरू",
+      "addedN": "पंक्ति {{n}} जोड़ा",
+      "finalN": "पंक्ति {{n}} अंतिम",
+      "kinds": {
+        "SWAB": "स्वैब",
+        "NEEDLE": "सुई",
+        "INSTRUMENT": "उपकरण"
+      },
+      "mismatch": "गिनती मेल नहीं खाती: {{items}}। साइन-आउट से पहले दोबारा गिनें।",
+      "addRow": "पंक्ति जोड़ें",
+      "save": "गिनती सहेजें",
+      "saved": "गिनती सहेजी गई",
+      "errors": {
+        "start": "{{item}} की शुरू की गिनती नहीं है।",
+        "empty": "कम से कम एक आइटम भरें।"
+      }
+    },
+    "specimens": {
+      "title": "नमूने",
+      "none": "कोई नमूना नहीं।",
+      "hpe": "हिस्टोपैथोलॉजी",
+      "labelled": "लेबल लगा",
+      "unlabelled": "लेबल नहीं",
+      "description": "नमूना",
+      "site": "साइट",
+      "add": "नमूना जोड़ें",
+      "saved": "नमूना जोड़ा गया"
+    },
+    "notes": {
+      "title": "नोट्स",
+      "none": "अभी कोई नोट नहीं।",
+      "add": "नया नोट",
+      "save": "नोट जोड़ें",
+      "saved": "नोट जोड़ा गया"
+    },
+    "implants": {
+      "title": "इम्प्लांट",
+      "none": "कोई इम्प्लांट नहीं।",
+      "lotSerial": "लॉट {{lot}} · सीरियल {{serial}}",
+      "manualBy": "हाथ से भरा, गवाह {{name}}",
+      "consignment": "कंसाइनमेंट",
+      "sticker": "स्टिकर फ़ोटो",
+      "addSticker": "स्टिकर फ़ोटो जोड़ें",
+      "add": "इम्प्लांट जोड़ें",
+      "manual": "बारकोड स्कैन नहीं हो रहा: हाथ से भरें (गवाह ज़रूरी)",
+      "scan": "इम्प्लांट बारकोड स्कैन करें",
+      "scanned": "{{code}} स्कैन हुआ",
+      "findItem": "OT स्टोर में इम्प्लांट खोजें",
+      "noStore": "इस थिएटर का OT स्टोर सेट नहीं है।",
+      "lot": "लॉट",
+      "serial": "सीरियल",
+      "witness": "गवाह",
+      "witnessHint": "दूसरा स्टाफ़ सदस्य अपने साइन-इन से पुष्टि करे।",
+      "witnessUser": "गवाह का यूज़रनेम",
+      "witnessPassword": "गवाह का पासवर्ड",
+      "save": "इम्प्लांट सहेजें",
+      "saved": "इम्प्लांट दर्ज हुआ",
+      "stickerSaved": "स्टिकर फ़ोटो सहेजी गई",
+      "errors": {
+        "item": "इम्प्लांट स्कैन करें या चुनें।",
+        "lot": "लॉट नंबर भरें।",
+        "witness": "गवाह को साइन-इन करना होगा।",
+        "jpeg": "स्टिकर फ़ोटो JPEG होनी चाहिए।"
+      }
+    },
+    "consumables": {
+      "title": "कंज़्यूमेबल",
+      "none": "अभी कुछ इस्तेमाल नहीं हुआ।",
+      "add": "कंज़्यूमेबल जोड़ें",
+      "find": "OT स्टोर में खोजें",
+      "qty": "मात्रा",
+      "save": "जोड़ें",
+      "saved": "कंज़्यूमेबल जोड़ा गया",
+      "errors": {
+        "item": "आइटम चुनें।",
+        "qty": "0 से ज़्यादा मात्रा भरें।"
+      }
+    },
+    "pacu": {
+      "title": "रिकवरी (PACU)",
+      "description": "मरीज़ के वार्ड या ICU जाने लायक होने तक Aldrete और दर्द।",
+      "empty": "रिकवरी में कोई नहीं",
+      "emptyText": "OT से निकलने के बाद मरीज़ यहाँ दिखते हैं।",
+      "list": "रिकवरी में मरीज़",
+      "scores": "स्कोर",
+      "noScores": "अभी कोई स्कोर नहीं।",
+      "aldreteN": "Aldrete {{n}}/10",
+      "painN": "दर्द {{n}}/10",
+      "score": "नया स्कोर",
+      "parts": {
+        "activity": "गतिविधि",
+        "respiration": "श्वसन",
+        "circulation": "रक्त संचार",
+        "consciousness": "चेतना",
+        "saturation": "ऑक्सीजन सैचुरेशन"
+      },
+      "partScore": "{{part}} {{n}}",
+      "totalPending": "पाँचों हिस्सों का स्कोर दें",
+      "pain": "दर्द (0-10)",
+      "note": "नोट",
+      "saveScore": "स्कोर सहेजें",
+      "saved": "स्कोर सहेजा गया",
+      "discharge": "रिकवरी से भेजें",
+      "ready": "तैयार",
+      "notReadyShort": "तैयार नहीं",
+      "notReady": "आख़िरी स्कोर में Aldrete 9 या ज़्यादा और दर्द 4 या कम होना चाहिए।",
+      "destination": "कहाँ जा रहे हैं",
+      "dest": {
+        "WARD": "वार्ड",
+        "ICU": "ICU"
+      },
+      "icuWard": "ICU",
+      "sbar": {
+        "situation": "स्थिति",
+        "background": "पृष्ठभूमि",
+        "assessment": "आकलन",
+        "recommendation": "सिफ़ारिश"
+      },
+      "sendOut": "भेजें",
+      "discharged": "{{name}} को रिकवरी से भेजा गया",
+      "errors": {
+        "aldrete": "Aldrete के पाँचों हिस्सों का स्कोर दें।",
+        "pain": "दर्द 0 से 10 है।",
+        "icu": "ICU चुनें।",
+        "situation": "हैंडओवर के लिए स्थिति लिखें।"
+      }
+    },
+    "masters": {
+      "title": "OT मास्टर्स",
+      "description": "थिएटर, फ़ीस के साथ प्रोसीजर, और कौन ऑपरेट कर सकता है।",
+      "theatres": "थिएटर",
+      "procedures": "प्रोसीजर",
+      "privileges": "सर्जन अधिकार",
+      "code": "कोड",
+      "name": "नाम",
+      "complex": "कॉम्प्लेक्स",
+      "store": "OT स्टोर",
+      "storeOf": "{{name}} का OT स्टोर",
+      "noStore": "कोई स्टोर नहीं",
+      "status": "स्थिति",
+      "activate": "सक्रिय करें",
+      "deactivate": "निष्क्रिय करें",
+      "emergencyReserved": "आपातकाल के लिए आरक्षित",
+      "addTheatre": "थिएटर जोड़ें",
+      "theatreAdded": "थिएटर जोड़ा गया",
+      "saved": "सहेजा गया",
+      "minutes": "मिनट",
+      "fees": "फ़ीस सेवाएँ",
+      "sided": "तरफ़ ज़रूरी",
+      "implant": "इम्प्लांट अपेक्षित",
+      "surgeonFee": "सर्जन फ़ीस सेवा",
+      "anaesthetistFee": "एनेस्थेटिस्ट फ़ीस सेवा",
+      "addProcedure": "प्रोसीजर जोड़ें",
+      "procedureAdded": "प्रोसीजर जोड़ा गया",
+      "doctor": "सर्जन",
+      "grant": "अधिकार दें",
+      "granted": "अधिकार दिया गया",
+      "noPrivileges": "अभी कोई अधिकार नहीं।",
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय",
+      "revoke": "वापस लें",
+      "restore": "बहाल करें",
+      "errors": {
+        "codeName": "कोड और नाम ज़रूरी हैं।",
+        "privilege": "सर्जन और प्रोसीजर चुनें।"
+      }
+    },
+    "errors": {
+      "OT_SLOT_CONFLICT": "यह स्लॉट टकराता है: {{detail}}",
+      "PREOP_NOT_READY": "OT के लिए तैयार नहीं: {{detail}}",
+      "PATIENT_MISMATCH": "गलत मरीज़! रिस्टबैंड इस केस से मेल नहीं खाता। रुकें और पहचान जाँचें।",
+      "SIGN_IN_PENDING": "पहले साइन-इन करें।",
+      "TIME_OUT_PENDING": "टाइम-आउट से पहले चीरा नहीं।",
+      "INCISION_PENDING": "पहले चीरा दर्ज करें।",
+      "CLOSURE_PENDING": "पहले क्लोज़र का समय दर्ज करें।",
+      "SIGN_OUT_PENDING": "साइन-आउट के बिना कोई मरीज़ OT से नहीं जाता।",
+      "STAGE_DONE": "यह चेकलिस्ट चरण पहले ही पूरा है।",
+      "STAGE_NOT_DONE": "वह चेकलिस्ट चरण अभी पूरा नहीं है।",
+      "TIME_RECORDED": "यह समय पहले से दर्ज है।",
+      "COUNT_MISSING": "पहले अंतिम गिनती भरें।",
+      "COUNT_MISMATCH": "गिनती मेल नहीं खाती: {{detail}}",
+      "SPECIMEN_UNLABELLED": "एक नमूने पर लेबल नहीं है।",
+      "IMPLANT_MISSING": "इस प्रोसीजर में इम्प्लांट अपेक्षित है: पहले स्कैन करें।",
+      "IMPLANT_DUPLICATE": "यह इम्प्लांट पहले से दर्ज है।",
+      "LOT_NOT_FOUND": "यह लॉट OT स्टोर में नहीं है।",
+      "ITEM_NOT_FOUND": "आइटम नहीं मिला।",
+      "WITNESS_INVALID": "गवाह का साइन-इन गलत है।",
+      "WITNESS_SAME_USER": "गवाह कोई और होना चाहिए।",
+      "RECORD_SIGNED": "रिकॉर्ड पर हस्ताक्षर हो चुके: परिशिष्ट जोड़ें।",
+      "RECORD_NOT_SIGNED": "हस्ताक्षर होने तक सीधे एंट्री जोड़ें।",
+      "RECORD_EMPTY": "रिकॉर्ड में कोई एंट्री नहीं है।",
+      "SIGNED_OUT": "साइन-आउट हो चुका: यह रिकॉर्ड बंद है।",
+      "PACU_NOT_READY": "रिकवरी से जाने के लिए तैयार नहीं: {{detail}}",
+      "NOT_PRIVILEGED": "इस सर्जन को इस प्रोसीजर का अधिकार नहीं है।",
+      "ADMISSION_NOT_ACTIVE": "भर्ती सक्रिय नहीं है।",
+      "DOCTOR_NOT_FOUND": "डॉक्टर नहीं मिला।",
+      "THEATRE_CODE_EXISTS": "इस कोड का थिएटर पहले से है।",
+      "PROCEDURE_CODE_EXISTS": "इस कोड का प्रोसीजर पहले से है।",
+      "STORE_NOT_OT": "एक सक्रिय OT स्टोर चुनें।",
+      "THEATRE_NO_STORE": "इस थिएटर का OT स्टोर सेट नहीं है।",
+      "FILE_EMPTY": "फ़ाइल खाली है।"
+    }
   }
 }

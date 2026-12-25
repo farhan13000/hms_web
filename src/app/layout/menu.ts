@@ -114,7 +114,7 @@ export const MENU: MenuGroup[] = [
         'pharmacy.indent.receive',
         false,
       ),
-      item('ot', '/ot', Scissors, 'clinical', 'ot.view'),
+      item('ot', '/ot', Scissors, 'clinical', 'ot.view', false),
       item('icu', '/icu', Activity, 'clinical', 'icu.view'),
     ],
   },

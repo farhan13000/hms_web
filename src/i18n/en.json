@@ -5058,5 +5058,552 @@
         "name": "Enter a name."
       }
     }
+  },
+  "ot": {
+    "tabs": {
+      "label": "OT screens",
+      "schedule": "Schedule",
+      "request": "New request",
+      "pacu": "Recovery (PACU)",
+      "masters": "Masters"
+    },
+    "status": {
+      "REQUESTED": "Requested",
+      "SCHEDULED": "Scheduled",
+      "PRE_OP_READY": "Pre-op ready",
+      "IN_OT": "In OT",
+      "PACU": "In recovery",
+      "DONE": "Done",
+      "POSTPONED": "Postponed",
+      "CANCELLED": "Cancelled"
+    },
+    "priority": {
+      "EMERGENCY": "Emergency",
+      "URGENT": "Urgent",
+      "ELECTIVE": "Elective"
+    },
+    "side": {
+      "L": "Left",
+      "R": "Right",
+      "BILATERAL": "Both sides",
+      "NA": "Not applicable"
+    },
+    "anaesthesia": {
+      "GA": "General (GA)",
+      "SA": "Spinal (SA)",
+      "EPIDURAL": "Epidural",
+      "BLOCK": "Nerve block",
+      "LA": "Local (LA)",
+      "MAC": "Sedation (MAC)"
+    },
+    "schedule": {
+      "title": "OT schedule",
+      "description": "Theatres by the half hour; click a case to book, postpone or open it.",
+      "request": "Request surgery",
+      "prevDay": "Previous day",
+      "nextDay": "Next day",
+      "date": "Date",
+      "today": "Today",
+      "calendar": "Theatre calendar",
+      "emergency": "Emergency",
+      "noTheatres": "No theatres yet",
+      "noTheatresText": "Add theatres under OT masters.",
+      "delayed": "{{m}} min late",
+      "notReady": "not ready",
+      "waiting": "Waiting list",
+      "waitingCount_one": "Waiting list ({{count}})",
+      "waitingCount_other": "Waiting list ({{count}})",
+      "noWaiting": "Nobody is waiting.",
+      "openCase": "Open case",
+      "slot": "Theatre slot",
+      "theatre": "Theatre",
+      "start": "Start",
+      "minutes": "Minutes",
+      "book": "Book slot",
+      "postpone": "Postpone",
+      "cancel": "Cancel case",
+      "postponeTitle": "Postpone this case?",
+      "cancelTitle": "Cancel this case?",
+      "scheduled": "{{no}} booked",
+      "postponed": "Case postponed",
+      "cancelled": "Case cancelled",
+      "errors": {
+        "slot": "Choose a theatre, a start time and at least 5 minutes."
+      }
+    },
+    "readiness": {
+      "title": "Readiness",
+      "ready": "Ready for the OT",
+      "notReady": "Not ready yet"
+    },
+    "request": {
+      "title": "Request surgery",
+      "description": "For an admitted patient; the OT coordinator books the slot.",
+      "patient": "Admitted patient",
+      "change": "Change",
+      "findHint": "Name, UHID or IP number",
+      "admissions": "Admitted patients",
+      "noAdmissions": "No admitted patient matches.",
+      "procedure": "Procedure",
+      "side": "Side",
+      "procedureDetail": "Procedure detail",
+      "diagnosis": "Diagnosis",
+      "surgeon": "Surgeon",
+      "assistant": "Assistant",
+      "anaesthetist": "Anaesthetist",
+      "laterAnaesthetist": "Decide later",
+      "anaesthesiaType": "Anaesthesia",
+      "priority": "Priority",
+      "minutes": "Expected minutes",
+      "requirements": "Special requirements",
+      "requirementsHint": "C-arm, blood units, special instruments…",
+      "save": "Send request",
+      "done": "Case {{no}} requested",
+      "errors": {
+        "admission": "Choose the admitted patient.",
+        "procedure": "Choose the procedure.",
+        "side": "This procedure needs a side.",
+        "surgeon": "Choose the surgeon.",
+        "minutes": "At least 5 minutes."
+      }
+    },
+    "case": {
+      "surgeon": "Surgeon: {{name}}",
+      "anaesthetist": "Anaesthetist: {{name}}",
+      "theatre": "{{theatre}} at {{at}}",
+      "notScheduled": "No slot yet",
+      "diagnosis": "Diagnosis: {{text}}",
+      "override": "Emergency override: {{reason}} (by {{by}})",
+      "missing": "Missing: {{items}}",
+      "tabs": {
+        "preop": "Pre-op",
+        "who": "WHO checklist",
+        "anaesthesia": "Anaesthesia",
+        "nursing": "Counts & notes",
+        "implants": "Implants & consumables"
+      }
+    },
+    "times": {
+      "title": "Times",
+      "IN_OT": "In OT",
+      "INDUCTION": "Induction",
+      "INCISION": "Incision",
+      "CLOSURE": "Closure",
+      "OUT": "Out of OT",
+      "saved": "{{event}} recorded",
+      "block": {
+        "recorded": "Already recorded",
+        "inOtFirst": "The patient is not in the OT yet",
+        "notReady": "Not ready for the OT",
+        "signInFirst": "Do the sign-in first",
+        "timeOutFirst": "Incision opens after the time-out",
+        "incisionFirst": "Record the incision first",
+        "signOutFirst": "Do the sign-out first"
+      }
+    },
+    "check": {
+      "done": "{{item}}: done",
+      "na": "{{item}}: not applicable",
+      "naShort": "N/A"
+    },
+    "pac": {
+      "title": "Pre-anaesthetic check (PAC)",
+      "asa": "ASA grade",
+      "asaEmergency": "Emergency (E)",
+      "mallampati": "Mallampati",
+      "difficultAirway": "Difficult airway",
+      "mouthOpening": "Mouth opening",
+      "neckMovement": "Neck movement",
+      "comorbidities": "Comorbidities",
+      "comorbiditiesHint": "Comma separated, e.g. diabetes, hypertension",
+      "investigations": "Investigations",
+      "plan": "Anaesthesia plan",
+      "fitnessLabel": "Fitness",
+      "validTill": "Valid till",
+      "by": "Done by",
+      "none": "No PAC yet.",
+      "record": "Record PAC",
+      "redo": "Record a new PAC",
+      "save": "Save PAC",
+      "saved": "PAC saved",
+      "fitness": {
+        "FIT": "Fit",
+        "FIT_WITH_RISK": "Fit with risk",
+        "UNFIT": "Unfit"
+      },
+      "errors": {
+        "required": "ASA, Mallampati and fitness are needed."
+      }
+    },
+    "preop": {
+      "title": "Ward pre-op checklist",
+      "complete": "Complete",
+      "incomplete": "Incomplete",
+      "npoSince": "Nil by mouth since",
+      "problems": "Still missing",
+      "by": "Last saved by {{name}}, {{at}}",
+      "save": "Save checklist",
+      "saved": "Pre-op checklist saved",
+      "items": {
+        "identityBandOn": "Identity band on",
+        "surgeryConsent": "Surgery consent signed",
+        "anaesthesiaConsent": "Anaesthesia consent signed",
+        "bloodConsent": "Blood consent signed",
+        "siteMarked": "Site marked",
+        "bloodArranged": "Blood arranged",
+        "investigationsReviewed": "Investigations reviewed",
+        "jewelleryRemoved": "Jewellery and dentures removed"
+      }
+    },
+    "who": {
+      "stage": {
+        "SIGN_IN": "Sign-in",
+        "TIME_OUT": "Time-out",
+        "SIGN_OUT": "Sign-out"
+      },
+      "hint": {
+        "SIGN_IN": "Before induction. Scan the wristband; this takes the patient into the OT.",
+        "TIME_OUT": "Before the skin incision, with the whole team.",
+        "SIGN_OUT": "Before the patient leaves the OT."
+      },
+      "complete": {
+        "SIGN_IN": "Complete sign-in",
+        "TIME_OUT": "Complete time-out",
+        "SIGN_OUT": "Complete sign-out"
+      },
+      "items": {
+        "SIGN_IN": {
+          "identityConfirmed": "Patient identity confirmed",
+          "siteConfirmed": "Site confirmed",
+          "procedureConfirmed": "Procedure confirmed",
+          "consentConfirmed": "Consent confirmed",
+          "siteMarked": "Site marked",
+          "anaesthesiaMachineChecked": "Anaesthesia machine checked",
+          "pulseOximeterOn": "Pulse oximeter on and working",
+          "allergyReviewed": "Allergies reviewed",
+          "airwayRiskReviewed": "Airway / aspiration risk reviewed",
+          "bloodLossRiskReviewed": "Blood loss risk reviewed"
+        },
+        "TIME_OUT": {
+          "teamIntroduced": "Team introduced by name and role",
+          "identityConfirmed": "Patient identity confirmed",
+          "siteConfirmed": "Site confirmed",
+          "procedureConfirmed": "Procedure confirmed",
+          "antibioticGiven": "Antibiotic given in the last 60 minutes",
+          "criticalEventsDiscussed": "Critical events discussed",
+          "sterilityConfirmed": "Sterility confirmed",
+          "imagingDisplayed": "Essential imaging displayed"
+        },
+        "SIGN_OUT": {
+          "procedureRecorded": "Procedure name recorded",
+          "countsCorrect": "Instrument, swab and needle counts correct",
+          "specimenLabelled": "Specimens labelled",
+          "equipmentProblemsAddressed": "Equipment problems addressed",
+          "recoveryConcernsReviewed": "Recovery concerns reviewed"
+        }
+      },
+      "completedBy": "Completed by {{name}}, {{at}}",
+      "teamList": "Team: {{team}}",
+      "scan": "Scan the patient wristband",
+      "scanHint": "UHID or IP number",
+      "scanOk": "Matches {{name}}",
+      "scanWrong": "Not this patient. Stop and check identity.",
+      "antibioticAt": "Antibiotic given at",
+      "now": "Now",
+      "team": "Team",
+      "memberName": "Team member {{n}} name",
+      "memberRole": "Team member {{n}} role",
+      "removeMember": "Remove team member {{n}}",
+      "addMember": "Add team member",
+      "roles": {
+        "surgeon": "Surgeon",
+        "anaesthetist": "Anaesthetist",
+        "nurse": "Scrub nurse"
+      },
+      "emergencyReason": "Emergency reason (go ahead although not ready)",
+      "notReady": "Not ready: {{items}}",
+      "noSlot": "This case has no theatre slot yet.",
+      "signOutLocked": "Sign-out is locked",
+      "blockers": "What is left",
+      "closureFirst": "Record the closure time.",
+      "saved": "{{stage}} done",
+      "errors": {
+        "unanswered_one": "{{count}} item is not answered.",
+        "unanswered_other": "{{count}} items are not answered.",
+        "team": "Add at least one team member.",
+        "scan": "Scan the wristband first.",
+        "antibiotic": "When was the antibiotic given?",
+        "override": "Give the emergency reason."
+      }
+    },
+    "addenda": {
+      "title": "Addenda",
+      "item": "{{name}}, {{at}}:",
+      "add": "Add an addendum",
+      "save": "Add",
+      "saved": "Addendum added"
+    },
+    "anaes": {
+      "title": "Anaesthesia record",
+      "signedBy": "Signed by {{name}}, {{at}}",
+      "sign": "Sign record",
+      "empty": "No entries yet.",
+      "add": "Add to the record",
+      "quick": "Common drugs (one tap)",
+      "drugGiven": "{{drug}} recorded",
+      "added": "Entry added",
+      "entryKind": "Entry",
+      "addEntry": "Add entry",
+      "signTitle": "Sign the anaesthesia record?",
+      "signText": "After signing, changes go in only as addenda.",
+      "signed": "Anaesthesia record signed",
+      "kind": {
+        "DRUG": "Drug",
+        "VITALS": "Vitals",
+        "AIRWAY": "Airway",
+        "FLUID": "Fluid",
+        "BLOOD": "Blood",
+        "LOSS": "Loss",
+        "EVENT": "Event"
+      },
+      "f": {
+        "drug": "Drug",
+        "dose": "Dose",
+        "unit": "Unit",
+        "route": "Route",
+        "hr": "Pulse",
+        "sbp": "Systolic BP",
+        "dbp": "Diastolic BP",
+        "spo2": "SpO2",
+        "etco2": "EtCO2",
+        "temp": "Temp",
+        "device": "Device",
+        "size": "Size",
+        "grade": "Grade",
+        "name": "Name",
+        "volumeMl": "Volume (ml)",
+        "lossKind": "Loss (blood, urine…)",
+        "event": "Event",
+        "action": "Action taken"
+      },
+      "errors": {
+        "drug": "Drug, dose, unit and route are needed.",
+        "vitals": "Enter at least one vital.",
+        "airway": "Enter the airway device.",
+        "volume": "Name and volume are needed.",
+        "event": "Describe the event."
+      }
+    },
+    "counts": {
+      "title": "Counts",
+      "kind": "Kind",
+      "item": "Item",
+      "start": "Start",
+      "added": "Added",
+      "final": "Final",
+      "kindN": "Row {{n}} kind",
+      "itemN": "Row {{n}} item",
+      "startN": "Row {{n}} start",
+      "addedN": "Row {{n}} added",
+      "finalN": "Row {{n}} final",
+      "kinds": {
+        "SWAB": "Swab",
+        "NEEDLE": "Needle",
+        "INSTRUMENT": "Instrument"
+      },
+      "mismatch": "Count mismatch: {{items}}. Recount before the sign-out.",
+      "addRow": "Add row",
+      "save": "Save counts",
+      "saved": "Counts saved",
+      "errors": {
+        "start": "Start count for {{item}} is missing.",
+        "empty": "Enter at least one item."
+      }
+    },
+    "specimens": {
+      "title": "Specimens",
+      "none": "No specimens.",
+      "hpe": "Histopathology",
+      "labelled": "Labelled",
+      "unlabelled": "Not labelled",
+      "description": "Specimen",
+      "site": "Site",
+      "add": "Add specimen",
+      "saved": "Specimen added"
+    },
+    "notes": {
+      "title": "Notes",
+      "none": "No notes yet.",
+      "add": "New note",
+      "save": "Add note",
+      "saved": "Note added"
+    },
+    "implants": {
+      "title": "Implants",
+      "none": "No implants.",
+      "lotSerial": "Lot {{lot}} · Serial {{serial}}",
+      "manualBy": "typed in, witness {{name}}",
+      "consignment": "Consignment",
+      "sticker": "Sticker photo",
+      "addSticker": "Add sticker photo",
+      "add": "Add implant",
+      "manual": "Barcode will not scan: type it in (needs a witness)",
+      "scan": "Scan the implant barcode",
+      "scanned": "Scanned {{code}}",
+      "findItem": "Find the implant in the OT store",
+      "noStore": "This theatre has no OT store set.",
+      "lot": "Lot",
+      "serial": "Serial",
+      "witness": "Witness",
+      "witnessHint": "A second staff member confirms with their own sign-in.",
+      "witnessUser": "Witness username",
+      "witnessPassword": "Witness password",
+      "save": "Save implant",
+      "saved": "Implant recorded",
+      "stickerSaved": "Sticker photo saved",
+      "errors": {
+        "item": "Scan or choose the implant.",
+        "lot": "Enter the lot number.",
+        "witness": "The witness must sign in.",
+        "jpeg": "The sticker photo must be a JPEG."
+      }
+    },
+    "consumables": {
+      "title": "Consumables",
+      "none": "Nothing used yet.",
+      "add": "Add consumable",
+      "find": "Find in the OT store",
+      "qty": "Quantity",
+      "save": "Add",
+      "saved": "Consumable added",
+      "errors": {
+        "item": "Choose the item.",
+        "qty": "Enter a quantity above 0."
+      }
+    },
+    "pacu": {
+      "title": "Recovery (PACU)",
+      "description": "Aldrete and pain until the patient is ready to go to the ward or ICU.",
+      "empty": "Nobody in recovery",
+      "emptyText": "Patients appear here after leaving the OT.",
+      "list": "Patients in recovery",
+      "scores": "Scores",
+      "noScores": "No score yet.",
+      "aldreteN": "Aldrete {{n}}/10",
+      "painN": "Pain {{n}}/10",
+      "score": "New score",
+      "parts": {
+        "activity": "Activity",
+        "respiration": "Respiration",
+        "circulation": "Circulation",
+        "consciousness": "Consciousness",
+        "saturation": "Oxygen saturation"
+      },
+      "partScore": "{{part}} {{n}}",
+      "totalPending": "Score all five parts",
+      "pain": "Pain (0-10)",
+      "note": "Note",
+      "saveScore": "Save score",
+      "saved": "Score saved",
+      "discharge": "Send out of recovery",
+      "ready": "Ready",
+      "notReadyShort": "Not ready",
+      "notReady": "Needs Aldrete 9 or more and pain 4 or less on the last score.",
+      "destination": "Going to",
+      "dest": {
+        "WARD": "Ward",
+        "ICU": "ICU"
+      },
+      "icuWard": "ICU",
+      "sbar": {
+        "situation": "Situation",
+        "background": "Background",
+        "assessment": "Assessment",
+        "recommendation": "Recommendation"
+      },
+      "sendOut": "Send out",
+      "discharged": "{{name}} sent out of recovery",
+      "errors": {
+        "aldrete": "Score all five Aldrete parts.",
+        "pain": "Pain is 0 to 10.",
+        "icu": "Choose the ICU.",
+        "situation": "Write the situation for the handover."
+      }
+    },
+    "masters": {
+      "title": "OT masters",
+      "description": "Theatres, procedures with their fees, and who may operate.",
+      "theatres": "Theatres",
+      "procedures": "Procedures",
+      "privileges": "Surgeon privileges",
+      "code": "Code",
+      "name": "Name",
+      "complex": "Complex",
+      "store": "OT store",
+      "storeOf": "OT store of {{name}}",
+      "noStore": "No store",
+      "status": "Status",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "emergencyReserved": "Reserved for emergencies",
+      "addTheatre": "Add theatre",
+      "theatreAdded": "Theatre added",
+      "saved": "Saved",
+      "minutes": "Minutes",
+      "fees": "Fee services",
+      "sided": "Needs side",
+      "implant": "Implant expected",
+      "surgeonFee": "Surgeon fee service",
+      "anaesthetistFee": "Anaesthetist fee service",
+      "addProcedure": "Add procedure",
+      "procedureAdded": "Procedure added",
+      "doctor": "Surgeon",
+      "grant": "Grant",
+      "granted": "Privilege granted",
+      "noPrivileges": "No privileges yet.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "revoke": "Revoke",
+      "restore": "Restore",
+      "errors": {
+        "codeName": "Code and name are needed.",
+        "privilege": "Choose the surgeon and the procedure."
+      }
+    },
+    "errors": {
+      "OT_SLOT_CONFLICT": "That slot clashes: {{detail}}",
+      "PREOP_NOT_READY": "Not ready for the OT: {{detail}}",
+      "PATIENT_MISMATCH": "Wrong patient! The wristband does not match this case. Stop and check identity.",
+      "SIGN_IN_PENDING": "Do the sign-in first.",
+      "TIME_OUT_PENDING": "No incision before the time-out.",
+      "INCISION_PENDING": "Record the incision first.",
+      "CLOSURE_PENDING": "Record the closure time first.",
+      "SIGN_OUT_PENDING": "No patient leaves the OT without the sign-out.",
+      "STAGE_DONE": "This checklist stage is already done.",
+      "STAGE_NOT_DONE": "That checklist stage is not done yet.",
+      "TIME_RECORDED": "That time is already recorded.",
+      "COUNT_MISSING": "Enter the final counts first.",
+      "COUNT_MISMATCH": "The counts do not match: {{detail}}",
+      "SPECIMEN_UNLABELLED": "A specimen is not labelled.",
+      "IMPLANT_MISSING": "This procedure expects an implant: scan it first.",
+      "IMPLANT_DUPLICATE": "This implant is already recorded.",
+      "LOT_NOT_FOUND": "That lot is not in the OT store.",
+      "ITEM_NOT_FOUND": "Item not found.",
+      "WITNESS_INVALID": "The witness sign-in is wrong.",
+      "WITNESS_SAME_USER": "The witness must be someone else.",
+      "RECORD_SIGNED": "The record is signed: add an addendum.",
+      "RECORD_NOT_SIGNED": "Add entries directly until the record is signed.",
+      "RECORD_EMPTY": "The record has no entries.",
+      "SIGNED_OUT": "The sign-out is done: this record is closed.",
+      "PACU_NOT_READY": "Not ready to leave recovery: {{detail}}",
+      "NOT_PRIVILEGED": "This surgeon has no privilege for this procedure.",
+      "ADMISSION_NOT_ACTIVE": "The admission is not active.",
+      "DOCTOR_NOT_FOUND": "Doctor not found.",
+      "THEATRE_CODE_EXISTS": "A theatre with this code exists.",
+      "PROCEDURE_CODE_EXISTS": "A procedure with this code exists.",
+      "STORE_NOT_OT": "Choose an active OT store.",
+      "THEATRE_NO_STORE": "This theatre has no OT store set.",
+      "FILE_EMPTY": "The file is empty."
+    }
   }
 }

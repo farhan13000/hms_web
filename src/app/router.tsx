@@ -39,6 +39,11 @@ import { CodePage, CodesListPage } from '@/features/er/CodePages';
 import { MlcListPage, MlcPage } from '@/features/er/MlcPages';
 import { RegisterPage as ErRegisterPage } from '@/features/er/RegisterPage';
 import { VisitPage as ErVisitPage } from '@/features/er/VisitPage';
+import { CasePage as OtCasePage } from '@/features/ot/CasePage';
+import { MastersPage as OtMastersPage } from '@/features/ot/MastersPage';
+import { NewCasePage as OtNewCasePage } from '@/features/ot/NewCasePage';
+import { PacuPage as OtPacuPage } from '@/features/ot/PacuPage';
+import { SchedulePage as OtSchedulePage } from '@/features/ot/SchedulePage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { MergePatientsPage } from '@/features/patients/MergePatientsPage';
 import { PatientProfilePage } from '@/features/patients/PatientProfilePage';
@@ -183,6 +188,11 @@ export const routes: RouteObject[] = [
               guarded('er.view', { path: '/er/codes', element: <CodesListPage /> }),
               guarded('er.view', { path: '/er/codes/:id', element: <CodePage /> }),
               guarded('er.master.manage', { path: '/er/bays', element: <ErBaysPage /> }),
+              guarded('ot.view', { path: '/ot', element: <OtSchedulePage /> }),
+              guarded('ot.request', { path: '/ot/new', element: <OtNewCasePage /> }),
+              guarded('ot.view', { path: '/ot/cases/:id', element: <OtCasePage /> }),
+              guarded('ot.view', { path: '/ot/pacu', element: <OtPacuPage /> }),
+              guarded('ot.master.manage', { path: '/ot/masters', element: <OtMastersPage /> }),
               guarded('lab.view', { path: '/lab', element: <LabHomePage /> }),
               guarded('lab.sample.collect', { path: '/lab/collection', element: <LabCollectionPage /> }),
               guarded('lab.sample.receive', { path: '/lab/receive', element: <LabReceivePage /> }),
