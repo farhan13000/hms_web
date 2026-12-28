@@ -17,6 +17,7 @@ import {
   Building2,
   CalendarCheck,
   CalendarClock,
+  CalendarDays,
   Columns3,
   ChartColumn,
   ClipboardCheck,
@@ -28,6 +29,7 @@ import {
   HandCoins,
   Hash,
   HeartPulse,
+  IdCard,
   Hospital,
   LayoutDashboard,
   ListChecks,
@@ -86,7 +88,10 @@ export const MENU: MenuGroup[] = [
   {
     key: 'main',
     labelKey: 'menu.groups.main',
-    items: [item('dashboard', '/', LayoutDashboard, 'access', undefined, false)],
+    items: [
+      item('dashboard', '/', LayoutDashboard, 'access', undefined, false),
+      item('myHr', '/me/hr', IdCard, 'admin', undefined, false),
+    ],
   },
   {
     key: 'frontDesk',
@@ -183,7 +188,8 @@ export const MENU: MenuGroup[] = [
       item('procurement', '/procurement', Truck, 'admin', 'procurement.view', false),
       item('assets', '/assets', Wrench, 'admin', 'assets.view', false),
       item('assetReport', '/assets/report', TriangleAlert, 'admin', 'assets.ticket', false),
-      item('hr', '/hr', Users, 'admin', 'hr.view'),
+      item('hr', '/hr', Users, 'admin', 'hr.view', false),
+      item('roster', '/hr/roster', CalendarDays, 'admin', 'hr.roster.manage', false),
       item('payroll', '/payroll', Wallet, 'admin', 'payroll.view'),
     ],
   },

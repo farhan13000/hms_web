@@ -1,4 +1,4 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { AuthGate } from '@/auth/AuthGate';
 import { RequireAuth, RequirePermission } from '@/auth/guards';
 import { HospitalProfilePage } from '@/features/admin/hospital/HospitalProfilePage';
@@ -109,6 +109,13 @@ import { BedsPage, RoomsPage, WardsPage } from '@/features/ipd/MastersPages';
 import { TransfersPage } from '@/features/ipd/TransfersPage';
 import { ChartPage } from '@/features/ward/ChartPage';
 import { WardListPage } from '@/features/ward/WardListPage';
+import { AttendancePage as HrAttendancePage } from '@/features/hr/AttendancePage';
+import { EmployeePage as HrEmployeePage } from '@/features/hr/EmployeePage';
+import { EmployeesPage as HrEmployeesPage } from '@/features/hr/EmployeesPage';
+import { LeavePage as HrLeavePage } from '@/features/hr/LeavePage';
+import { CredentialsPage as HrCredentialsPage, ExitsPage as HrExitsPage, PrivilegesPage as HrPrivilegesPage } from '@/features/hr/ListPages';
+import { MyHrPage } from '@/features/hr/MyHrPage';
+import { RosterPage as HrRosterPage } from '@/features/hr/RosterPage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -261,6 +268,16 @@ export const routes: RouteObject[] = [
               guarded('assets.view', { path: '/assets/uptime', element: <UptimePage /> }),
               guarded('assets.ticket', { path: '/assets/report', element: <AssetReportPage /> }),
               guarded('assets.view', { path: '/assets/:id', element: <AssetPage /> }),
+              guarded('hr.view', { path: '/hr', element: <Navigate to="/hr/employees" replace /> }),
+              guarded('hr.view', { path: '/hr/employees', element: <HrEmployeesPage /> }),
+              guarded('hr.view', { path: '/hr/employees/:id', element: <HrEmployeePage /> }),
+              { path: '/hr/roster', element: <HrRosterPage /> },
+              guarded('hr.attendance.manage', { path: '/hr/attendance', element: <HrAttendancePage /> }),
+              { path: '/hr/leave', element: <HrLeavePage /> },
+              guarded('hr.view', { path: '/hr/credentials', element: <HrCredentialsPage /> }),
+              { path: '/hr/privileges', element: <HrPrivilegesPage /> },
+              guarded('hr.view', { path: '/hr/exits', element: <HrExitsPage /> }),
+              { path: '/me/hr', element: <MyHrPage /> },
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),
