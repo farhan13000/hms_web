@@ -116,6 +116,15 @@ import { LeavePage as HrLeavePage } from '@/features/hr/LeavePage';
 import { CredentialsPage as HrCredentialsPage, ExitsPage as HrExitsPage, PrivilegesPage as HrPrivilegesPage } from '@/features/hr/ListPages';
 import { MyHrPage } from '@/features/hr/MyHrPage';
 import { RosterPage as HrRosterPage } from '@/features/hr/RosterPage';
+import { AdjustmentsPage as PayAdjustmentsPage } from '@/features/payroll/AdjustmentsPage';
+import { PayoutPage } from '@/features/payroll/PayoutPage';
+import { PayoutsPage } from '@/features/payroll/PayoutsPage';
+import { PayslipPage } from '@/features/payroll/PayslipPage';
+import { RunPage as PayRunPage } from '@/features/payroll/RunPage';
+import { RunsPage as PayRunsPage } from '@/features/payroll/RunsPage';
+import { SalariesPage as PaySalariesPage } from '@/features/payroll/SalariesPage';
+import { StatutoryPage as PayStatutoryPage } from '@/features/payroll/StatutoryPage';
+import { StructurePage as PayStructurePage } from '@/features/payroll/StructurePage';
 import { ForbiddenPage } from '@/features/home/pages/ForbiddenPage';
 import { NotFoundPage } from '@/features/home/pages/NotFoundPage';
 import { AppShell } from './layout/AppShell';
@@ -278,6 +287,15 @@ export const routes: RouteObject[] = [
               { path: '/hr/privileges', element: <HrPrivilegesPage /> },
               guarded('hr.view', { path: '/hr/exits', element: <HrExitsPage /> }),
               { path: '/me/hr', element: <MyHrPage /> },
+              guarded('payroll.view', { path: '/payroll', element: <PayRunsPage /> }),
+              guarded('payroll.view', { path: '/payroll/runs/:id', element: <PayRunPage /> }),
+              guarded('payroll.view', { path: '/payroll/payslips/:id', element: <PayslipPage /> }),
+              guarded('payroll.view', { path: '/payroll/salaries', element: <PaySalariesPage /> }),
+              guarded('payroll.view', { path: '/payroll/structure', element: <PayStructurePage /> }),
+              guarded('payroll.view', { path: '/payroll/adjustments', element: <PayAdjustmentsPage /> }),
+              guarded('payroll.view', { path: '/payroll/statutory', element: <PayStatutoryPage /> }),
+              guarded('payroll.view', { path: '/payroll/payouts', element: <PayoutsPage /> }),
+              guarded('payroll.view', { path: '/payroll/payouts/:id', element: <PayoutPage /> }),
               guarded('admin.settings.manage', { path: '/admin/hospital', element: <HospitalProfilePage /> }),
               guarded('admin.masters.view', { path: '/admin/departments', element: <DepartmentsPage /> }),
               guarded('admin.masters.view', { path: '/admin/doctors', element: <DoctorsPage /> }),

@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { formatTime } from '@/lib/format';
+import { MyPayslips } from '@/features/payroll/MyPayslips';
 import { cn } from '@/lib/utils';
 import { Expiry } from './CredentialsTab';
 import { BalancesTable, LeaveForm } from './LeaveExitTabs';
@@ -139,7 +140,7 @@ function Me({ me }: { me: HrMe }) {
 
       <MyAttendance />
 
-      <section className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">{t('hr.me.payslipsLater')}</section>
+      <MyPayslips />
 
       <ReasonDialog
         open={cancelling !== null}
